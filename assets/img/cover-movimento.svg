@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Capa de Movimento, do BK'">
+  <rect width="200" height="200" fill="#141312"/>
+  <rect x="9" y="9" width="182" height="182" fill="none" stroke="#C89B3C" stroke-opacity=".55" stroke-width="1"/>
+  <circle cx="100" cy="84" r="48" fill="none" stroke="#C89B3C" stroke-opacity=".22" stroke-width="1"/>
+  <circle cx="100" cy="84" r="62" fill="none" stroke="#C89B3C" stroke-opacity=".1" stroke-width="1"/>
+  <text x="100" y="103" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="#F0BF5C">BK'</text>
+  <g stroke="#C89B3C" stroke-width="2.4" stroke-linecap="round">
+    <line x1="52"  y1="152" x2="52"  y2="144"/>
+    <line x1="62"  y1="152" x2="62"  y2="136"/>
+    <line x1="72"  y1="152" x2="72"  y2="146"/>
+    <line x1="82"  y1="152" x2="82"  y2="128"/>
+    <line x1="92"  y1="152" x2="92"  y2="140"/>
+    <line x1="102" y1="152" x2="102" y2="124"/>
+    <line x1="112" y1="152" x2="112" y2="142"/>
+    <line x1="122" y1="152" x2="122" y2="132"/>
+    <line x1="132" y1="152" x2="132" y2="146"/>
+    <line x1="142" y1="152" x2="142" y2="138"/>
+    <line x1="152" y1="152" x2="152" y2="148"/>
+  </g>
+  <text x="100" y="176" text-anchor="middle" font-family="'IBM Plex Mono', 'Courier New', monospace" font-size="10" letter-spacing="4.5" fill="#8E9192">MOVIMENTO</text>
+</svg>

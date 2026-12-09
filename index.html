@@ -4,50 +4,64 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Kauã Batista — Back-end &amp; AI Engineering</title>
-  <meta name="description" content="Portfólio de Kauã Batista de Sousa: back-end em Java + Spring, automação com agentes de IA e estudos em Engenharia de IA.">
+  <title>Kauã Batista — Back-end &amp; Engenharia de IA</title>
+  <meta name="description" content="Portfólio de Kauã Batista de Sousa: back-end em Java e Spring Boot, agentes de IA em Python, pipelines de RAG e evals.">
   <meta name="author" content="Kauã Batista de Sousa">
-  <meta name="theme-color" content="#070708">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#FCF9F8">
+  <meta name="color-scheme" content="light">
 
-  <!-- Verificação de domínio (TikTok Developers) -->
-  <meta name="tiktok-developers-site-verification" content="tkSi6WZ0d4yGJ71DzEpl7wUESIyqcsjE">
-  <meta name="tiktok-developers-verification" content="tkSi6WZ0d4yGJ71DzEpl7wUESIyqcsjE">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Kauã Batista — Back-end &amp; AI Engineering">
-  <meta property="og:description" content="Back-end em Java + Spring, automação com agentes de IA e estudos em Engenharia de IA.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Kauã Batista">
+  <meta property="og:title" content="Kauã Batista — Back-end &amp; Engenharia de IA">
+  <meta property="og:description" content="Back-end em Java e Spring Boot, agentes de IA em Python, pipelines de RAG e evals.">
+  <meta property="og:image" content="https://kauabsousatech.github.io/kakasousadev.github.io/assets/img/emblem.svg">
   <meta name="twitter:card" content="summary">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070708'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1B1B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23C89B3C' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ============================================================
-       Tokens
+       Tokens — design system (Stitch)
        ============================================================ */
     :root {
-      --bg: #070708;
-      --bg-soft: #0b0b0d;
-      --card: #0f0f12;
-      --card-2: #121216;
-      --white: #f4f1ea;
-      --muted: #9a968d;
-      --muted-2: #6f6b64;
-      --gold: #d4af37;
-      --gold-2: #f2d98d;
-      --line: rgba(244, 241, 234, 0.09);
-      --gold-line: rgba(212, 175, 55, 0.26);
-      --max: 1120px;
-      --nav-h: 70px;
-      --radius: 16px;
-      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+      --bg: #FCF9F8;
+      --surface: #FFFFFF;
+      --surface-low: #F6F3F2;
+      --surface-cont: #F0EDED;
+      --surface-high: #EAE7E7;
+
+      --ink: #1C1B1B;
+      --ink-2: #444748;
+      --outline: #C4C7C7;
+      --outline-strong: #747878;
+
+      --gold: #C89B3C;
+      --gold-soft: #FFEFD6;
+      --bronze: #7B5900;
+      --gold-deep: #412D00;
+
+      --dark: #131313;
+      --dark-card: #20201F;
+      --dark-chip: #2A2A2A;
+      --dark-line: #444748;
+      --on-dark: #E5E2E1;
+      --on-dark-2: #C4C7C7;
+      --dark-gold: #F0BF5C;
+
+      --max: 1200px;
+      --nav: 72px;
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+
+      --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+      --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -57,172 +71,175 @@
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--white);
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-weight: 400;
-      line-height: 1.65;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
+      padding-bottom: 108px;
     }
 
-    /* atmosfera: brilho dourado + grade fina */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(900px 520px at 12% -8%, rgba(212, 175, 55, 0.13), transparent 65%),
-        radial-gradient(760px 480px at 92% 6%, rgba(212, 175, 55, 0.06), transparent 62%),
-        radial-gradient(900px 700px at 50% 110%, rgba(212, 175, 55, 0.05), transparent 70%);
-    }
+    ::selection { background: var(--gold-soft); color: var(--gold-deep); }
 
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(212, 175, 55, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(212, 175, 55, 0.055) 1px, transparent 1px);
-      background-size: 86px 86px;
-      -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
-      mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
-      opacity: 0.55;
-    }
+    ::-webkit-scrollbar { width: 11px; }
+    ::-webkit-scrollbar-track { background: var(--surface-low); }
+    ::-webkit-scrollbar-thumb { background: #d7d3d2; border-radius: 10px; border: 3px solid var(--surface-low); }
+    ::-webkit-scrollbar-thumb:hover { background: #bdb9b8; }
 
-    ::selection { background: var(--gold); color: #0a0a0a; }
-
-    ::-webkit-scrollbar { width: 10px; }
-    ::-webkit-scrollbar-track { background: #0a0a0b; }
-    ::-webkit-scrollbar-thumb { background: #2a2620; border-radius: 10px; border: 2px solid #0a0a0b; }
-    ::-webkit-scrollbar-thumb:hover { background: #4a4130; }
-
+    img, svg { display: block; max-width: 100%; }
     a { color: inherit; }
+    button { font: inherit; color: inherit; }
 
     :focus-visible {
       outline: 2px solid var(--gold);
-      outline-offset: 4px;
+      outline-offset: 3px;
       border-radius: 4px;
     }
-
-    img, svg { display: block; max-width: 100%; }
 
     .skip {
       position: absolute;
       left: -9999px;
       top: 0;
       z-index: 200;
-      background: var(--gold);
-      color: #0a0a0a;
+      background: var(--ink);
+      color: #fff;
       padding: 10px 16px;
       font-weight: 600;
+      border-radius: 0 0 8px 0;
     }
-    .skip:focus { left: 12px; top: 12px; }
+    .skip:focus { left: 0; }
 
-    /* ============================================================
-       Estrutura
-       ============================================================ */
+    [hidden] { display: none !important; }
+
     .wrap {
-      position: relative;
-      z-index: 1;
       width: min(100% - 48px, var(--max));
       margin-inline: auto;
     }
 
-    main { position: relative; z-index: 1; }
+    .mono { font-family: var(--font-mono); }
 
-    section { scroll-margin-top: calc(var(--nav-h) + 18px); }
-
-    .sec {
-      padding: clamp(64px, 9vw, 108px) 0;
-      border-top: 1px solid var(--line);
-    }
+    .sec { padding: clamp(56px, 8vw, 96px) 0; }
+    .sec--low { background: var(--surface-low); border-top: 1px solid var(--outline); }
+    section[id] { scroll-margin-top: calc(var(--nav) + 18px); }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 0.66rem;
-      letter-spacing: 0.24em;
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--bronze);
     }
-    .eyebrow::before {
-      content: "";
-      width: 34px;
-      height: 1px;
-      background: var(--gold);
-      opacity: 0.7;
-    }
+    .sec--dark .eyebrow { color: var(--gold); }
 
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      gap: 18px;
-      margin-bottom: clamp(30px, 4vw, 48px);
+    .h2 {
+      margin: 10px 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-wrap: balance;
     }
-    .sec-num {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      color: var(--gold);
-      letter-spacing: 0.1em;
-      padding-top: 6px;
-    }
-    .sec-head h2 {
-      margin: 0;
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(2rem, 4.6vw, 3rem);
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-    }
-    .sec-head .rule {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, var(--gold-line), transparent);
-      transform: translateY(-4px);
-    }
-    .sec-head .hint {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.66rem;
-      color: var(--muted-2);
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      white-space: nowrap;
-      transform: translateY(-4px);
+    .sec--dark .h2 { color: #fff; }
+
+    .lead {
+      margin: 14px 0 0;
+      max-width: 62ch;
+      color: var(--ink-2);
+      font-size: 16px;
+      line-height: 1.65;
+      text-wrap: pretty;
     }
 
     /* ============================================================
-       Barra de progresso + navegação
+       Botões / badges / tags
        ============================================================ */
-    .scroll-line {
-      position: fixed;
-      inset: 0 auto auto 0;
-      height: 2px;
-      width: 0;
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-      z-index: 120;
-      transition: width 0.1s linear;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-btn);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.12s ease-out, color 0.12s ease-out, border-color 0.12s ease-out, transform 0.12s ease-out;
+    }
+    .btn svg { width: 17px; height: 17px; flex: 0 0 auto; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: none; }
+
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: #000; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover { border-color: var(--ink); background: var(--surface-low); }
+
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: var(--bronze); }
+
+    .btn-sm { padding: 9px 14px; font-size: 13px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bronze); flex: 0 0 auto; }
+    .badge--plain { background: var(--surface-cont); color: var(--ink); }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-low);
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
     }
 
+    /* ============================================================
+       Navegação
+       ============================================================ */
     .nav {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 100;
-      height: var(--nav-h);
-      display: flex;
-      align-items: center;
-      background: rgba(7, 7, 8, 0.74);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--nav);
+      background: rgba(252, 249, 248, 0.88);
+      border-bottom: 1px solid var(--outline);
+      backdrop-filter: blur(12px) saturate(130%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
     }
     .nav .wrap {
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -231,1067 +248,794 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 1.28rem;
+      gap: 8px;
       text-decoration: none;
-      letter-spacing: 0.01em;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       white-space: nowrap;
     }
-    .brand i {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.9);
-    }
+    .brand i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 30px;
+      gap: 28px;
       list-style: none;
       margin: 0;
       padding: 0;
     }
     .nav-links a {
-      position: relative;
       text-decoration: none;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 6px 0;
-      transition: color 0.2s ease;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      transition: color 0.12s ease-out;
+      white-space: nowrap;
     }
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 1px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.25s var(--ease);
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--white); }
-    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-links a:hover { color: var(--ink); }
 
-    .btn {
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    .lang {
       display: inline-flex;
+      border: 1px solid var(--outline);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang button {
+      padding: 7px 10px;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: background 0.12s ease-out, color 0.12s ease-out;
+    }
+    .lang button + button { border-left: 1px solid var(--outline); }
+    .lang button:hover { background: var(--surface-low); }
+    .lang button.active { background: var(--ink); color: #fff; }
+
+    .menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 13px 22px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      font-family: "Inter", sans-serif;
-      font-size: 0.86rem;
-      font-weight: 500;
-      line-height: 1;
-      text-decoration: none;
+      border: 1px solid var(--outline);
+      border-radius: 8px;
+      background: var(--surface);
       cursor: pointer;
-      transition: transform 0.22s var(--ease), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn svg { width: 15px; height: 15px; }
+    .menu-btn svg { width: 18px; height: 18px; }
 
-    .btn-gold {
-      background: linear-gradient(115deg, var(--gold-2), var(--gold) 60%, #b8912a);
-      color: #14100a;
-      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.18);
+    .mobile-menu {
+      position: absolute;
+      top: var(--nav);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline);
+      box-shadow: 0 20px 40px rgba(28, 27, 27, 0.1);
+      padding: 8px 0 16px;
     }
-    .btn-gold:hover { box-shadow: 0 14px 40px rgba(212, 175, 55, 0.3); }
-
-    .btn-ghost {
-      border-color: var(--gold-line);
-      background: rgba(212, 175, 55, 0.03);
-      color: var(--white);
+    .mobile-menu ul { list-style: none; margin: 0; padding: 0; }
+    .mobile-menu a {
+      display: block;
+      padding: 13px 24px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      border-bottom: 1px solid var(--surface-low);
     }
-    .btn-ghost:hover { border-color: var(--gold); background: rgba(212, 175, 55, 0.08); }
-
-    .btn-sm { padding: 10px 16px; font-size: 0.76rem; }
+    .mobile-menu a:hover { background: var(--surface-low); }
 
     /* ============================================================
        Hero
        ============================================================ */
-    .hero {
-      position: relative;
-      padding: calc(var(--nav-h) + clamp(48px, 8vw, 92px)) 0 clamp(56px, 7vw, 84px);
-    }
+    .hero { padding: clamp(44px, 7vw, 76px) 0 clamp(56px, 8vw, 96px); }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: clamp(36px, 5vw, 64px);
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(28px, 4vw, 48px);
+      align-items: start;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      gap: 12px;
+    }
+    .hero-handle {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.2px;
+      color: var(--ink-2);
     }
 
     .hero h1 {
-      margin: 22px 0 0;
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(3.4rem, 8.4vw, 6.6rem);
-      line-height: 0.9;
-      letter-spacing: -0.02em;
+      margin: 18px 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5.6vw, 56px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-wrap: balance;
     }
-    .hero h1 em {
-      font-style: italic;
-      background: linear-gradient(100deg, var(--gold-2) 10%, var(--gold) 55%, #a9822a);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-role {
-      margin: 26px 0 0;
-      font-size: 0.95rem;
-      color: var(--white);
-      font-weight: 500;
-      letter-spacing: 0.01em;
-    }
-    .hero-role span { color: var(--gold); }
-
-    .hero-lead {
-      margin: 14px 0 0;
-      max-width: 48ch;
-      color: #c8c3b9;
-      font-size: 1.02rem;
-      line-height: 1.72;
-    }
+    .hero h1 .accent { color: var(--gold); }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 30px;
+      margin-top: 26px;
     }
 
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 22px;
-      margin-top: 34px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
-    .hero-meta span::before {
-      content: "";
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--gold);
-      opacity: 0.85;
-    }
-
-    /* terminal */
-    .term {
-      position: relative;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(155deg, #111114 0%, #0a0a0c 60%);
-      box-shadow:
-        0 40px 80px rgba(0, 0, 0, 0.55),
-        0 0 0 1px rgba(212, 175, 55, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.03);
-      overflow: hidden;
-    }
-    .term::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(140deg, rgba(212, 175, 55, 0.35), transparent 45%, transparent 70%, rgba(212, 175, 55, 0.12));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-    }
-    .term-bar {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.012);
-    }
-    .term-bar i {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #2b2b31;
-    }
-    .term-bar i:first-child { background: #5c4a1d; }
-    .term-bar i:nth-child(2) { background: #3d3726; }
-    .term-bar .term-file {
-      margin-left: 6px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.64rem;
-      letter-spacing: 0.08em;
-      color: var(--muted-2);
-    }
-    .term-bar .term-tag {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.54rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid var(--gold-line);
-      background: rgba(212, 175, 55, 0.06);
-      border-radius: 999px;
-      padding: 4px 9px;
-      white-space: nowrap;
-    }
-    .term-bar .term-tag b {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--gold);
-      animation: pulse 2s ease-in-out infinite;
-    }
-    .term-body {
-      margin: 0;
-      padding: 20px 18px 24px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: clamp(0.62rem, 1.15vw, 0.74rem);
-      line-height: 1.95;
-      color: #cfcac1;
-      overflow-x: auto;
-      white-space: pre;
-    }
-    .term-body .p { color: var(--gold-2); }
-    .term-body .d { color: var(--gold); }
-    .term-body .c { color: var(--muted-2); }
-    .term-body .n { color: var(--gold); }
-    .term-body .o { color: #8fa6b8; }
-
-    .cursor {
-      display: inline-block;
-      width: 7px;
-      height: 1em;
-      background: var(--gold);
-      vertical-align: -0.15em;
-      animation: blink 1.05s steps(1) infinite;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
-
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-
-    /* ============================================================
-       Marquee
-       ============================================================ */
-    .marquee {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: rgba(212, 175, 55, 0.018);
-      overflow: hidden;
-      padding: 16px 0;
-      position: relative;
-      z-index: 1;
-    }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: slide 42s linear infinite;
-    }
-    .marquee:hover .marquee-track { animation-play-state: paused; }
-    .marquee-group { display: flex; align-items: center; }
-    .marquee span {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-style: italic;
-      font-size: 1.32rem;
-      color: rgba(244, 241, 234, 0.5);
-      padding: 0 26px;
-      white-space: nowrap;
-    }
-    .marquee b {
-      color: var(--gold);
-      font-size: 0.62rem;
-      font-family: "JetBrains Mono", monospace;
-      letter-spacing: 0.1em;
-    }
-    @keyframes slide { to { transform: translateX(-50%); } }
-
-    /* ============================================================
-       Sobre
-       ============================================================ */
-    .split {
+    .metrics {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: clamp(28px, 4vw, 56px);
-      align-items: start;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid var(--outline);
     }
-    .prose p {
-      margin: 0 0 18px;
-      color: #cfcac0;
-      font-size: 1.03rem;
-      line-height: 1.8;
-      max-width: 62ch;
+    .metric b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
     }
-    .prose p:last-child { margin-bottom: 0; }
-    .prose strong { color: var(--white); font-weight: 500; }
-    .prose em {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-style: italic;
-      font-size: 1.12em;
-      color: var(--gold-2);
-    }
-    .prose code {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.84em;
-      color: var(--gold-2);
-      background: rgba(212, 175, 55, 0.07);
-      border: 1px solid rgba(212, 175, 55, 0.14);
-      border-radius: 5px;
-      padding: 1px 6px;
+    .metric b.is-gold { color: var(--bronze); }
+    .metric span {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.4;
     }
 
-    .aside-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(160deg, #101013, #0a0a0c);
-      padding: 24px 22px;
+    /* dossier */
+    .dossier-card {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-card);
+      overflow: hidden;
     }
-    .aside-card h3 {
-      margin: 0 0 16px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.64rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+    .dossier-card .emblem { width: 100%; height: auto; background: #141312; }
+    .dossier {
+      background: #141312;
+      color: var(--on-dark);
+      padding: 22px;
+    }
+    .dossier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .dossier-head span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.3px;
       color: var(--gold);
-      font-weight: 500;
+      text-transform: uppercase;
     }
-    .aside-card ul {
+    .dossier-head i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .dossier ol {
       list-style: none;
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 12px;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--on-dark);
     }
-    .aside-card li {
-      position: relative;
-      padding-left: 18px;
-      font-size: 0.9rem;
-      color: #c4bfb5;
-      line-height: 1.55;
-    }
-    .aside-card li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.62em;
-      width: 7px;
-      height: 1px;
-      background: var(--gold);
-    }
-    .aside-card li b { color: var(--white); font-weight: 500; }
+    .dossier li { display: flex; gap: 10px; align-items: flex-start; }
+    .dossier li b { color: var(--gold); font-weight: 500; font-variant-numeric: tabular-nums; }
 
     /* ============================================================
-       Stack
+       Projetos
        ============================================================ */
-    .stack-grid {
+    .head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .head-copy { max-width: 560px; }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-card);
+      text-decoration: none;
+      transition: border-color 0.12s ease-out, background 0.12s ease-out, transform 0.12s ease-out;
+    }
+    .project:hover {
+      border-color: var(--ink);
+      background: var(--surface);
+      transform: translateY(-2px);
+    }
+    .project header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .project h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .project .meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--bronze);
+      line-height: 1.4;
+    }
+    .project p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 15px;
+      line-height: 1.6;
+      flex: 1;
+      text-wrap: pretty;
+    }
+    .project .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .project footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--outline);
+    }
+    .project-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .project-cta svg { width: 15px; height: 15px; transition: transform 0.12s ease-out; }
+    .project:hover .project-cta { color: var(--bronze); }
+    .project:hover .project-cta svg { transform: translate(2px, -2px); }
+    .project-note { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+
+    /* ============================================================
+       AI track
+       ============================================================ */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .filter {
+      padding: 7px 12px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: var(--surface-low);
+      color: var(--ink-2);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s ease-out, color 0.12s ease-out;
+    }
+    .filter:hover { color: var(--ink); background: var(--surface-cont); }
+    .filter.active { background: var(--ink); color: #fff; }
+
+    .track-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
-    .stack-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(165deg, #101013, #0a0a0c);
-      padding: 24px 22px 26px;
-      transition: border-color 0.25s ease, transform 0.25s var(--ease), background 0.25s ease;
+    .track {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-card);
+      min-height: 168px;
     }
-    .stack-card:hover {
-      border-color: var(--gold-line);
-      transform: translateY(-3px);
-      background: linear-gradient(165deg, #14130f, #0b0b0d);
-    }
-    .stack-card h3 {
+    .track-top {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      margin: 0 0 18px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.66rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 500;
+      margin-bottom: 4px;
     }
-    .stack-card h3::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--gold);
+    .track-top .label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.2px;
+      color: var(--bronze);
+      text-transform: uppercase;
+    }
+    .track-top .tic { width: 20px; height: 20px; color: var(--gold); flex: 0 0 auto; }
+    .track h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .track p { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+
+    .track.wide {
+      grid-column: 1 / -1;
+      min-height: 0;
+    }
+    .track.wide .wide-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .track.wide .wide-copy p { max-width: 64ch; margin-top: 4px; }
+
+    /* ============================================================
+       Stack (dark)
+       ============================================================ */
+    .sec--dark { background: var(--dark); color: var(--on-dark); }
+    .sec--dark .lead { color: var(--on-dark-2); }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .stack-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 22px;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-line);
+      border-radius: var(--radius-card);
+    }
+    .stack-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
     }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 12px 7px 9px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 0.8rem;
-      color: #cfcac0;
-      background: rgba(255, 255, 255, 0.014);
-      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
-    }
-    .chip:hover { border-color: var(--gold-line); color: var(--white); transform: translateY(-1px); }
-    .chip img { width: 15px; height: 15px; opacity: 0.82; }
-    .chip.no-icon { padding-left: 12px; }
-
-    /* ============================================================
-       AI Engineering
-       ============================================================ */
-    .ia-intro {
-      max-width: 70ch;
-      margin: 0 0 34px;
-      color: #cfcac0;
-      font-size: 1.02rem;
-      line-height: 1.8;
-    }
-    .ia-intro strong { color: var(--white); font-weight: 500; }
-
-    .pipe {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background:
-        linear-gradient(90deg, rgba(212, 175, 55, 0.05), transparent 40%),
-        #0b0b0d;
-      margin-bottom: 40px;
-    }
-    .pipe-step {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.03em;
-      color: #d9d4ca;
-      border: 1px solid var(--gold-line);
-      border-radius: 8px;
-      padding: 8px 11px;
-      background: rgba(212, 175, 55, 0.045);
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: var(--dark-chip);
+      color: var(--on-dark);
+      font-family: var(--font-mono);
+      font-size: 12px;
       white-space: nowrap;
     }
-    .pipe-step.accent { color: var(--gold-2); border-color: rgba(212, 175, 55, 0.5); }
-    .pipe-arrow { color: var(--gold); font-family: "JetBrains Mono", monospace; font-size: 0.8rem; opacity: 0.7; }
-    .pipe-note {
-      margin: 14px 0 0;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.64rem;
-      color: var(--muted-2);
-      letter-spacing: 0.06em;
-    }
-
-    .roadmap { list-style: none; margin: 0; padding: 0; }
-    .roadmap li {
-      display: grid;
-      grid-template-columns: 46px 1fr auto;
-      gap: 18px;
-      align-items: start;
-      padding: 20px 0;
-      border-top: 1px solid var(--line);
-      transition: background 0.2s ease;
-    }
-    .roadmap li:last-child { border-bottom: 1px solid var(--line); }
-    .roadmap li:hover { background: linear-gradient(90deg, rgba(212, 175, 55, 0.045), transparent 55%); }
-    .rm-num {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.7rem;
-      color: rgba(212, 175, 55, 0.65);
-      padding-top: 4px;
-      letter-spacing: 0.06em;
-    }
-    .rm-body h3 {
-      margin: 0 0 5px;
-      font-size: 1.02rem;
-      font-weight: 500;
-      letter-spacing: -0.005em;
-      color: var(--white);
-    }
-    .rm-body p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
-    .tag {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold-2);
-      border: 1px solid var(--gold-line);
-      border-radius: 999px;
-      padding: 4px 9px;
-      white-space: nowrap;
-      margin-top: 2px;
-    }
-    .tag.ghost { color: var(--muted-2); border-color: var(--line); }
-
-    .ia-foot {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      margin-top: 26px;
-      padding: 18px 20px;
-      border-left: 2px solid var(--gold);
-      background: linear-gradient(90deg, rgba(212, 175, 55, 0.055), transparent 70%);
-      font-size: 0.92rem;
-      color: #c9c4ba;
-      line-height: 1.7;
-    }
-    .ia-foot b { color: var(--gold-2); font-weight: 500; }
+    .chip img { width: 15px; height: 15px; opacity: 0.95; }
+    .chip--gold { color: var(--dark-gold); }
 
     /* ============================================================
-       Projetos
+       Research & services
        ============================================================ */
-    .projects {
+    .service-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: 20px;
+      align-items: stretch;
     }
-    .project {
-      position: relative;
+    .service {
       display: flex;
       flex-direction: column;
-      padding: 26px 24px 22px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(165deg, #101013, #0a0a0c);
-      text-decoration: none;
-      overflow: hidden;
-      transition: border-color 0.25s ease, transform 0.25s var(--ease);
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-card);
     }
-    .project::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(420px 220px at 100% 0%, rgba(212, 175, 55, 0.1), transparent 70%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
-    }
-    .project:hover { border-color: var(--gold-line); transform: translateY(-3px); }
-    .project:hover::after { opacity: 1; }
-
-    .project-top {
+    .service-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 14px;
     }
-    .project-index {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.64rem;
-      color: var(--muted-2);
-      letter-spacing: 0.12em;
-    }
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: flex-end;
-    }
-    .project-tags span {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.55rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 3px 7px;
-    }
-    .project h3 {
+    .service h3 {
       margin: 0 0 8px;
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: 1.55rem;
-      letter-spacing: -0.005em;
-      line-height: 1.15;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
     }
-    .project p {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 0.89rem;
-      line-height: 1.65;
-      flex: 1;
-    }
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.63rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    .project-link svg { width: 12px; height: 12px; transition: transform 0.25s var(--ease); }
-    .project:hover .project-link svg { transform: translate(3px, -3px); }
-
-    /* ============================================================
-       Citação / música
-       ============================================================ */
-    .quote-sec {
-      position: relative;
-      border-top: 1px solid var(--gold-line);
-      border-bottom: 1px solid var(--gold-line);
-      background:
-        radial-gradient(700px 320px at 50% 0%, rgba(212, 175, 55, 0.1), transparent 70%),
-        #08080a;
-      padding: clamp(64px, 9vw, 104px) 0;
-      overflow: hidden;
-    }
-    .quote-wrap { max-width: 880px; margin-inline: auto; text-align: center; position: relative; }
-    .quote-mark {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 8rem;
-      line-height: 0.6;
-      color: var(--gold);
-      opacity: 0.22;
-      display: block;
-      margin-bottom: 6px;
-    }
-    blockquote { margin: 0; }
-    blockquote p {
-      margin: 0;
-      font-family: "Instrument Serif", Georgia, serif;
-      font-style: italic;
-      font-weight: 400;
-      font-size: clamp(1.45rem, 3.4vw, 2.35rem);
-      line-height: 1.34;
-      letter-spacing: -0.005em;
-      color: var(--white);
-      text-wrap: balance;
-    }
-    .quote-author {
-      margin: 26px 0 0;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    .quote-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    /* ============================================================
-       Contato / footer
-       ============================================================ */
-    .contact {
-      padding: clamp(64px, 9vw, 110px) 0 46px;
-    }
-    .contact-inner {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
-      align-items: end;
-      padding-bottom: 48px;
-      border-bottom: 1px solid var(--line);
-    }
-    .contact h2 {
-      margin: 16px 0 0;
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(2.4rem, 6vw, 4rem);
-      line-height: 0.98;
-      letter-spacing: -0.015em;
-    }
-    .contact h2 em {
-      font-style: italic;
-      color: var(--gold);
-    }
-    .contact p {
-      margin: 16px 0 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 44ch;
-    }
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .contact-links a {
+    .service p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+    .service .svc-ic { width: 22px; height: 22px; color: var(--gold); }
+    .service footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 16px 4px;
-      border-top: 1px solid var(--line);
-      text-decoration: none;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      color: #cfcac0;
-      transition: color 0.2s ease, padding-left 0.25s var(--ease);
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--outline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
     }
-    .contact-links a:last-child { border-bottom: 1px solid var(--line); }
-    .contact-links a:hover { color: var(--gold); padding-left: 10px; }
-    .contact-links svg { width: 13px; height: 13px; opacity: 0.7; }
+    .service footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .service footer a:hover { color: var(--bronze); }
+    .service footer a svg { width: 15px; height: 15px; }
+
+    /* ============================================================
+       Contato / rodapé
+       ============================================================ */
+    .contact {
+      background: var(--surface-low);
+      border-top: 1px solid var(--outline);
+      padding: clamp(48px, 7vw, 72px) 0 28px;
+    }
+    .contact-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .contact-copy { max-width: 560px; }
+    .quote {
+      margin: 18px 0 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .quote-cap {
+      margin: 8px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .foot {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-top: 26px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.63rem;
-      letter-spacing: 0.06em;
-      color: var(--muted-2);
+      gap: 10px;
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--outline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
     }
-    .foot span b { color: var(--gold); font-weight: 400; }
+    .foot a { color: var(--ink-2); text-decoration: none; }
+    .foot a:hover { color: var(--bronze); text-decoration: underline; }
 
     /* ============================================================
-       Player
+       Player de áudio
        ============================================================ */
     .player {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 110;
-    }
-
-    .fab {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      background: radial-gradient(circle at 30% 25%, #1c1a14, #0a0a0b 70%);
-      color: var(--gold);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(212, 175, 55, 0.05);
-      transition: transform 0.25s var(--ease), box-shadow 0.25s ease, color 0.2s ease;
-    }
-    .fab:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 0 7px rgba(212, 175, 55, 0.09); color: var(--gold-2); }
-    .fab svg { width: 20px; height: 20px; margin-left: 2px; }
-    .player.open .fab { display: none; }
-
-    .np {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 344px;
-      max-width: calc(100vw - 32px);
-      border: 1px solid var(--gold-line);
-      border-radius: 18px;
-      background: #0b0b0e;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(14px) scale(0.98);
-      pointer-events: none;
-      transition: opacity 0.28s ease, transform 0.32s var(--ease);
-    }
-    .player.open .np { opacity: 1; transform: none; pointer-events: auto; }
-
-    .np-stage {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: #050506;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .np-cover {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: saturate(0.55) contrast(1.06) brightness(0.72);
-      transition: opacity 0.4s ease;
-    }
-    .np-video, #ytHost {
-      position: absolute;
-      inset: 0;
-      width: 100% !important;
-      height: 100% !important;
-      border: 0;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
-    }
-    .player.started .np-cover { opacity: 0; }
-    .player.started #ytHost { opacity: 1; pointer-events: auto; }
-
-    .np-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(5, 5, 6, 0.15) 0%, rgba(5, 5, 6, 0.55) 100%),
-        radial-gradient(300px 160px at 50% 40%, rgba(212, 175, 55, 0.12), transparent 70%);
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
-    .player.started .np-scrim { opacity: 0; }
-
-    .np-vignette {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      background:
-        linear-gradient(180deg, rgba(7, 7, 8, 0.92) 0%, rgba(7, 7, 8, 0) 30%),
-        linear-gradient(0deg, rgba(7, 7, 8, 0.96) 0%, rgba(7, 7, 8, 0.6) 14%, rgba(7, 7, 8, 0) 34%);
-    }
-    .player.started .np-vignette { opacity: 1; }
-
-    .np-bigplay {
-      position: absolute;
-      top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%);
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      border: 1px solid rgba(242, 217, 141, 0.7);
-      background: rgba(10, 10, 11, 0.6);
-      backdrop-filter: blur(6px);
-      color: var(--gold-2);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.25s var(--ease), opacity 0.25s ease;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 80;
+      width: min(780px, calc(100% - 28px));
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: 14px;
+      box-shadow: 0 18px 50px rgba(28, 27, 27, 0.16), 0 2px 8px rgba(28, 27, 27, 0.06);
     }
-    .np-bigplay svg { width: 19px; height: 19px; margin-left: 2px; }
-    .np-bigplay:hover { background: rgba(212, 175, 55, 0.18); transform: translate(-50%, -50%) scale(1.06); }
-    .player.started .np-bigplay { opacity: 0; pointer-events: none; }
-
-    .np-live {
-      position: absolute;
-      left: 12px;
-      bottom: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.57rem;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--gold-2);
-      background: rgba(5, 5, 6, 0.55);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      border-radius: 999px;
-      padding: 5px 10px;
-      backdrop-filter: blur(6px);
-      transition: opacity 0.25s ease;
-    }
-    .player.started .np-live { opacity: 0; }
-
-    .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
-    .eq i { width: 2px; height: 4px; background: var(--gold); border-radius: 1px; }
-    .player.playing .eq i { animation: eq 0.9s ease-in-out infinite; }
-    .player.playing .eq i:nth-child(2) { animation-delay: 0.15s; }
-    .player.playing .eq i:nth-child(3) { animation-delay: 0.3s; }
-    .player.playing .eq i:nth-child(4) { animation-delay: 0.45s; }
-    @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 10px; } }
-
-    .np-info {
+    .player-inner {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 13px 14px 0;
+      padding: 10px 14px;
     }
-    .np-text { min-width: 0; flex: 1; }
-    .np-eyebrow {
-      margin: 0 0 2px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.54rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
+    .cover {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex: 0 0 auto;
+      background: #141312;
+      border: 1px solid var(--outline);
     }
-    .np-title {
+    .cover img { width: 100%; height: 100%; object-fit: cover; }
+
+    .meta { min-width: 0; flex: 0 1 auto; }
+    .meta .kicker {
       margin: 0;
-      font-size: 0.94rem;
-      font-weight: 500;
-      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      white-space: nowrap;
+    }
+    .meta .title {
+      margin: 1px 0 0;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .np-title span {
-      color: var(--muted);
-      font-weight: 400;
-      font-size: 0.82rem;
-      padding-left: 4px;
-    }
+    .meta .title span { color: var(--ink-2); font-weight: 400; font-size: 13px; }
 
-    .np-play {
-      width: 40px;
-      height: 40px;
+    .play {
+      width: 42px;
+      height: 42px;
       flex: 0 0 auto;
+      border: 0;
       border-radius: 50%;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      background: linear-gradient(140deg, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.04));
-      color: var(--gold-2);
+      background: var(--ink);
+      color: #fff;
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s var(--ease);
+      transition: background 0.12s ease-out, transform 0.12s ease-out;
     }
-    .np-play:hover { background: rgba(212, 175, 55, 0.24); transform: scale(1.05); }
-    .np-play svg { width: 15px; height: 15px; }
-    .np-play .i-pause { display: none; }
-    .player.playing .np-play .i-play { display: none; }
-    .player.playing .np-play .i-pause { display: block; }
+    .play:hover { background: #000; transform: scale(1.04); }
+    .play svg { width: 17px; height: 17px; }
+    .play .i-pause { display: none; }
+    .player.playing .play .i-play { display: none; }
+    .player.playing .play .i-pause { display: block; }
 
-    .np-bar {
-      display: block;
-      width: calc(100% - 28px);
-      margin: 12px 14px 0;
-      height: 14px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      position: relative;
-    }
-    .np-bar::before {
-      content: "";
-      position: absolute;
-      top: 6px;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: rgba(244, 241, 234, 0.13);
-      border-radius: 2px;
-    }
-    .np-bar span {
-      position: absolute;
-      top: 6px;
-      left: 0;
-      height: 2px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-      border-radius: 2px;
-    }
-    .np-bar:hover::before { background: rgba(244, 241, 234, 0.22); }
-
-    .np-foot {
+    .timeline {
+      flex: 1 1 auto;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 4px 15px 13px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.58rem;
-      color: var(--muted-2);
-      letter-spacing: 0.05em;
+      gap: 10px;
+      min-width: 120px;
     }
-    .np-foot a { color: var(--muted); text-decoration: none; }
-    .np-foot a:hover { color: var(--gold); }
+    .time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+      flex: 0 0 auto;
+    }
 
-    .np-fallback {
+    .vol { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .vol-btn {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .vol-btn:hover { background: var(--surface-low); color: var(--ink); }
+    .vol-btn svg { width: 17px; height: 17px; }
+    .vol input[type="range"] { width: 74px; }
+
+    .yt-link {
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+    .yt-link:hover { background: var(--surface-low); color: var(--bronze); }
+
+    /* range */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      margin: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold) var(--p, 0%), var(--surface-high) var(--p, 0%), var(--surface-high) 100%);
+      cursor: pointer;
+    }
+    input[type="range"]:focus-visible { outline-offset: 4px; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+
+    .player-fallback {
       display: none;
-      margin: 0 14px 14px;
-      padding: 9px 12px;
-      border: 1px solid var(--gold-line);
-      border-radius: 8px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.62rem;
-      color: var(--gold-2);
+      margin: 0;
+      padding: 12px 16px;
       text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--bronze);
       text-decoration: none;
     }
-    .player.fallback .np-fallback { display: block; }
-    .player.fallback .np-live { display: none; }
+    .player.failed .player-inner { display: none; }
+    .player.failed .player-fallback { display: block; }
+    .player.failed .player-fallback:hover { text-decoration: underline; }
+
+    #audio { display: none; }
 
     /* ============================================================
-       Reveal
+       Revelação
        ============================================================ */
     [data-reveal] {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+      transform: translateY(16px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
     }
     [data-reveal].in { opacity: 1; transform: none; }
 
     /* ============================================================
        Responsivo
        ============================================================ */
-    @media (max-width: 980px) {
+    @media (max-width: 1024px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .term { max-width: 540px; }
-      .stack-grid { grid-template-columns: 1fr 1fr; }
-      .split { grid-template-columns: 1fr; }
-      .contact-inner { grid-template-columns: 1fr; align-items: start; }
-    }
-
-    @media (max-width: 860px) {
-      .nav-links { display: none; }
-      .nav .btn { padding: 10px 16px; font-size: 0.78rem; }
-      .projects { grid-template-columns: 1fr; }
-      .sec-head .hint { display: none; }
-    }
-
-    @media (max-width: 620px) {
-      .wrap { width: calc(100% - 36px); }
+      .dossier-card { max-width: 560px; }
+      .track-grid { grid-template-columns: repeat(2, 1fr); }
       .stack-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: clamp(3rem, 17vw, 4.2rem); }
-      .hero-meta { font-size: 0.62rem; gap: 8px 16px; }
-      .roadmap li { grid-template-columns: 34px 1fr; gap: 12px; }
-      .roadmap .tag { grid-column: 2; justify-self: start; margin-top: 6px; }
-      .player { right: 14px; bottom: 14px; }
-      .np { width: calc(100vw - 28px); }
-      .term-body { font-size: 0.58rem; line-height: 1.85; white-space: pre-wrap; word-break: break-word; overflow-x: hidden; }
-      .quote-mark { font-size: 6rem; }
-      .marquee span { font-size: 1.1rem; padding: 0 18px; }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      .nav-actions .btn-secondary { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      .projects { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: 1fr; }
+      .track-grid { grid-template-columns: 1fr; }
+      .track.wide .wide-inner { display: block; }
+      .contact-top { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 36px); }
+      .hero h1 { font-size: clamp(32px, 9.4vw, 40px); }
+      .metric b { font-size: 21px; }
+      .nav-actions .btn-primary { display: none; }
+      .player-inner {
+        flex-wrap: wrap;
+        row-gap: 8px;
+        padding: 10px 12px 12px;
+      }
+      .cover { width: 42px; height: 42px; }
+      .meta { flex: 1 1 auto; }
+      .timeline { order: 10; flex-basis: 100%; }
+      .vol, .yt-link { display: none; }
+      body { padding-bottom: 152px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
       [data-reveal] { opacity: 1; transform: none; }
-      .marquee-track { animation: none; }
     }
   </style>
 </head>
 <body>
 
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-
-  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+  <a class="skip" href="#conteudo" data-i18n="nav.skip">Pular para o conteúdo</a>
 
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="#topo">Kauã Batista <i aria-hidden="true"></i></a>
-      <nav aria-label="Navegação principal">
+      <a class="brand" href="#topo" aria-label="Kauã Batista — início">
+        <span class="brand-name" data-i18n="brand">Kauã Batista</span>
+        <i aria-hidden="true"></i>
+      </a>
+
+      <nav aria-label="Principal">
         <ul class="nav-links">
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#stack">Stack</a></li>
-          <li><a href="#ia">IA</a></li>
-          <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#contato">Contato</a></li>
+          <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
+          <li><a href="#ia" data-i18n="nav.ai">Trilha de IA</a></li>
+          <li><a href="#stack" data-i18n="nav.stack">Stack</a></li>
+          <li><a href="#servicos" data-i18n="nav.services">Serviços</a></li>
+          <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
         </ul>
       </nav>
-      <a class="btn btn-ghost btn-sm" href="https://github.com/kauabsousatech" target="_blank" rel="noopener">
-        GitHub
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
+
+      <div class="nav-actions">
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang-btn="pt" class="active" aria-pressed="true">PT</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a class="btn btn-secondary btn-sm" href="https://github.com/kauabsousatech" target="_blank" rel="noopener">
+          <span data-i18n="nav.github">GitHub</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+
+        <a class="btn btn-primary btn-sm" href="#contato">
+          <span data-i18n="nav.cta">Fale comigo</span>
+        </a>
+
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu" data-i18n-aria="nav.menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <ul>
+        <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
+        <li><a href="#ia" data-i18n="nav.ai">Trilha de IA</a></li>
+        <li><a href="#stack" data-i18n="nav.stack">Stack</a></li>
+        <li><a href="#servicos" data-i18n="nav.services">Serviços</a></li>
+        <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+      </ul>
     </div>
   </header>
 
@@ -1302,116 +1046,289 @@
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <span class="eyebrow">Portfólio · 2026</span>
-            <h1>Kauã <em>Batista</em></h1>
-            <p class="hero-role">Back-end developer <span>·</span> estudante de Engenharia de IA</p>
-            <p class="hero-lead">
-              Escrevo APIs em Java + Spring, automatizo o trabalho chato com agentes de IA
-              e estudo como colocar LLM dentro de produto de verdade — não só em demo.
+            <div class="hero-top">
+              <span class="badge">
+                <span class="dot" aria-hidden="true"></span>
+                <span data-i18n="hero.badge">8º semestre · Ciência da Computação · Brasil</span>
+              </span>
+              <span class="hero-handle">@kauabsousatech</span>
+            </div>
+
+            <h1 data-i18n-html="hero.h1">Back-end e <span class="accent">Engenharia de IA</span> aplicada.</h1>
+
+            <p class="lead" data-i18n="hero.lead">
+              Sou Kauã Batista de Sousa — estou fechando Ciência da Computação e construindo
+              back-ends confiáveis em Java e Spring Boot, ao lado de agentes de IA em Python,
+              pipelines de RAG e avaliações que medem o que o modelo entrega.
             </p>
+
             <div class="hero-actions">
-              <a class="btn btn-gold" href="#projetos">
-                Ver projetos
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <a class="btn btn-primary" href="#projetos">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7l1.6 11h10.8L19 7M5 7h14M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/></svg>
+                <span data-i18n="hero.cta1">Ver projetos</span>
               </a>
-              <a class="btn btn-ghost" href="#ia">
-                Trilha de IA
+              <a class="btn btn-secondary" href="https://github.com/kauabsousatech" target="_blank" rel="noopener">
+                <span data-i18n="hero.cta2">Ler perfil no GitHub</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
               </a>
             </div>
-            <div class="hero-meta">
-              <span>8º semestre · Ciência da Computação</span>
-              <span>Brasil</span>
-              <span>ouvindo BK’ — Movimento</span>
+
+            <div class="metrics">
+              <div class="metric">
+                <b>8/8</b>
+                <span data-i18n="hero.m1">Semestre de CC</span>
+              </div>
+              <div class="metric">
+                <b>09</b>
+                <span data-i18n="hero.m2">Repositórios públicos</span>
+              </div>
+              <div class="metric">
+                <b class="is-gold">07</b>
+                <span data-i18n="hero.m3">Trilhas de IA</span>
+              </div>
             </div>
           </div>
 
-          <div class="term" data-reveal>
-            <div class="term-bar">
-              <i></i><i></i><i></i>
-              <span class="term-file">kaua@dev — zsh</span>
-              <span class="term-tag"><b></b> AI engineering</span>
+          <div class="dossier-card" data-reveal>
+            <img class="emblem" src="assets/img/emblem.svg" alt="" aria-hidden="true" width="520" height="240" fetchpriority="high">
+            <div class="dossier">
+              <div class="dossier-head">
+                <span>kaua@dev:~$ cat foco.txt</span>
+                <i aria-hidden="true"></i>
+              </div>
+              <ol>
+                <li><b>1.</b><span data-i18n="hero.d1">Escrever back-ends que aguentam produção.</span></li>
+                <li><b>2.</b><span data-i18n="hero.d2">Colocar IA dentro de produto de verdade (não só no chat).</span></li>
+                <li><b>3.</b><span data-i18n="hero.d3">Medir a qualidade da resposta com evals e tracing.</span></li>
+              </ol>
             </div>
-            <pre class="term-body"><code><span class="p">kaua@dev</span><span class="c">:~$</span> whoami
-<span class="o">desenvolvedor back-end · estudante de ai engineering</span>
-
-<span class="p">kaua@dev</span><span class="c">:~$</span> cat foco.txt
-<span class="n">1.</span> escrever back-end que aguenta produção
-<span class="n">2.</span> colocar IA dentro de produto de verdade (não só no chat)
-<span class="n">3.</span> medir se a resposta ficou boa
-
-<span class="p">kaua@dev</span><span class="c">:~$</span> <span class="cursor"></span></code></pre>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= MARQUEE ================= -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          <span>Java</span><b>◆</b><span>Spring Boot</span><b>◆</b><span>PostgreSQL</span><b>◆</b><span>LLMs</span><b>◆</b><span>RAG</span><b>◆</b><span>Agentes</span><b>◆</b><span>Python</span><b>◆</b><span>Automação</span><b>◆</b><span>APIs</span><b>◆</b>
+    <!-- ================= PROJETOS ================= -->
+    <section class="sec sec--low" id="projetos">
+      <div class="wrap">
+        <div class="head-row">
+          <div class="head-copy">
+            <span class="eyebrow" data-i18n="proj.eyebrow">Repositórios no GitHub</span>
+            <h2 class="h2" data-i18n="proj.title">Trabalho de engenharia selecionado</h2>
+          </div>
+          <p class="lead" style="margin:0;max-width:420px" data-i18n-html="proj.intro">>
+            Automação orientada a produção, APIs para agentes e serviços Spring Boot —
+            tudo saindo de <span class="mono" style="color:var(--ink)">kauabsousatech</span>.
+          </p>
         </div>
-        <div class="marquee-group">
-          <span>Java</span><b>◆</b><span>Spring Boot</span><b>◆</b><span>PostgreSQL</span><b>◆</b><span>LLMs</span><b>◆</b><span>RAG</span><b>◆</b><span>Agentes</span><b>◆</b><span>Python</span><b>◆</b><span>Automação</span><b>◆</b><span>APIs</span><b>◆</b>
+
+        <div class="projects">
+          <a class="project" href="https://github.com/kauabsousatech/garimpo" target="_blank" rel="noopener" data-reveal>
+            <header>
+              <div>
+                <h3>garimpo</h3>
+                <p class="meta" data-i18n="p1.meta">TypeScript · API para agentes · Automação</p>
+              </div>
+              <span class="badge" data-i18n="p1.badge">Destaque</span>
+            </header>
+            <p data-i18n="p1.desc">
+              Pipeline open source de prospecção do Google Maps ao Pix: encontra negócios locais,
+              gera site de prévia, faz a abordagem no WhatsApp e expõe API para agentes como
+              Claude Code, Codex e n8n.
+            </p>
+            <div class="tags">
+              <span class="tag">TypeScript</span>
+              <span class="tag">WhatsApp</span>
+              <span class="tag">Pix / Stripe</span>
+            </div>
+            <footer>
+              <span class="project-cta">
+                <span data-i18n="p1.cta">Ver repositório</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+              <span class="project-note" data-i18n="p1.note">Licença MIT</span>
+            </footer>
+          </a>
+
+          <a class="project" href="https://github.com/kauabsousatech/aprendendo-api-rest" target="_blank" rel="noopener" data-reveal>
+            <header>
+              <div>
+                <h3>aprendendo-api-rest</h3>
+                <p class="meta" data-i18n="p2.meta">Java · Spring Boot · Security</p>
+              </div>
+              <span class="badge badge--plain" data-i18n="p2.badge">Back-end</span>
+            </header>
+            <p data-i18n="p2.desc">
+              API REST de controle de estoque com autenticação via Spring Boot e Spring Security,
+              com endpoints estruturados, validação e integridade dos dados relacionais.
+            </p>
+            <div class="tags">
+              <span class="tag">Java</span>
+              <span class="tag">Spring Security</span>
+              <span class="tag">REST</span>
+            </div>
+            <footer>
+              <span class="project-cta">
+                <span data-i18n="p2.cta">Ver repositório</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+              <span class="project-note" data-i18n="p2.note">Serviço de API</span>
+            </footer>
+          </a>
+
+          <a class="project" href="https://github.com/kauabsousatech/Gerador-de-mensagem-automatica-com-meme" target="_blank" rel="noopener" data-reveal>
+            <header>
+              <div>
+                <h3 data-i18n="p3.title">Gerador de mensagem e imagem</h3>
+                <p class="meta" data-i18n="p3.meta">Java · Automação server-side</p>
+              </div>
+            </header>
+            <p data-i18n="p3.desc">
+              Aplicação server-side em Java para composição programática de texto sobre imagem
+              e envio automatizado de mensagens.
+            </p>
+            <div class="tags">
+              <span class="tag">Java</span>
+              <span class="tag" data-i18n="p3.tag2">Processamento de imagem</span>
+            </div>
+            <footer>
+              <span class="project-cta">
+                <span data-i18n="p3.cta">Ver repositório</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </footer>
+          </a>
+
+          <a class="project" href="https://github.com/kauabsousatech" target="_blank" rel="noopener" data-reveal>
+            <header>
+              <div>
+                <h3 data-i18n="p4.title">Este portfólio</h3>
+                <p class="meta" data-i18n="p4.meta">HTML · CSS · JavaScript</p>
+              </div>
+            </header>
+            <p data-i18n="p4.desc">
+              Site pessoal em HTML, CSS e JavaScript puro, sem build e sem framework,
+              com versão em português e inglês.
+            </p>
+            <div class="tags">
+              <span class="tag">HTML / CSS</span>
+              <span class="tag">GitHub Pages</span>
+            </div>
+            <footer>
+              <span class="project-cta">
+                <span data-i18n="p4.cta">Ver outros repositórios</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </footer>
+          </a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- ================= SOBRE ================= -->
-    <section class="sec" id="sobre">
+    <!-- ================= AI TRACK ================= -->
+    <section class="sec" id="ia">
       <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-num">01</span>
-          <h2>Sobre</h2>
-          <span class="rule"></span>
-          <span class="hint">quem escreveu isso</span>
-        </div>
-
-        <div class="split">
-          <div class="prose" data-reveal>
-            <p>
-              Me chamo <strong>Kauã Batista de Sousa</strong>. Estou no 8º semestre de Ciência da Computação
-              e meu dia a dia é dividido entre brincar com <em>agentes de IA</em> e com
-              <em>marketing digital</em>.
-            </p>
-            <p>
-              Enquanto tiver token, largo um agente pra resolver o trabalho chato: um canal dark,
-              um UGC de afiliado ou um sistema meu. Gosto de transformar ideia solta em coisa
-              funcionando — de preferência com um <code>docker run</code> no final.
-            </p>
-            <p>
-              O que me move é a parte difícil: não só consumir um modelo, mas entender o que
-              acontece entre o prompt e a resposta e colocar isso dentro de um sistema
-              que aguenta produção.
+        <div class="head-row">
+          <div class="head-copy">
+            <span class="eyebrow" data-i18n="ai.eyebrow">Roadmap de Engenharia de IA</span>
+            <h2 class="h2" data-i18n="ai.title">Do prompt à produção</h2>
+            <p class="lead" data-i18n="ai.intro">
+              Não é só chamar uma API de chat: é entender o que acontece entre o prompt e a
+              resposta e entregar comportamento confiável dentro de sistemas reais.
             </p>
           </div>
+          <div class="filters" role="group" aria-label="Filtrar trilhas">
+            <button type="button" class="filter active" data-filter="all" data-i18n="ai.f.all">Todas (7)</button>
+            <button type="button" class="filter" data-filter="core" data-i18n="ai.f.core">Fundamentos</button>
+            <button type="button" class="filter" data-filter="agents" data-i18n="ai.f.agents">RAG &amp; Agentes</button>
+            <button type="button" class="filter" data-filter="ops" data-i18n="ai.f.ops">Evals &amp; Ops</button>
+          </div>
+        </div>
 
-          <aside class="aside-card" data-reveal>
-            <h3>Atualmente</h3>
-            <ul>
-              <li>Fechando a graduação em <b>Ciência da Computação</b></li>
-              <li>Estudando <b>LLMs, RAG e agentes</b> aplicados a back-end</li>
-              <li>Construindo projetos que juntam <b>API + automação + IA</b></li>
-              <li>Muito de vez em quando codo <b>bobagem</b></li>
-            </ul>
-          </aside>
+        <div class="track-grid" id="trackGrid">
+          <article class="track" data-group="core" data-reveal>
+            <div class="track-top">
+              <span class="label" data-i18n="ai.1.label">Fundamentos</span>
+              <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/></svg>
+            </div>
+            <h3 data-i18n="ai.1.title">Fundamentos de LLM</h3>
+            <p data-i18n="ai.1.desc">Tokens, janela de contexto, embeddings, temperatura e custo por token.</p>
+          </article>
+
+          <article class="track" data-group="core" data-reveal>
+            <div class="track-top">
+              <span class="label" data-i18n="ai.2.label">Prompting</span>
+              <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg>
+            </div>
+            <h3 data-i18n="ai.2.title">Prompt Engineering</h3>
+            <p data-i18n="ai.2.desc">Few-shot, saída estruturada com JSON Schema e function calling determinístico.</p>
+          </article>
+
+          <article class="track" data-group="agents" data-reveal>
+            <div class="track-top">
+              <span class="label" data-i18n="ai.3.label">Recuperação</span>
+              <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="6" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M12 8.5v3M10.5 13.2 7.5 15M13.5 13.2l3 1.8"/></svg>
+            </div>
+            <h3 data-i18n="ai.3.title">Arquiteturas de RAG</h3>
+            <p data-i18n="ai.3.desc">Chunking de documentos, busca vetorial, re-ranking e citação verificável de fontes.</p>
+          </article>
+
+          <article class="track" data-group="agents" data-reveal>
+            <div class="track-top">
+              <span class="label" data-i18n="ai.4.label">Orquestração</span>
+              <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M9 13h.01M15 13h.01M12 8V5M9 18v2M15 18v2"/></svg>
+            </div>
+            <h3 data-i18n="ai.4.title">Agentes de IA &amp; MCP</h3>
+            <p data-i18n="ai.4.desc">Tool use, loops ReAct, Model Context Protocol e orquestração de múltiplas ferramentas.</p>
+          </article>
+
+          <article class="track" data-group="core" data-reveal>
+            <div class="track-top">
+              <span class="label" data-i18n="ai.5.label">Runtime</span>
+              <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg>
+            </div>
+            <h3 data-i18n="ai.5.title">Python para IA</h3>
+            <p data-i18n="ai.5.desc">Serviços FastAPI, SDKs de modelo, execução assíncrona e streaming de resposta.</p>
+          </article>
+
+          <article class="track" data-group="ops" data-reveal>
+            <div class="track-top">
+              <span class="label" data-i18n="ai.6.label">Qualidade</span>
+              <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+            </div>
+            <h3 data-i18n="ai.6.title">Evals &amp; Observabilidade</h3>
+            <p data-i18n="ai.6.desc">Datasets golden, suítes de regressão automatizadas e tracing de chamadas ao LLM.</p>
+          </article>
+
+          <article class="track wide" data-group="ops" data-reveal>
+            <div class="wide-inner">
+              <div class="wide-copy">
+                <div class="track-top" style="margin-bottom:6px">
+                  <span class="label" data-i18n="ai.7.label">Produção</span>
+                  <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 18h16M7 18v-5M12 18V7M17 18v-8"/></svg>
+                </div>
+                <h3 data-i18n="ai.7.title">Deploy &amp; Controle de custo</h3>
+              </div>
+              <p data-i18n="ai.7.desc" style="max-width:60ch">
+                Cache semântico, filas assíncronas, rate limit e monitoramento de gasto para
+                manter a IA rápida e viável.
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ================= STACK ================= -->
-    <section class="sec" id="stack">
+    <section class="sec sec--dark" id="stack">
       <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-num">02</span>
-          <h2>Stack</h2>
-          <span class="rule"></span>
-          <span class="hint">o que eu abro todo dia</span>
+        <div style="max-width:620px">
+          <span class="eyebrow" data-i18n="stack.eyebrow">Arsenal técnico</span>
+          <h2 class="h2" data-i18n="stack.title">Stack de engenharia</h2>
         </div>
 
-        <div class="stack-grid">
-          <article class="stack-card" data-reveal>
-            <h3>Back-end &amp; dados</h3>
+        <div class="stack-grid" style="margin-top:32px">
+          <div class="stack-card" data-reveal>
+            <h3 data-i18n="stack.c1">Back-end &amp; Dados</h3>
             <div class="chips">
               <span class="chip"><img src="assets/icons/java.svg" alt="" width="15" height="15" loading="lazy">Java</span>
               <span class="chip"><img src="assets/icons/springboot.svg" alt="" width="15" height="15" loading="lazy">Spring Boot</span>
@@ -1420,582 +1337,705 @@
               <span class="chip"><img src="assets/icons/mysql.svg" alt="" width="15" height="15" loading="lazy">MySQL</span>
               <span class="chip"><img src="assets/icons/cpp.svg" alt="" width="15" height="15" loading="lazy">C++</span>
             </div>
-          </article>
+          </div>
 
-          <article class="stack-card" data-reveal>
-            <h3>IA &amp; automação</h3>
+          <div class="stack-card" data-reveal>
+            <h3 data-i18n="stack.c2">IA &amp; Automação</h3>
             <div class="chips">
-              <span class="chip"><img src="assets/icons/python.svg" alt="" width="15" height="15" loading="lazy">Python</span>
-              <span class="chip"><img src="assets/icons/fastapi.svg" alt="" width="15" height="15" loading="lazy">FastAPI</span>
-              <span class="chip"><img src="assets/icons/anthropic.svg" alt="" width="15" height="15" loading="lazy">Claude API</span>
-              <span class="chip no-icon">OpenAI API</span>
-              <span class="chip no-icon">MCP</span>
-              <span class="chip"><img src="assets/icons/n8n.svg" alt="" width="15" height="15" loading="lazy">n8n</span>
+              <span class="chip chip--gold"><img src="assets/icons/python.svg" alt="" width="15" height="15" loading="lazy">Python</span>
+              <span class="chip chip--gold"><img src="assets/icons/fastapi.svg" alt="" width="15" height="15" loading="lazy">FastAPI</span>
+              <span class="chip chip--gold"><img src="assets/icons/anthropic.svg" alt="" width="15" height="15" loading="lazy">Claude API</span>
+              <span class="chip chip--gold">OpenAI API</span>
+              <span class="chip chip--gold">MCP</span>
+              <span class="chip chip--gold"><img src="assets/icons/n8n.svg" alt="" width="15" height="15" loading="lazy">n8n</span>
             </div>
-          </article>
+          </div>
 
-          <article class="stack-card" data-reveal>
-            <h3>Ferramentas</h3>
+          <div class="stack-card" data-reveal>
+            <h3 data-i18n="stack.c3">Ferramentas &amp; Infra</h3>
             <div class="chips">
               <span class="chip"><img src="assets/icons/git.svg" alt="" width="15" height="15" loading="lazy">Git</span>
               <span class="chip"><img src="assets/icons/github.svg" alt="" width="15" height="15" loading="lazy">GitHub</span>
               <span class="chip"><img src="assets/icons/docker.svg" alt="" width="15" height="15" loading="lazy">Docker</span>
-              <span class="chip"><img src="assets/icons/insomnia.svg" alt="" width="15" height="15" loading="lazy">Insomnia</span>
               <span class="chip"><img src="assets/icons/linux.svg" alt="" width="15" height="15" loading="lazy">Linux</span>
+              <span class="chip"><img src="assets/icons/insomnia.svg" alt="" width="15" height="15" loading="lazy">Insomnia</span>
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= AI ENGINEERING ================= -->
-    <section class="sec" id="ia">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-num">03</span>
-          <h2>AI Engineering</h2>
-          <span class="rule"></span>
-          <span class="hint">trilha de estudos</span>
-        </div>
-
-        <p class="ia-intro" data-reveal>
-          Meu objetivo não é só “usar ChatGPT”: é entender o que acontece entre o prompt e a
-          resposta — e entregar isso de forma <strong>confiável</strong> dentro de um sistema.
-        </p>
-
-        <div class="pipe" data-reveal>
-          <span class="pipe-step">pergunta</span>
-          <span class="pipe-arrow">→</span>
-          <span class="pipe-step">embeddings</span>
-          <span class="pipe-arrow">→</span>
-          <span class="pipe-step">busca vetorial</span>
-          <span class="pipe-arrow">→</span>
-          <span class="pipe-step">contexto</span>
-          <span class="pipe-arrow">→</span>
-          <span class="pipe-step accent">LLM + tools</span>
-          <span class="pipe-arrow">→</span>
-          <span class="pipe-step accent">resposta + fontes</span>
-          <p class="pipe-note">// o caminho que estou aprendendo a montar de ponta a ponta</p>
-        </div>
-
-        <ol class="roadmap">
-          <li data-reveal>
-            <span class="rm-num">01</span>
-            <div class="rm-body">
-              <h3>Fundamentos de LLM</h3>
-              <p>tokens, janela de contexto, embeddings, temperatura, custo por token</p>
-            </div>
-            <span class="tag ghost">base</span>
-          </li>
-          <li data-reveal>
-            <span class="rm-num">02</span>
-            <div class="rm-body">
-              <h3>Prompt Engineering</h3>
-              <p>few-shot, structured output (JSON Schema), function calling</p>
-            </div>
-            <span class="tag ghost">base</span>
-          </li>
-          <li data-reveal>
-            <span class="rm-num">03</span>
-            <div class="rm-body">
-              <h3>RAG</h3>
-              <p>chunking, busca vetorial, re-ranking, citação de fontes</p>
-            </div>
-            <span class="tag">em foco</span>
-          </li>
-          <li data-reveal>
-            <span class="rm-num">04</span>
-            <div class="rm-body">
-              <h3>Agentes</h3>
-              <p>tool use, loop ReAct, MCP, orquestração de ferramentas</p>
-            </div>
-            <span class="tag">em foco</span>
-          </li>
-          <li data-reveal>
-            <span class="rm-num">05</span>
-            <div class="rm-body">
-              <h3>Python para IA</h3>
-              <p>FastAPI, SDKs, async, streaming de resposta</p>
-            </div>
-            <span class="tag ghost">praticando</span>
-          </li>
-          <li data-reveal>
-            <span class="rm-num">06</span>
-            <div class="rm-body">
-              <h3>Evals &amp; observabilidade</h3>
-              <p>golden set, testes de regressão, tracing de chamadas</p>
-            </div>
-            <span class="tag ghost">próximo</span>
-          </li>
-          <li data-reveal>
-            <span class="rm-num">07</span>
-            <div class="rm-body">
-              <h3>Deploy &amp; custo</h3>
-              <p>cache, filas, rate limit, monitoramento de gasto</p>
-            </div>
-            <span class="tag ghost">próximo</span>
-          </li>
-        </ol>
-
-        <div class="ia-foot" data-reveal>
-          <span>
-            <b>Estudando agora:</b> montar um RAG de ponta a ponta (ingestão → busca → resposta
-            citada) e, principalmente, medir se a resposta ficou boa. Essa é a parte que
-            separa demo bonita de software confiável.
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PROJETOS ================= -->
-    <section class="sec" id="projetos">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-num">04</span>
-          <h2>Projetos</h2>
-          <span class="rule"></span>
-          <span class="hint">coisas que saíram do papel</span>
-        </div>
-
-        <div class="projects">
-          <a class="project" href="https://github.com/kauabsousatech/garimpo" target="_blank" rel="noopener" data-reveal>
-            <div class="project-top">
-              <span class="project-index">01</span>
-              <div class="project-tags">
-                <span>automação</span><span>agentes</span><span>pagamentos</span>
-              </div>
-            </div>
-            <h3>garimpo</h3>
-            <p>
-              Prospecção open source do Google Maps ao Pix: acha negócios, gera site-prévia,
-              conversa no WhatsApp e cobra por Pix, Mercado Pago ou Stripe. Expõe API para
-              agentes como Claude Code, Codex e n8n.
-            </p>
-            <span class="project-link">
-              ver repositório
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </span>
-          </a>
-
-          <a class="project" href="https://github.com/kauabsousatech/Gerador-de-mensagem-automatica-com-meme" target="_blank" rel="noopener" data-reveal>
-            <div class="project-top">
-              <span class="project-index">02</span>
-              <div class="project-tags">
-                <span>Java</span><span>server side</span>
-              </div>
-            </div>
-            <h3>Gerador de meme automático</h3>
-            <p>
-              Aplicação server side em Java que gera imagens com texto por cima e envia
-              automaticamente. Um dos projetos onde mais aprendi sobre manipulação de imagem
-              e agendamento no back-end.
-            </p>
-            <span class="project-link">
-              ver repositório
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </span>
-          </a>
-
-          <a class="project" href="https://github.com/kauabsousatech/aprendendo-api-rest" target="_blank" rel="noopener" data-reveal>
-            <div class="project-top">
-              <span class="project-index">03</span>
-              <div class="project-tags">
-                <span>Spring</span><span>REST</span><span>auth</span>
-              </div>
-            </div>
-            <h3>API REST de estoque</h3>
-            <p>
-              API REST de controle de estoque com autenticação via Spring Security. Projeto de
-              estudo para consolidar boas práticas de camadas, validação e segurança.
-            </p>
-            <span class="project-link">
-              ver repositório
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </span>
-          </a>
-
-          <a class="project" href="https://github.com/kauabsousatech" target="_blank" rel="noopener" data-reveal>
-            <div class="project-top">
-              <span class="project-index">04</span>
-              <div class="project-tags">
-                <span>HTML</span><span>CSS</span><span>JS</span>
-              </div>
-            </div>
-            <h3>Este portfólio</h3>
-            <p>
-              Página que você está vendo: HTML, CSS e JavaScript puro, sem framework e sem build.
-              Preto, branco e dourado, com player do YouTube na API nativa.
-            </p>
-            <span class="project-link">
-              ver outros repositórios
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CITAÇÃO / MÚSICA ================= -->
-    <section class="quote-sec">
-      <div class="wrap">
-        <div class="quote-wrap" data-reveal>
-          <span class="quote-mark" aria-hidden="true">“</span>
-          <blockquote>
-            <p>
-              Pense no preço que é fazer alguém pensar num mundo onde botam um preço
-              na cabeça de quem pensa.
-            </p>
-          </blockquote>
-          <p class="quote-author">BK’ — Movimento · O Líder em Movimento</p>
-          <div class="quote-actions">
-            <button class="btn btn-gold" type="button" data-play>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
-              Ouvir Movimento
-            </button>
-            <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=RgpbeTrSXHg" target="_blank" rel="noopener">
-              Abrir no YouTube
-            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= CONTATO ================= -->
-  </main>
-
-  <footer class="contact" id="contato">
-    <div class="wrap">
-      <div class="contact-inner">
-        <div data-reveal>
-          <span class="eyebrow">Contato</span>
-          <h2>Vamos trocar <em>ideia</em>.</h2>
-          <p>
-            Back-end, IA, automação ou só um projeto solto que você quer tirar do papel —
-            me chama que a gente conversa.
-          </p>
+    <!-- ================= SERVIÇOS ================= -->
+    <section class="sec" id="servicos">
+      <div class="wrap">
+        <div style="max-width:620px;margin-bottom:32px">
+          <span class="eyebrow" data-i18n="svc.eyebrow">Horizontes</span>
+          <h2 class="h2" data-i18n="svc.title">Pesquisa &amp; Serviços de cliente</h2>
         </div>
 
-        <div class="contact-links" data-reveal>
-          <a href="https://github.com/kauabsousatech" target="_blank" rel="noopener">
-            GitHub · @kauabsousatech
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        <div class="service-grid">
+          <article class="service" data-reveal>
+            <div>
+              <div class="service-top">
+                <span class="badge" data-i18n="svc.a.badge">Pesquisa acadêmica</span>
+                <svg class="svc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg>
+              </div>
+              <h3 data-i18n="svc.a.title">HCI &amp; Prompt Engineering</h3>
+              <p data-i18n="svc.a.desc">
+                Investigando como pessoas estruturam intenção, verificam respostas de modelo
+                e colaboram com interfaces agênticas. Espaço para papers, benchmarks e estudos
+                de interação.
+              </p>
+            </div>
+            <footer>
+              <span data-i18n="svc.a.footer">Arquivo — em breve</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </footer>
+          </article>
+
+          <article class="service" data-reveal>
+            <div>
+              <div class="service-top">
+                <span class="badge badge--plain" data-i18n="svc.b.badge">Consultoria &amp; build</span>
+                <svg class="svc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
+              </div>
+              <h3 data-i18n="svc.b.title">Landing pages &amp; fluxos de IA</h3>
+              <p data-i18n="svc.b.desc">
+                Landing pages de alta conversão com captura de leads automatizada, integrações
+                de WhatsApp e agentes, e back-ends de API sob medida para fundadores e negócios
+                digitais.
+              </p>
+            </div>
+            <footer>
+              <a href="#contato">
+                <span data-i18n="svc.b.cta">Solicitar escopo</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <span data-i18n="svc.b.footer">Aberto para projetos</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= CONTATO / RODAPÉ ================= -->
+  <footer class="contact" id="contato">
+    <div class="wrap">
+      <div class="contact-top">
+        <div class="contact-copy">
+          <span class="eyebrow" data-i18n="contact.eyebrow">Contato</span>
+          <h2 class="h2" data-i18n="contact.title">Vamos construir sistemas confiáveis.</h2>
+          <p class="quote">
+            “Pense no preço que é fazer alguém pensar num mundo onde botam um preço na cabeça
+            de quem pensa.”
+          </p>
+          <p class="quote-cap" data-i18n="contact.caption">— BK', Movimento</p>
+        </div>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://github.com/kauabsousatech" target="_blank" rel="noopener">
+            <span data-i18n="contact.github">GitHub</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
-          <a href="https://x.com/Kauasousatech" target="_blank" rel="noopener">
-            X · @Kauasousatech
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          <a class="btn btn-secondary" href="https://x.com/Kauasousatech" target="_blank" rel="noopener">
+            <span>X · @Kauasousatech</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
-          <a href="https://github.com/kauabsousatech?tab=repositories" target="_blank" rel="noopener">
-            Todos os repositórios
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          <a class="btn btn-secondary" href="https://github.com/kauabsousatech?tab=repositories" target="_blank" rel="noopener">
+            <span data-i18n="contact.repos">Repositórios</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
         </div>
       </div>
 
       <div class="foot">
-        <span>© <span id="year">2026</span> Kauã Batista de Sousa</span>
-        <span>feito com <b>HTML, CSS e café</b> — sem build, sem framework</span>
-        <span>trilha: <b>BK’ — Movimento</b></span>
+        <span data-i18n="foot.copy">© 2026 Kauã Batista de Sousa · Brasil</span>
+        <span data-i18n="foot.data">Dados de github.com/kauabsousatech</span>
+        <a href="privacidade.html" data-i18n="foot.privacy">Privacidade</a>
       </div>
     </div>
   </footer>
 
   <!-- ================= PLAYER ================= -->
-  <aside class="player" id="player" aria-label="Player de música — Movimento, do BK’">
-    <button class="fab" id="playerToggle" type="button" aria-controls="playerPanel" aria-expanded="false" aria-label="Abrir player de música">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
-    </button>
-
-    <div class="np" id="playerPanel" role="region" aria-label="Tocando agora: Movimento, do BK’">
-      <div class="np-stage" id="npStage">
-        <img class="np-cover" src="https://i.ytimg.com/vi/RgpbeTrSXHg/maxresdefault.jpg" alt="Capa do clipe Movimento, do BK’">
-        <div id="ytHost"></div>
-        <div class="np-scrim" aria-hidden="true"></div>
-        <div class="np-vignette" aria-hidden="true"></div>
-        <button class="np-bigplay" id="npBigPlay" type="button" aria-label="Tocar Movimento, do BK’">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
-        </button>
-        <span class="np-live"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> clique para tocar</span>
+  <aside class="player" id="player" aria-label="Player de música" data-i18n-aria="player.region">
+    <div class="player-inner">
+      <div class="cover">
+        <img src="assets/img/cover-movimento.svg" alt="" aria-hidden="true" width="46" height="46">
       </div>
 
-      <div class="np-info">
-        <div class="np-text">
-          <p class="np-eyebrow">trilha do portfólio</p>
-          <p class="np-title">Movimento <span>BK’</span></p>
-        </div>
-        <button class="np-play" id="npPlay" type="button" aria-label="Tocar Movimento, do BK’">
-          <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
-          <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-        </button>
+      <div class="meta">
+        <p class="kicker" data-i18n="player.kicker">Trilha do portfólio</p>
+        <p class="title">Movimento <span>BK'</span></p>
       </div>
 
-      <button class="np-bar" id="npBar" type="button" aria-label="Avançar ou voltar na música">
-        <span id="npFill"></span>
+      <button type="button" class="play" id="playBtn" aria-label="Tocar" data-i18n-aria="player.play">
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
       </button>
 
-      <div class="np-foot">
-        <span id="npCur">0:00</span>
-        <a href="https://www.youtube.com/watch?v=RgpbeTrSXHg" target="_blank" rel="noopener">YouTube ↗</a>
-        <span id="npDur">0:00</span>
+      <div class="timeline">
+        <span class="time" id="cur">0:00</span>
+        <input id="seek" type="range" min="0" max="0" value="0" step="1" aria-label="Progresso" data-i18n-aria="player.seek">
+        <span class="time" id="dur">0:00</span>
       </div>
 
-      <a class="np-fallback" href="https://www.youtube.com/watch?v=RgpbeTrSXHg" target="_blank" rel="noopener">
-        Player bloqueado — ouvir no YouTube ↗
-      </a>
+      <div class="vol">
+        <button type="button" class="vol-btn" id="muteBtn" aria-label="Volume" data-i18n-aria="player.volume">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9v6h3l5 4V5L7 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+        </button>
+        <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume" data-i18n-aria="player.volume">
+      </div>
+
+      <a class="yt-link" href="https://www.youtube.com/watch?v=RgpbeTrSXHg" target="_blank" rel="noopener" data-i18n="player.youtube">YouTube</a>
     </div>
+
+    <a class="player-fallback" href="https://www.youtube.com/watch?v=RgpbeTrSXHg" target="_blank" rel="noopener" data-i18n="player.fallback">Áudio indisponível — ouvir no YouTube</a>
+    <audio id="audio" src="assets/audio/movimento.mp3" preload="metadata"></audio>
   </aside>
 
   <script>
     /* ============================================================
-       Ano no rodapé
+       Dicionários PT / EN
        ============================================================ */
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const I18N = {
+      pt: {
+        "brand": "Kauã Batista",
+        "nav.skip": "Pular para o conteúdo",
+        "nav.projects": "Projetos",
+        "nav.ai": "Trilha de IA",
+        "nav.stack": "Stack",
+        "nav.services": "Serviços",
+        "nav.contact": "Contato",
+        "nav.github": "GitHub",
+        "nav.cta": "Fale comigo",
+        "nav.menu": "Abrir menu",
 
-    /* ============================================================
-       Barra de progresso de leitura
-       ============================================================ */
-    (function () {
-      const bar = document.getElementById('scrollLine');
-      let raf = 0;
-      function update() {
-        raf = 0;
-        const h = document.documentElement;
-        const max = h.scrollHeight - h.clientHeight;
-        const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
-        bar.style.width = pct + '%';
+        "hero.badge": "8º semestre · Ciência da Computação · Brasil",
+        "hero.h1": `Back-end e <span class="accent">Engenharia de IA</span> aplicada.`,
+        "hero.lead": "Sou Kauã Batista de Sousa — estou fechando Ciência da Computação e construindo back-ends confiáveis em Java e Spring Boot, ao lado de agentes de IA em Python, pipelines de RAG e avaliações que medem o que o modelo entrega.",
+        "hero.cta1": "Ver projetos",
+        "hero.cta2": "Ler perfil no GitHub",
+        "hero.m1": "Semestre de CC",
+        "hero.m2": "Repositórios públicos",
+        "hero.m3": "Trilhas de IA",
+        "hero.d1": "Escrever back-ends que aguentam produção.",
+        "hero.d2": "Colocar IA dentro de produto de verdade (não só no chat).",
+        "hero.d3": "Medir a qualidade da resposta com evals e tracing.",
+
+        "proj.eyebrow": "Repositórios no GitHub",
+        "proj.title": "Trabalho de engenharia selecionado",
+        "proj.intro": `Automação orientada a produção, APIs para agentes e serviços Spring Boot — tudo saindo de <span class="mono" style="color:var(--ink)">kauabsousatech</span>.`,
+
+        "p1.meta": "TypeScript · API para agentes · Automação",
+        "p1.badge": "Destaque",
+        "p1.desc": "Pipeline open source de prospecção do Google Maps ao Pix: encontra negócios locais, gera site de prévia, faz a abordagem no WhatsApp e expõe API para agentes como Claude Code, Codex e n8n.",
+        "p1.cta": "Ver repositório",
+        "p1.note": "Licença MIT",
+        "p2.meta": "Java · Spring Boot · Security",
+        "p2.badge": "Back-end",
+        "p2.desc": "API REST de controle de estoque com autenticação via Spring Boot e Spring Security, com endpoints estruturados, validação e integridade dos dados relacionais.",
+        "p2.cta": "Ver repositório",
+        "p2.note": "Serviço de API",
+        "p3.title": "Gerador de mensagem e imagem",
+        "p3.meta": "Java · Automação server-side",
+        "p3.desc": "Aplicação server-side em Java para composição programática de texto sobre imagem e envio automatizado de mensagens.",
+        "p3.tag2": "Processamento de imagem",
+        "p3.cta": "Ver repositório",
+        "p4.title": "Este portfólio",
+        "p4.meta": "HTML · CSS · JavaScript",
+        "p4.desc": "Site pessoal em HTML, CSS e JavaScript puro, sem build e sem framework, com versão em português e inglês.",
+        "p4.cta": "Ver outros repositórios",
+
+        "ai.eyebrow": "Roadmap de Engenharia de IA",
+        "ai.title": "Do prompt à produção",
+        "ai.intro": "Não é só chamar uma API de chat: é entender o que acontece entre o prompt e a resposta e entregar comportamento confiável dentro de sistemas reais.",
+        "ai.f.all": "Todas (7)",
+        "ai.f.core": "Fundamentos",
+        "ai.f.agents": "RAG & Agentes",
+        "ai.f.ops": "Evals & Ops",
+        "ai.1.label": "Fundamentos",
+        "ai.1.title": "Fundamentos de LLM",
+        "ai.1.desc": "Tokens, janela de contexto, embeddings, temperatura e custo por token.",
+        "ai.2.label": "Prompting",
+        "ai.2.title": "Prompt Engineering",
+        "ai.2.desc": "Few-shot, saída estruturada com JSON Schema e function calling determinístico.",
+        "ai.3.label": "Recuperação",
+        "ai.3.title": "Arquiteturas de RAG",
+        "ai.3.desc": "Chunking de documentos, busca vetorial, re-ranking e citação verificável de fontes.",
+        "ai.4.label": "Orquestração",
+        "ai.4.title": "Agentes de IA & MCP",
+        "ai.4.desc": "Tool use, loops ReAct, Model Context Protocol e orquestração de múltiplas ferramentas.",
+        "ai.5.label": "Runtime",
+        "ai.5.title": "Python para IA",
+        "ai.5.desc": "Serviços FastAPI, SDKs de modelo, execução assíncrona e streaming de resposta.",
+        "ai.6.label": "Qualidade",
+        "ai.6.title": "Evals & Observabilidade",
+        "ai.6.desc": "Datasets golden, suítes de regressão automatizadas e tracing de chamadas ao LLM.",
+        "ai.7.label": "Produção",
+        "ai.7.title": "Deploy & Controle de custo",
+        "ai.7.desc": "Cache semântico, filas assíncronas, rate limit e monitoramento de gasto para manter a IA rápida e viável.",
+
+        "stack.eyebrow": "Arsenal técnico",
+        "stack.title": "Stack de engenharia",
+        "stack.c1": "Back-end & Dados",
+        "stack.c2": "IA & Automação",
+        "stack.c3": "Ferramentas & Infra",
+
+        "svc.eyebrow": "Horizontes",
+        "svc.title": "Pesquisa & Serviços de cliente",
+        "svc.a.badge": "Pesquisa acadêmica",
+        "svc.a.title": "HCI & Prompt Engineering",
+        "svc.a.desc": "Investigando como pessoas estruturam intenção, verificam respostas de modelo e colaboram com interfaces agênticas. Espaço para papers, benchmarks e estudos de interação.",
+        "svc.a.footer": "Arquivo — em breve",
+        "svc.b.badge": "Consultoria & build",
+        "svc.b.title": "Landing pages & fluxos de IA",
+        "svc.b.desc": "Landing pages de alta conversão com captura de leads automatizada, integrações de WhatsApp e agentes, e back-ends de API sob medida para fundadores e negócios digitais.",
+        "svc.b.cta": "Solicitar escopo",
+        "svc.b.footer": "Aberto para projetos",
+
+        "contact.eyebrow": "Contato",
+        "contact.title": "Vamos construir sistemas confiáveis.",
+        "contact.caption": "— BK', Movimento",
+        "contact.github": "GitHub",
+        "contact.repos": "Repositórios",
+
+        "foot.copy": "© 2026 Kauã Batista de Sousa · Brasil",
+        "foot.data": "Dados de github.com/kauabsousatech",
+        "foot.privacy": "Privacidade",
+
+        "player.region": "Player de música",
+        "player.kicker": "Trilha do portfólio",
+        "player.play": "Tocar",
+        "player.pause": "Pausar",
+        "player.seek": "Progresso",
+        "player.volume": "Volume",
+        "player.mute": "Silenciar",
+        "player.unmute": "Ativar som",
+        "player.youtube": "YouTube",
+        "player.fallback": "Áudio indisponível — ouvir no YouTube"
+      },
+
+      en: {
+        "brand": "Kauã Batista",
+        "nav.skip": "Skip to content",
+        "nav.projects": "Projects",
+        "nav.ai": "AI Track",
+        "nav.stack": "Stack",
+        "nav.services": "Services",
+        "nav.contact": "Contact",
+        "nav.github": "GitHub",
+        "nav.cta": "Get in touch",
+        "nav.menu": "Open menu",
+
+        "hero.badge": "8/8 Computer Science · Brazil",
+        "hero.h1": `Back-end Systems &amp; <span class="accent">Applied AI</span> Engineering.`,
+        "hero.lead": "I'm Kauã Batista de Sousa — finishing my Computer Science degree while engineering reliable Java & Spring Boot back-ends alongside Python LLM agents, RAG pipelines, and evaluations that actually measure model output.",
+        "hero.cta1": "Explore projects",
+        "hero.cta2": "Read GitHub profile",
+        "hero.m1": "CS semester",
+        "hero.m2": "Public repos",
+        "hero.m3": "AI tracks",
+        "hero.d1": "Write back-ends that hold up in production.",
+        "hero.d2": "Embed AI inside real products (beyond chat).",
+        "hero.d3": "Measure output quality with evals & tracing.",
+
+        "proj.eyebrow": "GitHub Repositories",
+        "proj.title": "Selected Engineering Work",
+        "proj.intro": `Production-oriented automation, agent APIs, and Spring Boot services sourced from <span class="mono" style="color:var(--ink)">kauabsousatech</span>.`,
+
+        "p1.meta": "TypeScript · Agent API · Automation",
+        "p1.badge": "Featured",
+        "p1.desc": "Open-source prospecting pipeline from Google Maps to Pix: discovers local businesses, generates preview sites, handles WhatsApp outreach, and exposes an API for Claude Code, Codex, and n8n agents.",
+        "p1.cta": "View repository",
+        "p1.note": "MIT License",
+        "p2.meta": "Java · Spring Boot · Security",
+        "p2.badge": "Back-end",
+        "p2.desc": "Inventory control REST API built with Spring Boot and Spring Security authentication, enforcing structured endpoints, validation, and relational data integrity.",
+        "p2.cta": "View repository",
+        "p2.note": "API Service",
+        "p3.title": "Auto Message & Image Generator",
+        "p3.meta": "Java · Server-side automation",
+        "p3.desc": "Server-side Java application for programmatic image-text composition and automated message delivery.",
+        "p3.tag2": "Image processing",
+        "p3.cta": "View repository",
+        "p4.title": "This portfolio",
+        "p4.meta": "HTML · CSS · JavaScript",
+        "p4.desc": "Personal site in plain HTML, CSS, and JavaScript — no build, no framework — with Portuguese and English versions.",
+        "p4.cta": "Browse other repositories",
+
+        "ai.eyebrow": "AI Engineering Roadmap",
+        "ai.title": "From Prompt to Production",
+        "ai.intro": "Not just calling a chat API: it's understanding what happens between the prompt and the response, and delivering reliable behavior inside real systems.",
+        "ai.f.all": "All (7)",
+        "ai.f.core": "Foundations",
+        "ai.f.agents": "RAG & Agents",
+        "ai.f.ops": "Evals & Ops",
+        "ai.1.label": "Foundations",
+        "ai.1.title": "LLM Fundamentals",
+        "ai.1.desc": "Tokens, context windows, embeddings, temperature, and cost-per-token economics.",
+        "ai.2.label": "Prompting",
+        "ai.2.title": "Prompt Engineering",
+        "ai.2.desc": "Few-shot patterns, structured output via JSON Schema, and deterministic function calling.",
+        "ai.3.label": "Retrieval",
+        "ai.3.title": "RAG Architectures",
+        "ai.3.desc": "Document chunking, vector similarity search, re-ranking, and verifiable source citations.",
+        "ai.4.label": "Orchestration",
+        "ai.4.title": "AI Agents & MCP",
+        "ai.4.desc": "Tool use, ReAct reasoning loops, Model Context Protocol, and multi-tool orchestration.",
+        "ai.5.label": "Runtime",
+        "ai.5.title": "Python for AI",
+        "ai.5.desc": "FastAPI services, model SDKs, async execution, and real-time response streaming.",
+        "ai.6.label": "Quality",
+        "ai.6.title": "Evals & Observability",
+        "ai.6.desc": "Golden datasets, automated regression suites, and end-to-end LLM call tracing.",
+        "ai.7.label": "Production",
+        "ai.7.title": "Deploy & Cost Control",
+        "ai.7.desc": "Semantic caching, async job queues, rate limiting, and spend monitoring to keep AI features fast and economically viable.",
+
+        "stack.eyebrow": "Technical Arsenal",
+        "stack.title": "Core Engineering Stack",
+        "stack.c1": "Back-end & Data",
+        "stack.c2": "AI & Automation",
+        "stack.c3": "Tooling & Infra",
+
+        "svc.eyebrow": "Expanding Horizons",
+        "svc.title": "Research & Client Services",
+        "svc.a.badge": "Academic Research",
+        "svc.a.title": "HCI & Prompt Engineering",
+        "svc.a.desc": "Investigating how humans structure intent, verify model outputs, and collaborate with agentic interfaces. A space for papers, benchmarks, and interaction studies.",
+        "svc.a.footer": "Archive — Coming soon",
+        "svc.b.badge": "Consulting & Build",
+        "svc.b.title": "Landing Pages & AI Workflows",
+        "svc.b.desc": "High-conversion landing pages paired with automated lead capture, WhatsApp/agent integrations, and custom API back-ends tailored for founders and digital businesses.",
+        "svc.b.cta": "Request project scope",
+        "svc.b.footer": "Open for projects",
+
+        "contact.eyebrow": "Connect",
+        "contact.title": "Let's build reliable systems.",
+        "contact.caption": "— BK', Movimento",
+        "contact.github": "GitHub",
+        "contact.repos": "Repositories",
+
+        "foot.copy": "© 2026 Kauã Batista de Sousa · Brazil",
+        "foot.data": "Data sourced from github.com/kauabsousatech",
+        "foot.privacy": "Privacy",
+
+        "player.region": "Music player",
+        "player.kicker": "Portfolio track",
+        "player.play": "Play",
+        "player.pause": "Pause",
+        "player.seek": "Progress",
+        "player.volume": "Volume",
+        "player.mute": "Mute",
+        "player.unmute": "Unmute",
+        "player.youtube": "YouTube",
+        "player.fallback": "Audio unavailable — listen on YouTube"
       }
-      window.addEventListener('scroll', function () {
-        if (!raf) raf = requestAnimationFrame(update);
-      }, { passive: true });
-      update();
-    })();
+    };
 
-    /* ============================================================
-       Reveal ao rolar
-       ============================================================ */
-    (function () {
-      const items = document.querySelectorAll('[data-reveal]');
-      if (!('IntersectionObserver' in window)) {
-        items.forEach(function (el) { el.classList.add('in'); });
-        return;
+    const META = {
+      pt: {
+        title: "Kauã Batista — Back-end & Engenharia de IA",
+        desc: "Portfólio de Kauã Batista de Sousa: back-end em Java e Spring Boot, agentes de IA em Python, pipelines de RAG e evals."
+      },
+      en: {
+        title: "Kauã Batista — Back-end & Applied AI Engineering",
+        desc: "Portfolio of Kauã Batista de Sousa: Java and Spring Boot back-ends, Python AI agents, RAG pipelines, and evals."
       }
-      const io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            io.unobserve(e.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-      items.forEach(function (el) { io.observe(el); });
+    };
+
+    let currentLang = "pt";
+
+    function t(key) {
+      const dict = I18N[currentLang] || I18N.pt;
+      return dict[key] != null ? dict[key] : (I18N.pt[key] != null ? I18N.pt[key] : "");
+    }
+
+    function setMeta(selector, content) {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute("content", content);
+    }
+
+    function setLang(lang, persist) {
+      if (!I18N[lang]) lang = "pt";
+      currentLang = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n");
+        const value = t(key);
+        if (value) el.textContent = value;
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n-html");
+        const value = t(key);
+        if (value) el.innerHTML = value;
+      });
+
+      document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n-aria");
+        const value = t(key);
+        if (value) el.setAttribute("aria-label", value);
+      });
+
+      document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+
+      const meta = META[lang] || META.pt;
+      document.title = meta.title;
+      setMeta('meta[name="description"]', meta.desc);
+      setMeta('meta[property="og:title"]', meta.title);
+      setMeta('meta[property="og:description"]', meta.desc);
+      setMeta('meta[property="og:locale"]', lang === "en" ? "en_US" : "pt_BR");
+
+      document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+        const active = btn.getAttribute("data-lang-btn") === lang;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      if (persist) {
+        try { localStorage.setItem("kaua-lang", lang); } catch (e) {}
+      }
+
+      syncPlayerLabels();
+    }
+
+    /* ============================================================
+       Menu mobile
+       ============================================================ */
+    (function () {
+      const btn = document.getElementById("menuBtn");
+      const menu = document.getElementById("mobileMenu");
+      if (!btn || !menu) return;
+
+      function close() {
+        menu.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+      }
+
+      btn.addEventListener("click", function () {
+        const willOpen = menu.hidden;
+        menu.hidden = !willOpen;
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
+
+      menu.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", close);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") close();
+      });
     })();
 
     /* ============================================================
-       Link ativo na navegação
+       Filtros da trilha de IA
        ============================================================ */
     (function () {
-      if (!('IntersectionObserver' in window)) return;
-      const links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
-      const map = {};
-      links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-      const secs = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
-      const io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          links.forEach(function (a) { a.classList.remove('active'); });
-          const a = map[e.target.id];
-          if (a) a.classList.add('active');
+      const buttons = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+      const tracks = Array.prototype.slice.call(document.querySelectorAll(".track"));
+      if (!buttons.length) return;
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const filter = btn.getAttribute("data-filter");
+          buttons.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          tracks.forEach(function (card) {
+            const show = filter === "all" || card.getAttribute("data-group") === filter;
+            card.hidden = !show;
+          });
         });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      secs.forEach(function (s) { io.observe(s); });
+      });
     })();
 
     /* ============================================================
-       Player — BK' / Movimento (YouTube IFrame API)
+       Player de áudio
        ============================================================ */
+    let syncPlayerLabels = function () {};
+
     (function () {
-      const VIDEO_ID = 'RgpbeTrSXHg';
-      const WATCH_URL = 'https://www.youtube.com/watch?v=' + VIDEO_ID;
+      const player = document.getElementById("player");
+      const audio = document.getElementById("audio");
+      const playBtn = document.getElementById("playBtn");
+      const seek = document.getElementById("seek");
+      const cur = document.getElementById("cur");
+      const dur = document.getElementById("dur");
+      const vol = document.getElementById("vol");
+      const muteBtn = document.getElementById("muteBtn");
+      if (!player || !audio) return;
 
-      const root = document.getElementById('player');
-      const fab = document.getElementById('playerToggle');
-      const stage = document.getElementById('npStage');
-      const bigPlay = document.getElementById('npBigPlay');
-      const playBtn = document.getElementById('npPlay');
-      const bar = document.getElementById('npBar');
-      const fill = document.getElementById('npFill');
-      const curEl = document.getElementById('npCur');
-      const durEl = document.getElementById('npDur');
-
-      let player = null;
-      let ready = false;
-      let apiRequested = false;
-      let pendingPlay = false;
       let failed = false;
-      let tick = null;
+      let lastVol = 0.8;
 
       function fmt(sec) {
         sec = Math.max(0, Math.floor(sec || 0));
         const m = Math.floor(sec / 60);
         const s = sec % 60;
-        return m + ':' + (s < 10 ? '0' + s : s);
+        return m + ":" + (s < 10 ? "0" + s : s);
       }
 
-      function open(force) {
-        const isOpen = typeof force === 'boolean' ? force : !root.classList.contains('open');
-        root.classList.toggle('open', isOpen);
-        fab.setAttribute('aria-expanded', String(isOpen));
-        fab.setAttribute('aria-label', isOpen ? 'Fechar player de música' : 'Abrir player de música');
-        return isOpen;
+      function paint(el) {
+        const min = parseFloat(el.min) || 0;
+        const max = parseFloat(el.max) || 0;
+        const val = parseFloat(el.value) || 0;
+        const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+        el.style.setProperty("--p", pct + "%");
       }
 
-      function fail() {
-        if (failed) return;
+      function applyVolume(v) {
+        v = Math.min(1, Math.max(0, v));
+        audio.volume = v;
+        vol.value = String(v);
+        paint(vol);
+        muteBtn.classList.toggle("is-muted", v === 0);
+      }
+
+      syncPlayerLabels = function () {
+        const playing = !audio.paused && !audio.ended;
+        playBtn.setAttribute("aria-label", t(playing ? "player.pause" : "player.play"));
+        muteBtn.setAttribute("aria-label", t(audio.volume === 0 ? "player.unmute" : "player.mute"));
+      };
+
+      audio.addEventListener("loadedmetadata", function () {
+        dur.textContent = fmt(audio.duration);
+        seek.max = String(Math.floor(audio.duration) || 0);
+        paint(seek);
+      });
+
+      // garante duração mesmo se o metadata chegou antes do listener
+      function syncDuration() {
+        if (isFinite(audio.duration) && audio.duration > 0) {
+          dur.textContent = fmt(audio.duration);
+          seek.max = String(Math.floor(audio.duration));
+          paint(seek);
+        }
+      }
+      audio.addEventListener("durationchange", syncDuration);
+      audio.addEventListener("canplay", syncDuration);
+      if (audio.readyState >= 1) syncDuration();
+
+      audio.addEventListener("timeupdate", function () {
+        if (!isFinite(audio.duration)) return;
+        seek.value = String(Math.floor(audio.currentTime));
+        cur.textContent = fmt(audio.currentTime);
+        paint(seek);
+      });
+
+      audio.addEventListener("play", function () {
+        player.classList.add("playing");
+        syncPlayerLabels();
+      });
+
+      audio.addEventListener("pause", function () {
+        player.classList.remove("playing");
+        syncPlayerLabels();
+      });
+
+      audio.addEventListener("ended", function () {
+        player.classList.remove("playing");
+        audio.currentTime = 0;
+        seek.value = "0";
+        cur.textContent = "0:00";
+        paint(seek);
+        syncPlayerLabels();
+      });
+
+      audio.addEventListener("error", function () {
         failed = true;
-        root.classList.remove('started', 'playing');
-        root.classList.add('fallback');
-        stopTick();
-      }
+        player.classList.add("failed");
+      });
 
-      function startTick() {
-        stopTick();
-        tick = setInterval(function () {
-          if (!player || !ready) return;
-          const d = player.getDuration() || 0;
-          const c = player.getCurrentTime() || 0;
-          fill.style.width = d ? Math.min(100, (c / d) * 100) + '%' : '0%';
-          curEl.textContent = fmt(c);
-          durEl.textContent = fmt(d);
-        }, 400);
-      }
-
-      function stopTick() {
-        if (tick) { clearInterval(tick); tick = null; }
-      }
-
-      function onCreate(apiPlayer) {
-        player = apiPlayer;
-        ready = true;
-        durEl.textContent = fmt(player.getDuration());
-        if (pendingPlay) {
-          pendingPlay = false;
-          root.classList.add('started');
-          player.playVideo();
-        }
-      }
-
-      function create() {
-        if (player || failed) return;
-        if (!window.YT || !window.YT.Player) { fail(); return; }
-        try {
-          player = new YT.Player('ytHost', {
-            videoId: VIDEO_ID,
-            playerVars: {
-              controls: 0,
-              modestbranding: 1,
-              rel: 0,
-              playsinline: 1,
-              disablekb: 1,
-              fs: 0,
-              origin: location.origin
-            },
-            events: {
-              onReady: function (e) { onCreate(e.target); },
-              onStateChange: function (e) {
-                const playing = e.data === window.YT.PlayerState.PLAYING;
-                root.classList.toggle('playing', playing);
-                playBtn.setAttribute('aria-label', playing ? 'Pausar Movimento, do BK’' : 'Tocar Movimento, do BK’');
-                bigPlay.setAttribute('aria-label', playing ? 'Pausar Movimento, do BK’' : 'Tocar Movimento, do BK’');
-                if (playing) startTick(); else stopTick();
-                if (e.data === window.YT.PlayerState.ENDED) {
-                  player.seekTo(0, true);
-                  root.classList.remove('playing');
-                  stopTick();
-                  fill.style.width = '0%';
-                  curEl.textContent = '0:00';
-                }
-              },
-              onError: function () { fail(); }
-            }
+      playBtn.addEventListener("click", function () {
+        if (failed) return;
+        if (audio.paused) {
+          const p = audio.play();
+          if (p && p.catch) p.catch(function () {
+            failed = true;
+            player.classList.add("failed");
           });
-        } catch (err) {
-          fail();
-        }
-      }
-
-      function loadApi() {
-        if (failed) return;
-        if (window.YT && window.YT.Player) { create(); return; }
-        if (apiRequested) return;
-        apiRequested = true;
-        window.onYouTubeIframeAPIReady = create;
-
-        const s = document.createElement('script');
-        s.src = 'https://www.youtube.com/iframe_api';
-        s.async = true;
-        s.onerror = fail;
-        document.head.appendChild(s);
-
-        // se a API não carregar (bloqueador de anúncio, rede), cai no fallback
-        setTimeout(function () {
-          if (!ready && !(window.YT && window.YT.Player)) fail();
-        }, 8000);
-      }
-
-      function toggle() {
-        if (failed) return;
-        if (!open(true)) return;
-        if (!player || !ready) {
-          pendingPlay = true;
-          root.classList.add('started');
-          loadApi();
-          return;
-        }
-        root.classList.add('started');
-        const state = player.getPlayerState();
-        if (state === 1) player.pauseVideo();
-        else player.playVideo();
-      }
-
-      fab.addEventListener('click', function () { open(true); });
-
-      [bigPlay, playBtn].forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          toggle();
-        });
-      });
-
-      stage.addEventListener('click', function () {
-        if (root.classList.contains('playing')) {
-          if (player && ready) player.pauseVideo();
         } else {
-          toggle();
+          audio.pause();
         }
       });
 
-      bar.addEventListener('click', function (e) {
-        if (!player || !ready) return;
-        const rect = bar.getBoundingClientRect();
-        const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-        const dur = player.getDuration() || 0;
-        player.seekTo(pct * dur, true);
-        fill.style.width = (pct * 100) + '%';
-        curEl.textContent = fmt(pct * dur);
+      seek.addEventListener("input", function () {
+        if (!isFinite(audio.duration)) return;
+        audio.currentTime = parseFloat(seek.value) || 0;
+        cur.textContent = fmt(audio.currentTime);
+        paint(seek);
       });
 
-      // botão "Ouvir Movimento" da seção de citação
-      document.querySelectorAll('[data-play]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          toggle();
+      vol.addEventListener("input", function () {
+        lastVol = parseFloat(vol.value) || 0;
+        applyVolume(lastVol);
+        try { localStorage.setItem("kaua-vol", String(lastVol)); } catch (e) {}
+      });
+
+      muteBtn.addEventListener("click", function () {
+        if (audio.volume === 0) {
+          applyVolume(lastVol || 0.8);
+        } else {
+          lastVol = audio.volume;
+          applyVolume(0);
+        }
+        try { localStorage.setItem("kaua-vol", String(audio.volume)); } catch (e) {}
+        syncPlayerLabels();
+      });
+
+      // volume inicial
+      let savedVol = 0.8;
+      try {
+        const stored = parseFloat(localStorage.getItem("kaua-vol"));
+        if (!isNaN(stored)) savedVol = stored;
+      } catch (e) {}
+      lastVol = savedVol || 0.8;
+      applyVolume(savedVol);
+
+      paint(seek);
+
+    })();
+
+    /* ============================================================
+       Idioma (init + toggle)
+       ============================================================ */
+    (function () {
+      let lang = "pt";
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fromUrl = params.get("lang");
+        const stored = localStorage.getItem("kaua-lang");
+        if (fromUrl === "en" || fromUrl === "pt") lang = fromUrl;
+        else if (stored === "en" || stored === "pt") lang = stored;
+      } catch (e) {}
+      setLang(lang, false);
+
+      document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-lang-btn"), true);
         });
       });
+    })();
 
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && root.classList.contains('open')) {
-          open(false);
-          fab.focus();
-        }
-      });
+    /* ============================================================
+       Revelação ao rolar
+       ============================================================ */
+    (function () {
+      const items = document.querySelectorAll("[data-reveal]");
+      if (!("IntersectionObserver" in window)) {
+        items.forEach(function (el) { el.classList.add("in"); });
+        return;
+      }
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+      items.forEach(function (el) { io.observe(el); });
     })();
   </script>
 

@@ -1,0 +1,7 @@
+# referências e arquivos locais (não publicar)
+ignore/
+*.zip
+
+# sistema
+Thumbs.db
+.DS_Store

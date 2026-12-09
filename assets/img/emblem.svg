@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" width="520" height="240" role="img" aria-label="Emblema geométrico em preto e dourado representando sistemas modulares">
+  <rect width="520" height="240" fill="#141312"/>
+  <g stroke="#C89B3C" stroke-opacity=".16" stroke-width="1">
+    <path d="M0 40h520M0 80h520M0 120h520M0 160h520M0 200h520"/>
+    <path d="M40 0v240M120 0v240M200 0v240M280 0v240M360 0v240M440 0v240"/>
+  </g>
+  <g fill="none" stroke="#C89B3C">
+    <circle cx="120" cy="120" r="46" stroke-opacity=".5"/>
+    <circle cx="120" cy="120" r="70" stroke-opacity=".2"/>
+    <circle cx="120" cy="120" r="94" stroke-opacity=".08"/>
+  </g>
+  <g stroke="#C89B3C" stroke-width="1.4" stroke-opacity=".7">
+    <path d="M120 120 L200 64 H300"/>
+    <path d="M120 120 L240 176 H360"/>
+    <path d="M200 64 L240 176"/>
+  </g>
+  <g fill="#F0BF5C">
+    <circle cx="120" cy="120" r="4.5"/>
+    <circle cx="200" cy="64" r="3.2"/>
+    <circle cx="300" cy="64" r="3.2"/>
+    <circle cx="240" cy="176" r="3.2"/>
+    <circle cx="360" cy="176" r="3.2"/>
+  </g>
+  <g fill="#C89B3C" stroke="#C89B3C" stroke-width="1">
+    <rect x="330" y="92" width="16" height="16" fill-opacity=".18"/>
+    <rect x="356" y="92" width="16" height="16" fill-opacity=".08"/>
+    <rect x="382" y="92" width="16" height="16" fill-opacity=".18"/>
+    <rect x="408" y="92" width="16" height="16" fill-opacity=".08"/>
+    <rect x="434" y="92" width="16" height="16" fill-opacity=".18"/>
+  </g>
+  <text x="330" y="150" font-family="'IBM Plex Mono', 'Courier New', monospace" font-size="11" letter-spacing="3" fill="#8E9192">SYSTEM / MODULE</text>
+  <text x="28" y="222" font-family="'IBM Plex Mono', 'Courier New', monospace" font-size="10" letter-spacing="2.4" fill="#6f6b64">kaua@dev — 2026</text>
+</svg>
