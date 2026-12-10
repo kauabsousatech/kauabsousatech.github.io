@@ -590,12 +590,32 @@
     .track-top .tic { width: 20px; height: 20px; color: var(--gold); flex: 0 0 auto; }
     .track-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
     .track-check {
+      appearance: none;
+      -webkit-appearance: none;
       width: 18px;
       height: 18px;
       margin: 0;
-      accent-color: var(--gold);
-      cursor: pointer;
+      border: 1.5px solid var(--outline-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      position: relative;
       flex: 0 0 auto;
+      cursor: default;
+    }
+    .track-check:checked {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    .track-check:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 4px;
+      height: 8px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
     }
     .track:has(.track-check:checked) { border-color: rgba(200, 155, 60, 0.55); }
     .track h3 {
@@ -787,6 +807,7 @@
       border-radius: 14px;
       box-shadow: 0 18px 50px rgba(28, 27, 27, 0.16), 0 2px 8px rgba(28, 27, 27, 0.06);
     }
+    body.player-hidden { padding-bottom: 84px; }
     .player-inner {
       display: flex;
       align-items: center;
@@ -886,6 +907,41 @@
       border-radius: 6px;
     }
     .yt-link:hover { background: var(--surface-low); color: var(--bronze); }
+
+    .player-close {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .player-close:hover { background: var(--surface-low); color: var(--ink); }
+    .player-close svg { width: 14px; height: 14px; }
+
+    .player-open {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 79;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(28, 27, 27, 0.24), 0 2px 8px rgba(28, 27, 27, 0.1);
+      transition: background 0.12s ease-out, transform 0.12s ease-out;
+    }
+    .player-open:hover { background: #000; transform: scale(1.05); }
+    .player-open svg { width: 19px; height: 19px; }
 
     /* range */
     input[type="range"] {
@@ -1003,7 +1059,7 @@
   <header class="nav">
     <div class="wrap">
       <a class="brand" href="#topo" aria-label="Kauã Batista — início">
-        <span class="brand-name" data-i18n="brand">Kauã Batista</span>
+        <span class="brand-name" data-i18n="brand">Kauã Batista de Sousa</span>
         <i aria-hidden="true"></i>
       </a>
 
@@ -1083,16 +1139,12 @@
 
             <div class="metrics">
               <div class="metric">
-                <b>8/8</b>
+                <b class="is-gold">8/8</b>
                 <span data-i18n="hero.m1">Semestre de CC</span>
               </div>
               <div class="metric">
                 <b>09</b>
                 <span data-i18n="hero.m2">Repositórios públicos</span>
-              </div>
-              <div class="metric">
-                <b class="is-gold">07</b>
-                <span data-i18n="hero.m3">Trilhas de IA</span>
               </div>
             </div>
           </div>
@@ -1259,7 +1311,7 @@
               <span class="label" data-i18n="ai.1.label">Fundamentos</span>
               <span class="track-actions">
                 <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/></svg>
-                <input type="checkbox" class="track-check" data-track-check="ai.1" aria-labelledby="track-title-1" checked>
+                <input type="checkbox" class="track-check" data-track-check="ai.1" aria-labelledby="track-title-1" disabled checked>
               </span>
             </div>
             <h3 id="track-title-1" data-i18n="ai.1.title">Fundamentos de LLM</h3>
@@ -1271,11 +1323,23 @@
               <span class="label" data-i18n="ai.2.label">Prompting</span>
               <span class="track-actions">
                 <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg>
-                <input type="checkbox" class="track-check" data-track-check="ai.2" aria-labelledby="track-title-2" checked>
+                <input type="checkbox" class="track-check" data-track-check="ai.2" aria-labelledby="track-title-2" disabled checked>
               </span>
             </div>
             <h3 id="track-title-2" data-i18n="ai.2.title">Prompt Engineering</h3>
             <p data-i18n="ai.2.desc">Few-shot, saída estruturada com JSON Schema e function calling determinístico.</p>
+          </article>
+
+          <article class="track" data-group="core" data-reveal>
+            <div class="track-top">
+              <span class="label" data-i18n="ai.5.label">Runtime</span>
+              <span class="track-actions">
+                <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg>
+                <input type="checkbox" class="track-check" data-track-check="ai.5" aria-labelledby="track-title-5" disabled checked>
+              </span>
+            </div>
+            <h3 id="track-title-5" data-i18n="ai.5.title">Python para IA</h3>
+            <p data-i18n="ai.5.desc">Serviços FastAPI, SDKs de modelo, execução assíncrona e streaming de resposta.</p>
           </article>
 
           <article class="track" data-group="agents" data-reveal>
@@ -1283,7 +1347,7 @@
               <span class="label" data-i18n="ai.3.label">Recuperação</span>
               <span class="track-actions">
                 <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="6" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M12 8.5v3M10.5 13.2 7.5 15M13.5 13.2l3 1.8"/></svg>
-                <input type="checkbox" class="track-check" data-track-check="ai.3" aria-labelledby="track-title-3">
+                <input type="checkbox" class="track-check" data-track-check="ai.3" aria-labelledby="track-title-3" disabled>
               </span>
             </div>
             <h3 id="track-title-3" data-i18n="ai.3.title">Arquiteturas de RAG</h3>
@@ -1295,23 +1359,11 @@
               <span class="label" data-i18n="ai.4.label">Orquestração</span>
               <span class="track-actions">
                 <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M9 13h.01M15 13h.01M12 8V5M9 18v2M15 18v2"/></svg>
-                <input type="checkbox" class="track-check" data-track-check="ai.4" aria-labelledby="track-title-4">
+                <input type="checkbox" class="track-check" data-track-check="ai.4" aria-labelledby="track-title-4" disabled>
               </span>
             </div>
             <h3 id="track-title-4" data-i18n="ai.4.title">Agentes de IA &amp; MCP</h3>
             <p data-i18n="ai.4.desc">Tool use, loops ReAct, Model Context Protocol e orquestração de múltiplas ferramentas.</p>
-          </article>
-
-          <article class="track" data-group="core" data-reveal>
-            <div class="track-top">
-              <span class="label" data-i18n="ai.5.label">Runtime</span>
-              <span class="track-actions">
-                <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg>
-                <input type="checkbox" class="track-check" data-track-check="ai.5" aria-labelledby="track-title-5" checked>
-              </span>
-            </div>
-            <h3 id="track-title-5" data-i18n="ai.5.title">Python para IA</h3>
-            <p data-i18n="ai.5.desc">Serviços FastAPI, SDKs de modelo, execução assíncrona e streaming de resposta.</p>
           </article>
 
           <article class="track" data-group="ops" data-reveal>
@@ -1319,7 +1371,7 @@
               <span class="label" data-i18n="ai.6.label">Qualidade</span>
               <span class="track-actions">
                 <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-                <input type="checkbox" class="track-check" data-track-check="ai.6" aria-labelledby="track-title-6">
+                <input type="checkbox" class="track-check" data-track-check="ai.6" aria-labelledby="track-title-6" disabled>
               </span>
             </div>
             <h3 id="track-title-6" data-i18n="ai.6.title">Evals &amp; Observabilidade</h3>
@@ -1333,7 +1385,7 @@
                   <span class="label" data-i18n="ai.7.label">Produção</span>
                   <span class="track-actions">
                     <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 18h16M7 18v-5M12 18V7M17 18v-8"/></svg>
-                    <input type="checkbox" class="track-check" data-track-check="ai.7" aria-labelledby="track-title-7">
+                    <input type="checkbox" class="track-check" data-track-check="ai.7" aria-labelledby="track-title-7" disabled>
                   </span>
                 </div>
                 <h3 id="track-title-7" data-i18n="ai.7.title">Deploy &amp; Controle de custo</h3>
@@ -1514,11 +1566,19 @@
       </div>
 
       <a class="yt-link" href="https://www.youtube.com/watch?v=RgpbeTrSXHg" target="_blank" rel="noopener" data-i18n="player.youtube">YouTube</a>
+
+      <button type="button" class="player-close" id="playerClose" aria-label="Ocultar player" data-i18n-aria="player.hide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </div>
 
     <a class="player-fallback" href="https://www.youtube.com/watch?v=RgpbeTrSXHg" target="_blank" rel="noopener" data-i18n="player.fallback">Áudio indisponível — ouvir no YouTube</a>
     <audio id="audio" src="assets/audio/movimento.mp3" preload="metadata"></audio>
   </aside>
+
+  <button type="button" class="player-open" id="playerOpen" aria-label="Mostrar player" data-i18n-aria="player.show" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+  </button>
 
   <script>
     /* ============================================================
@@ -1526,7 +1586,7 @@
        ============================================================ */
     const I18N = {
       pt: {
-        "brand": "Kauã Batista",
+        "brand": "Kauã Batista de Sousa",
         "nav.skip": "Pular para o conteúdo",
         "nav.projects": "Projetos",
         "nav.ai": "Trilha de IA",
@@ -1544,7 +1604,6 @@
         "hero.cta2": "Ver perfil no GitHub",
         "hero.m1": "Semestre de CC",
         "hero.m2": "Repositórios públicos",
-        "hero.m3": "Trilhas de IA",
         "hero.d1": "Desenvolver sistemas com propósito.",
         "hero.d2": "Colocar IA dentro de produto de verdade (não só no chat).",
         "hero.d3": "Testar o que funciona no marketing digital.",
@@ -1640,11 +1699,13 @@
         "player.mute": "Silenciar",
         "player.unmute": "Ativar som",
         "player.youtube": "YouTube",
-        "player.fallback": "Áudio indisponível — ouvir no YouTube"
+        "player.fallback": "Áudio indisponível — ouvir no YouTube",
+        "player.hide": "Ocultar player",
+        "player.show": "Mostrar player"
       },
 
       en: {
-        "brand": "Kauã Batista",
+        "brand": "Kauã Batista de Sousa",
         "nav.skip": "Skip to content",
         "nav.projects": "Projects",
         "nav.ai": "AI Track",
@@ -1758,7 +1819,9 @@
         "player.mute": "Mute",
         "player.unmute": "Unmute",
         "player.youtube": "YouTube",
-        "player.fallback": "Audio unavailable — listen on YouTube"
+        "player.fallback": "Audio unavailable — listen on YouTube",
+        "player.hide": "Hide player",
+        "player.show": "Show player"
       }
     };
 
@@ -1874,37 +1937,6 @@
             card.hidden = !show;
           });
         });
-      });
-    })();
-
-    /* ============================================================
-       Checkboxes do roadmap
-       ============================================================ */
-    (function () {
-      const boxes = Array.prototype.slice.call(document.querySelectorAll("[data-track-check]"));
-      if (!boxes.length) return;
-
-      let saved = {};
-      try {
-        saved = JSON.parse(localStorage.getItem("kaua-roadmap") || "{}") || {};
-      } catch (e) {
-        saved = {};
-      }
-
-      function persist() {
-        const state = {};
-        boxes.forEach(function (box) {
-          state[box.getAttribute("data-track-check")] = box.checked;
-        });
-        try { localStorage.setItem("kaua-roadmap", JSON.stringify(state)); } catch (e) {}
-      }
-
-      boxes.forEach(function (box) {
-        const key = box.getAttribute("data-track-check");
-        if (Object.prototype.hasOwnProperty.call(saved, key)) {
-          box.checked = !!saved[key];
-        }
-        box.addEventListener("change", persist);
       });
     })();
 
@@ -2074,6 +2106,32 @@
           setLang(btn.getAttribute("data-lang-btn"), true);
         });
       });
+    })();
+
+    /* ============================================================
+       Ocultar / mostrar player
+       ============================================================ */
+    (function () {
+      const player = document.getElementById("player");
+      const openBtn = document.getElementById("playerOpen");
+      const closeBtn = document.getElementById("playerClose");
+      if (!player || !openBtn || !closeBtn) return;
+
+      function setHidden(hiddenState, persist) {
+        player.hidden = hiddenState;
+        openBtn.hidden = !hiddenState;
+        document.body.classList.toggle("player-hidden", hiddenState);
+        if (persist) {
+          try { localStorage.setItem("kaua-player-hidden", hiddenState ? "1" : "0"); } catch (e) {}
+        }
+      }
+
+      closeBtn.addEventListener("click", function () { setHidden(true, true); });
+      openBtn.addEventListener("click", function () { setHidden(false, true); });
+
+      let hiddenState = false;
+      try { hiddenState = localStorage.getItem("kaua-player-hidden") === "1"; } catch (e) {}
+      setHidden(hiddenState, false);
     })();
 
     /* ============================================================
