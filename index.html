@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Kauã Batista — Back-end &amp; Engenharia de IA</title>
-  <meta name="description" content="Portfólio de Kauã Batista de Sousa: back-end em Java e Spring Boot, agentes de IA em Python, pipelines de RAG e evals.">
-  <meta name="author" content="Kauã Batista de Sousa">
+  <title>Kauã Sousa — Back-end &amp; Engenharia de IA</title>
+  <meta name="description" content="Portfólio de Kauã Sousa: back-end em Java e Spring Boot, agentes de IA em Python, pipelines de RAG e evals.">
+  <meta name="author" content="Kauã Sousa">
   <meta name="theme-color" content="#FCF9F8">
   <meta name="color-scheme" content="light">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="Kauã Batista">
-  <meta property="og:title" content="Kauã Batista — Back-end &amp; Engenharia de IA">
+  <meta property="og:site_name" content="Kauã Sousa">
+  <meta property="og:title" content="Kauã Sousa — Back-end &amp; Engenharia de IA">
   <meta property="og:description" content="Back-end em Java e Spring Boot, agentes de IA em Python, pipelines de RAG e evals.">
   <meta property="og:image" content="https://kauabsousatech.github.io/assets/img/emblem.svg">
   <meta name="twitter:card" content="summary">
@@ -731,7 +731,8 @@
       font-size: 12px;
       color: var(--ink-2);
     }
-    .service footer a {
+    .service footer a,
+    .service footer .service-cta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -741,8 +742,18 @@
       color: var(--ink);
       text-decoration: none;
     }
-    .service footer a:hover { color: var(--bronze); }
-    .service footer a svg { width: 15px; height: 15px; }
+    .service footer a:hover,
+    .service--link:hover .service-cta { color: var(--bronze); }
+    .service footer a svg,
+    .service footer .service-cta svg { width: 15px; height: 15px; }
+    .service--link {
+      text-decoration: none;
+      transition: border-color 0.12s ease-out, transform 0.12s ease-out;
+    }
+    .service--link:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
 
     /* ============================================================
        Contato / rodapé
@@ -1058,8 +1069,8 @@
 
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="#topo" aria-label="Kauã Batista — início">
-        <span class="brand-name" data-i18n="brand">Kauã Batista de Sousa</span>
+      <a class="brand" href="#topo" aria-label="Kauã Sousa — início">
+        <span class="brand-name" data-i18n="brand">Kauã Sousa</span>
         <i aria-hidden="true"></i>
       </a>
 
@@ -1069,6 +1080,7 @@
           <li><a href="#ia" data-i18n="nav.ai">Trilha de IA</a></li>
           <li><a href="#stack" data-i18n="nav.stack">Stack</a></li>
           <li><a href="#servicos" data-i18n="nav.services">Serviços</a></li>
+          <li><a href="servicos/landing-pages/index.html" data-i18n="nav.lps">Landing pages</a></li>
           <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
         </ul>
       </nav>
@@ -1100,6 +1112,7 @@
         <li><a href="#ia" data-i18n="nav.ai">Trilha de IA</a></li>
         <li><a href="#stack" data-i18n="nav.stack">Stack</a></li>
         <li><a href="#servicos" data-i18n="nav.services">Serviços</a></li>
+        <li><a href="servicos/landing-pages/index.html" data-i18n="nav.lps">Landing pages</a></li>
         <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
       </ul>
     </div>
@@ -1475,7 +1488,7 @@
             </footer>
           </article>
 
-          <article class="service" data-reveal>
+          <a class="service service--link" href="servicos/landing-pages/index.html" data-reveal>
             <div>
               <div class="service-top">
                 <span class="badge badge--plain" data-i18n="svc.b.badge">Consultoria &amp; build</span>
@@ -1483,19 +1496,17 @@
               </div>
               <h3 data-i18n="svc.b.title">Landing pages &amp; fluxos de IA</h3>
               <p data-i18n="svc.b.desc">
-                Landing pages de alta conversão com captura de leads automatizada, integrações
-                de WhatsApp e agentes, e back-ends de API sob medida para fundadores e negócios
-                digitais.
+                Landing pages sob medida para negócios locais, prestadores de serviço e operações digitais — com foco em WhatsApp, captura de leads e automações com IA.
               </p>
             </div>
             <footer>
-              <a href="#contato">
-                <span data-i18n="svc.b.cta">Solicitar escopo</span>
+              <span class="service-cta">
+                <span data-i18n="svc.b.cta">Ver página de landing pages</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
+              </span>
               <span data-i18n="svc.b.footer">Aberto para projetos</span>
             </footer>
-          </article>
+          </a>
         </div>
       </div>
     </section>
@@ -1525,6 +1536,10 @@
             <span>X · @Kauasousatech</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
+          <a class="btn btn-secondary" href="https://instagram.com/kauabsousatech" target="_blank" rel="noopener">
+            <span>Instagram · @kauabsousatech</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
           <a class="btn btn-secondary" href="https://github.com/kauabsousatech?tab=repositories" target="_blank" rel="noopener">
             <span data-i18n="contact.repos">Repositórios</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
@@ -1533,7 +1548,7 @@
       </div>
 
       <div class="foot">
-        <span data-i18n="foot.copy">© 2026 Kauã Batista de Sousa · Brasil</span>
+        <span data-i18n="foot.copy">© 2026 Kauã Sousa · Brasil</span>
         <span data-i18n="foot.data">Dados de github.com/kauabsousatech</span>
         <a href="privacidade.html" data-i18n="foot.privacy">Privacidade</a>
       </div>
@@ -1591,12 +1606,13 @@
        ============================================================ */
     const I18N = {
       pt: {
-        "brand": "Kauã Batista de Sousa",
+        "brand": "Kauã Sousa",
         "nav.skip": "Pular para o conteúdo",
         "nav.projects": "Projetos",
         "nav.ai": "Trilha de IA",
         "nav.stack": "Stack",
         "nav.services": "Serviços",
+        "nav.lps": "Landing pages",
         "nav.contact": "Contato",
         "nav.github": "GitHub",
         "nav.cta": "Fale comigo",
@@ -1682,8 +1698,8 @@
         "svc.a.footer": "Arquivo — em breve",
         "svc.b.badge": "Consultoria & build",
         "svc.b.title": "Landing pages & fluxos de IA",
-        "svc.b.desc": "Landing pages de alta conversão com captura de leads automatizada, integrações de WhatsApp e agentes, e back-ends de API sob medida para fundadores e negócios digitais.",
-        "svc.b.cta": "Solicitar escopo",
+        "svc.b.desc": "Landing pages sob medida para negócios locais, prestadores de serviço e operações digitais — com foco em WhatsApp, captura de leads e automações com IA.",
+        "svc.b.cta": "Ver página de landing pages",
         "svc.b.footer": "Aberto para projetos",
 
         "contact.eyebrow": "Contato",
@@ -1692,7 +1708,7 @@
         "contact.github": "GitHub",
         "contact.repos": "Repositórios",
 
-        "foot.copy": "© 2026 Kauã Batista de Sousa · Brasil",
+        "foot.copy": "© 2026 Kauã Sousa · Brasil",
         "foot.data": "Dados de github.com/kauabsousatech",
         "foot.privacy": "Privacidade",
 
@@ -1711,12 +1727,13 @@
       },
 
       en: {
-        "brand": "Kauã Batista de Sousa",
+        "brand": "Kauã Sousa",
         "nav.skip": "Skip to content",
         "nav.projects": "Projects",
         "nav.ai": "AI Track",
         "nav.stack": "Stack",
         "nav.services": "Services",
+        "nav.lps": "Landing pages",
         "nav.contact": "Contact",
         "nav.github": "GitHub",
         "nav.cta": "Get in touch",
@@ -1803,8 +1820,8 @@
         "svc.a.footer": "Archive — Coming soon",
         "svc.b.badge": "Consulting & Build",
         "svc.b.title": "Landing Pages & AI Workflows",
-        "svc.b.desc": "High-conversion landing pages paired with automated lead capture, WhatsApp/agent integrations, and custom API back-ends tailored for founders and digital businesses.",
-        "svc.b.cta": "Request project scope",
+        "svc.b.desc": "Custom landing pages for local businesses, service providers, and digital operations — focused on WhatsApp conversion, lead capture, and AI automations.",
+        "svc.b.cta": "View landing pages",
         "svc.b.footer": "Open for projects",
 
         "contact.eyebrow": "Connect",
@@ -1813,7 +1830,7 @@
         "contact.github": "GitHub",
         "contact.repos": "Repositories",
 
-        "foot.copy": "© 2026 Kauã Batista de Sousa · Brazil",
+        "foot.copy": "© 2026 Kauã Sousa · Brazil",
         "foot.data": "Data sourced from github.com/kauabsousatech",
         "foot.privacy": "Privacy",
 
@@ -1834,12 +1851,12 @@
 
     const META = {
       pt: {
-        title: "Kauã Batista — Back-end & Engenharia de IA",
-        desc: "Portfólio de Kauã Batista de Sousa: back-end em Java e Spring Boot, agentes de IA em Python, pipelines de RAG e evals."
+        title: "Kauã Sousa — Back-end & Engenharia de IA",
+        desc: "Portfólio de Kauã Sousa: back-end em Java e Spring Boot, agentes de IA em Python, pipelines de RAG e evals."
       },
       en: {
-        title: "Kauã Batista — Back-end & Applied AI Engineering",
-        desc: "Portfolio of Kauã Batista de Sousa: Java and Spring Boot back-ends, Python AI agents, RAG pipelines, and evals."
+        title: "Kauã Sousa — Back-end & Applied AI Engineering",
+        desc: "Portfolio of Kauã Sousa: Java and Spring Boot back-ends, Python AI agents, RAG pipelines, and evals."
       }
     };
 
@@ -2171,7 +2188,8 @@
     "url": "https://kauabsousatech.github.io/",
     "sameAs": [
       "https://github.com/kauabsousatech",
-      "https://x.com/Kauasousatech"
+      "https://x.com/Kauasousatech",
+      "https://instagram.com/kauabsousatech"
     ]
   }
   </script>
