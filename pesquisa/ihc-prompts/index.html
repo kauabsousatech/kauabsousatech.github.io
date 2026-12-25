@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nota de Pesquisa — IHC &amp; Engenharia de Prompts | Kauã Sousa</title>
+  <meta name="description" content="TCC em Ciência da Computação (UDF): análise do uso de IA generativa por jovens de 14 a 20 anos e impacto do letramento crítico em engenharia de prompts na usabilidade (SUS), carga mental (NASA-R-TLX) e edição humana (Levenshtein).">
+  <meta name="author" content="Kauã Batista de Sousa">
+  <meta name="theme-color" content="#FCF9F8">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://kauabsousatech.github.io/pesquisa/ihc-prompts/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Kauã Sousa">
+  <meta property="og:title" content="Nota de Pesquisa — IHC &amp; Engenharia de Prompts (TCC UDF 2026)">
+  <meta property="og:description" content="Estudo quase-experimental (AB/BA) com estudantes de 14 a 20 anos avaliando SUS, NASA-R-TLX, re-prompts e Distância de Levenshtein.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1B1B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23C89B3C' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FCF9F8;
+      --surface: #FFFFFF;
+      --surface-low: #F6F3F2;
+      --surface-cont: #F0EDED;
+      --ink: #1C1B1B;
+      --ink-2: #444748;
+      --outline: #C4C7C7;
+      --outline-strong: #747878;
+      --gold: #C89B3C;
+      --gold-soft: #FFEFD6;
+      --bronze: #7B5900;
+      --gold-deep: #412D00;
+      --ok: #146c43;
+      --ok-soft: #d1f2e1;
+      --max: 1120px;
+      --nav: 70px;
+      --radius: 12px;
+      --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+      --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    svg { display: block; flex: 0 0 auto; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+    [hidden] { display: none !important; }
+    section[id] { scroll-margin-top: calc(var(--nav) + 18px); }
+
+    .wrap { width: min(100% - 40px, var(--max)); margin-inline: auto; }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--nav);
+      background: rgba(252, 249, 248, 0.9);
+      border-bottom: 1px solid var(--outline);
+      backdrop-filter: blur(12px);
+    }
+    .nav .wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .brand i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a { text-decoration: none; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    .lang {
+      display: inline-flex;
+      border: 1px solid var(--outline);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang button {
+      padding: 7px 10px;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .lang button + button { border-left: 1px solid var(--outline); }
+    .lang button.active { background: var(--ink); color: #fff; }
+
+    .menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--outline);
+      border-radius: 8px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .mobile-menu {
+      position: absolute;
+      top: var(--nav);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline);
+      padding: 8px 0 12px;
+    }
+    .mobile-menu ul { list-style: none; margin: 0; padding: 0; }
+    .mobile-menu a { display: block; padding: 12px 20px; text-decoration: none; font-size: 15px; border-bottom: 1px solid var(--surface-low); }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .badge--plain { background: var(--surface-cont); color: var(--ink); }
+    .badge--ok { background: var(--ok-soft); color: var(--ok); }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-low);
+      border: 1px solid var(--outline);
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero { padding: clamp(32px, 5vw, 56px) 0 clamp(40px, 6vw, 64px); border-bottom: 1px solid var(--outline); }
+    .crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 22px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .crumbs a { color: var(--bronze); text-decoration: none; }
+    .crumbs a:hover { text-decoration: underline; }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      max-width: 28ch;
+      text-wrap: balance;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 26px 0;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius);
+    }
+    .meta-item span { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--bronze); text-transform: uppercase; letter-spacing: 0.04em; }
+    .meta-item b { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+    .abstract-box {
+      padding: 22px 24px;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+    }
+    .abstract-box .lbl { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--bronze); text-transform: uppercase; letter-spacing: 0.06em; }
+    .abstract-box p { margin: 8px 0 0; font-size: 15px; color: var(--ink-2); line-height: 1.7; }
+
+    /* Seções */
+    .sec { padding: clamp(44px, 6vw, 72px) 0; border-bottom: 1px solid var(--outline); }
+    .sec--low { background: var(--surface-low); }
+    .sec-head { max-width: 680px; margin-bottom: 26px; }
+    .eyebrow { display: inline-block; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--bronze); text-transform: uppercase; letter-spacing: 0.04em; }
+    .h2 { margin: 8px 0 0; font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+    .lead { margin: 10px 0 0; font-size: 15px; color: var(--ink-2); line-height: 1.65; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-k { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--bronze); }
+    .card h3 { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.25; }
+    .card p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--outline); }
+
+    .callout-q {
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      background: #141312;
+      color: #F5F3EF;
+      margin-bottom: 22px;
+    }
+    .callout-q .lbl { font-family: var(--font-mono); font-size: 11px; color: #F0BF5C; text-transform: uppercase; letter-spacing: 0.06em; }
+    .callout-q p { margin: 8px 0 0; font-family: var(--font-display); font-size: clamp(17px, 2vw, 20px); font-weight: 500; line-height: 1.45; }
+
+    /* Tabela */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 680px; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--surface-cont); vertical-align: top; }
+    th { background: var(--surface-low); font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-2); border-bottom: 1px solid var(--outline); }
+    tr:last-child td { border-bottom: 0; }
+    td b { display: block; font-size: 14px; color: var(--ink); }
+    td .sub { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--bronze); margin-top: 2px; }
+
+    .stack-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; align-items: center; }
+    .stack-strip .lbl { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--bronze); text-transform: uppercase; margin-right: 4px; }
+
+    .list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; font-size: 14px; color: var(--ink-2); }
+    .list li { display: flex; align-items: flex-start; gap: 8px; }
+    .list svg { width: 16px; height: 16px; color: var(--bronze); margin-top: 3px; }
+    .list .ok { color: var(--ok); }
+
+    .footer { padding: 26px 0 34px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+    .footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 10px 18px; list-style: none; margin: 0; padding: 0; }
+    .foot-links a { text-decoration: none; }
+    .foot-links a:hover { color: var(--bronze); text-decoration: underline; }
+
+    @media (max-width: 960px) {
+      .meta-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      .grid-2, .grid-3, .grid-4, .meta-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 28px); }
+    }
+  </style>
+</head>
+<body id="topo">
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="../../index.html">
+        <span>Kauã Sousa</span>
+        <i aria-hidden="true"></i>
+      </a>
+
+      <nav aria-label="Principal">
+        <ul class="nav-links">
+          <li><a href="#resumo" data-i18n="nav.summary">Resumo</a></li>
+          <li><a href="#protocolo" data-i18n="nav.protocol">Protocolo</a></li>
+          <li><a href="#metricas" data-i18n="nav.metrics">Métricas</a></li>
+          <li><a href="#rubrica" data-i18n="nav.rubric">Rubrica</a></li>
+          <li><a href="#status" data-i18n="nav.status">Status</a></li>
+          <li><a href="../../index.html" data-i18n="nav.back">← Portfólio</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang-btn="pt" class="active" aria-pressed="true">PT</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <ul>
+        <li><a href="#resumo" data-i18n="nav.summary">Resumo</a></li>
+        <li><a href="#protocolo" data-i18n="nav.protocol">Protocolo</a></li>
+        <li><a href="#metricas" data-i18n="nav.metrics">Métricas</a></li>
+        <li><a href="#rubrica" data-i18n="nav.rubric">Rubrica</a></li>
+        <li><a href="#status" data-i18n="nav.status">Status</a></li>
+        <li><a href="../../index.html" data-i18n="nav.backFull">← Voltar ao portfólio</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO / RESUMO ================= -->
+    <section class="hero" id="resumo">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Trilha de navegação">
+          <a href="../../index.html" data-i18n="crumb.portfolio">Portfólio</a>
+          <span>/</span>
+          <span data-i18n="crumb.research">Pesquisa acadêmica</span>
+          <span>/</span>
+          <span data-i18n="crumb.current">IHC &amp; Engenharia de Prompts</span>
+        </nav>
+
+        <div class="badges-row">
+          <span class="badge" data-i18n="hero.b1">TCC · Ciência da Computação · UDF (2026)</span>
+          <span class="badge badge--plain" data-i18n="hero.b2">Coleta aguardando aprovação ética (CEP)</span>
+        </div>
+
+        <h1 data-i18n="hero.title">Interação Humano-Inteligência Artificial: Análise do uso de ferramentas de IA por jovens e do impacto do letramento crítico em engenharia de prompts na qualidade da interação</h1>
+
+        <div class="meta-grid">
+          <div class="meta-item"><span data-i18n="meta.author.l">Autor</span><b>Kauã Batista de Sousa</b></div>
+          <div class="meta-item"><span data-i18n="meta.field.l">Campo &amp; Amostra</span><b data-i18n="meta.field.v">Senac Gama/DF · n ≈ 30 · 14 a 20 anos</b></div>
+          <div class="meta-item"><span data-i18n="meta.env.l">Ambiente &amp; Análise</span><b>Microsoft Copilot · Python 3.11+</b></div>
+        </div>
+
+        <div class="abstract-box">
+          <span class="lbl" data-i18n="abs.label">Resumo oficial</span>
+          <p data-i18n="abs.text">O avanço da Inteligência Artificial Generativa (IAg) e dos Modelos de Linguagem de Grande Porte (LLMs) transformou o estudo de jovens, mas trouxe desafios de Interação Humano-Computador (IHC), como viés de automação, aceitação acrítica e sobrecarga cognitiva (prompt paralysis). Este projeto investiga o impacto de uma oficina de Engenharia de Prompts e letramento crítico na usabilidade percebida, na carga mental e na curadoria textual de estudantes. Adota-se delineamento quase-experimental misto, com pré e pós-teste pareado e alocação contrabalanceada AB/BA, em sessão presencial no Senac Gama/DF com cerca de 30 estudantes (14 a 20 anos). O protocolo articula diagnóstico inicial, oficina e reavaliação no Microsoft Copilot, mensurando usabilidade (SUS), carga cognitiva (NASA-R-TLX), estrutura de prompts, re-prompts, aceitação passiva e edição humana (Distância de Levenshtein), analisados em Python.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROBLEMA & PERGUNTA ================= -->
+    <section class="sec sec--low">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow" data-i18n="prob.eyebrow">Problema de pesquisa</span>
+          <h2 class="h2" data-i18n="prob.h2">Por que investigar a interação jovem-LLM</h2>
+        </div>
+
+        <div class="callout-q">
+          <span class="lbl" data-i18n="prob.qlabel">Pergunta de pesquisa (Seção 1.1)</span>
+          <p data-i18n="prob.q">Como a capacitação técnica em Engenharia de Prompts impacta a usabilidade percebida, o volume de iterações (re-prompts) e a qualidade da Interação Humano-Computador entre estudantes de 14 a 20 anos durante a execução de tarefas controladas de produção textual com LLMs?</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-k">01</span>
+            <h3 data-i18n="prob.1.t">Aceitação passiva e viés de automação</h3>
+            <p data-i18n="prob.1.d">Adesão acrítica ao primeiro output genérico da IA, reduzindo autoria intelectual e checagem crítica de imprecisões factuais.</p>
+          </article>
+          <article class="card">
+            <span class="card-k">02</span>
+            <h3 data-i18n="prob.2.t">Paralisia do prompt (prompt paralysis)</h3>
+            <p data-i18n="prob.2.d">Bloqueio cognitivo de usuários novatos ao tentar formular comandos sem dominar contexto, restrições e formato de saída.</p>
+          </article>
+          <article class="card">
+            <span class="card-k">03</span>
+            <h3 data-i18n="prob.3.t">Ciclo de re-prompts ineficientes</h3>
+            <p data-i18n="prob.3.d">Iterações corretivas repetidas para ajustar respostas vagas, elevando a carga mental e reduzindo a usabilidade percebida.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROTOCOLO AB/BA ================= -->
+    <section class="sec" id="protocolo">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow" data-i18n="prot.eyebrow">Delineamento experimental</span>
+          <h2 class="h2" data-i18n="prot.h2">Sessão presencial de 180 minutos (AB/BA)</h2>
+          <p class="lead" data-i18n="prot.lead">Delineamento quase-experimental misto com pré e pós-teste pareado e alocação contrabalanceada AB/BA para isolar o efeito da oficina sem viés de ordem ou dificuldade dos produtos fictícios.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card"><span class="card-k">14h00–14h30 · 30 min</span><h3 data-i18n="prot.1.t">Recepção, Ética e Perfil</h3><p data-i18n="prot.1.d">Conferência de TCLE/TALE, cartão pseudoanonimizado AB/BA e questionário de perfil (Q0–Q9).</p></article>
+          <article class="card"><span class="card-k">14h30–14h55 · 25 min</span><h3 data-i18n="prot.2.t">Fase 1 · Pré-teste</h3><p data-i18n="prot.2.d">15 min no Microsoft Copilot (sem instrução) + 10 min de registro do chat, texto final, NASA-R-TLX e SUS.</p></article>
+          <article class="card"><span class="card-k">14h55–15h55 · 60 min</span><h3 data-i18n="prot.3.t">Fase 2 · Oficina Prática</h3><p data-i18n="prot.3.d">Exposição dialogada sobre letramento crítico, 4 pilares e técnicas de Engenharia de Prompts em tema neutro.</p></article>
+          <article class="card"><span class="card-k">15h55–16h10 · 15 min</span><h3 data-i18n="prot.4.t">Intervalo Cognitivo</h3><p data-i18n="prot.4.d">Pausa obrigatória para hidratação e descanso visual, evitando fadiga na escala NASA-R-TLX.</p></article>
+          <article class="card"><span class="card-k">16h10–16h35 · 25 min</span><h3 data-i18n="prot.5.t">Fase 3 · Pós-teste</h3><p data-i18n="prot.5.d">Nova conversa limpa com ordem invertida dos produtos (AB/BA) e tempos simétricos (15 + 10 min).</p></article>
+          <article class="card"><span class="card-k">16h35–17h00 · 25 min</span><h3 data-i18n="prot.6.t">Auditoria e Encerramento</h3><p data-i18n="prot.6.d">Conferência das colagens por código, logoff obrigatório e desacoplamento ético dos dados.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MATRIZ DE VARIÁVEIS ================= -->
+    <section class="sec sec--low" id="metricas">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow" data-i18n="met.eyebrow">Plano de análise</span>
+          <h2 class="h2" data-i18n="met.h2">Matriz metodológica e testes estatísticos</h2>
+          <p class="lead" data-i18n="met.lead">Pré-processamento determinístico em Python (regex para remoção de ruídos da interface do Copilot) seguido de estatística pareada (α = 0,05, normalidade via Shapiro-Wilk).</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="tbl.col1">Variável / Indicador</th>
+                <th data-i18n="tbl.col2">Instrumento</th>
+                <th data-i18n="tbl.col3">Escala / Cálculo</th>
+                <th data-i18n="tbl.col4">Teste Estatístico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b data-i18n="tbl.v1">Usabilidade Percebida (VD1)</b><span class="sub">SUS</span></td>
+                <td>Q18–Q27; Q36–Q45</td>
+                <td data-i18n="tbl.s1">Contínua (0 a 100 pts)</td>
+                <td>t pareado (d de Cohen) / Wilcoxon (r)</td>
+              </tr>
+              <tr>
+                <td><b data-i18n="tbl.v2">Carga Mental Global (VD2)</b><span class="sub">NASA-R-TLX</span></td>
+                <td>Q12–Q17; Q30–Q35</td>
+                <td data-i18n="tbl.s2">6 subescalas (0 a 100 pts)</td>
+                <td>t pareado (d de Cohen) / Wilcoxon (r)</td>
+              </tr>
+              <tr>
+                <td><b data-i18n="tbl.v3">Completude dos Prompts (VD3)</b><span class="sub">4 pilares</span></td>
+                <td data-i18n="tbl.i3">Histórico do chat (Q10; Q28)</td>
+                <td data-i18n="tbl.s3">Discreta (0 a 4 pts)</td>
+                <td>Wilcoxon (r rank-biserial)</td>
+              </tr>
+              <tr>
+                <td><b data-i18n="tbl.v4">Volume de Re-prompts (VD4)</b><span class="sub">Iterações</span></td>
+                <td data-i18n="tbl.i4">Histórico do chat (Q10; Q28)</td>
+                <td data-i18n="tbl.s4">Contagem discreta (≥ 0)</td>
+                <td>t pareado (d) / Wilcoxon (r)</td>
+              </tr>
+              <tr>
+                <td><b data-i18n="tbl.v5">Edição Manual (VD5)</b><span class="sub">Distância de Levenshtein</span></td>
+                <td data-i18n="tbl.i5">Saída IA vs. texto final (Q11; Q29)</td>
+                <td data-i18n="tbl.s5">Distância absoluta e Ted (%)</td>
+                <td>t pareado (d) / Wilcoxon (r)</td>
+              </tr>
+              <tr>
+                <td><b data-i18n="tbl.v6">Aceitação Passiva Pura (VD6)</b><span class="sub">Indicador binário</span></td>
+                <td data-i18n="tbl.i6">Histórico + texto final</td>
+                <td data-i18n="tbl.s6">0 re-prompts e Ted = 0%</td>
+                <td>Teste de McNemar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="stack-strip">
+          <span class="lbl" data-i18n="met.stack">Stack de análise</span>
+          <span class="tag">Python 3.11+</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">SciPy.Stats</span>
+          <span class="tag">python-Levenshtein</span>
+          <span class="tag">Matplotlib &amp; Seaborn</span>
+          <span class="tag">κ de Cohen ≥ 0,80</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RUBRICA 4 PILARES ================= -->
+    <section class="sec" id="rubrica">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow" data-i18n="rub.eyebrow">Quadro 4 · Federiakin et al. (2024)</span>
+          <h2 class="h2" data-i18n="rub.h2">Rubrica de codificação em 4 pilares (0 a 4 pts)</h2>
+          <p class="lead" data-i18n="rub.lead">Calibração independente em 20% dos prompts com meta de concordância interavaliadores κ de Cohen ≥ 0,80.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card"><span class="card-k">Pilar 01 · 0–1 pt</span><h3 data-i18n="rub.1.t">Instrução</h3><p data-i18n="rub.1.d">Explicita a tarefa desejada com verbo diretivo claro (ex.: redigir, estruturar, criar anúncio).</p></article>
+          <article class="card"><span class="card-k">Pilar 02 · 0–1 pt</span><h3 data-i18n="rub.2.t">Contexto</h3><p data-i18n="rub.2.d">Delimita cenário de uso, público-alvo, canal de divulgação ou papel/persona atribuído à IA.</p></article>
+          <article class="card"><span class="card-k">Pilar 03 · 0–1 pt</span><h3 data-i18n="rub.3.t">Dados de Entrada</h3><p data-i18n="rub.3.d">Fornece atributos concretos do produto fictício ou restrições factuais do enunciado.</p></article>
+          <article class="card"><span class="card-k">Pilar 04 · 0–1 pt</span><h3 data-i18n="rub.4.t">Indicação de Saída</h3><p data-i18n="rub.4.d">Especifica formato, tom de voz, extensão ou estrutura esperada para a resposta.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATUS & ÉTICA ================= -->
+    <section class="sec sec--low" id="status">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow" data-i18n="st.eyebrow">Andamento &amp; Governança</span>
+          <h2 class="h2" data-i18n="st.h2">Estágio atual da pesquisa</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-top">
+              <h3 data-i18n="st.1.t">TCC 1 · Projeto estruturado (86 f.)</h3>
+              <span class="badge badge--ok" data-i18n="st.1.b">Concluído</span>
+            </div>
+            <ul class="list">
+              <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span data-i18n="st.1.l1">Referencial teórico e trabalhos correlatos consolidados.</span></li>
+              <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span data-i18n="st.1.l2">Protocolo de 180 min, instrumento unificado (Q0–Q45), plano de aula e slides prontos.</span></li>
+              <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span data-i18n="st.1.l3">Anuência institucional do Senac Gama/DF formalizada.</span></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3 data-i18n="st.2.t">TCC 2 · Coleta &amp; Análise</h3>
+              <span class="badge" data-i18n="st.2.b">Próxima etapa</span>
+            </div>
+            <ul class="list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="st.2.l1">Aprovação ética pelo Comitê de Ética em Pesquisa (CEP via Plataforma Brasil).</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="st.2.l2">Sessão presencial com TCLE/TALE e pseudoanonimização (LGPD).</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="st.2.l3">Processamento estatístico em Python e publicação do artigo/PDF final aqui.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span data-i18n="foot.copy">© 2026 Kauã Sousa · UDF · Brasília, DF</span>
+      <ul class="foot-links">
+        <li><a href="mailto:kauabsousatech@gmail.com">kauabsousatech@gmail.com</a></li>
+        <li><a href="../../index.html" data-i18n="foot.portfolio">Portfólio</a></li>
+        <li><a href="https://github.com/kauabsousatech" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://instagram.com/kauabsousatech" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://x.com/Kauasousatech" target="_blank" rel="noopener">X</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("menuBtn");
+      var menu = document.getElementById("mobileMenu");
+      if (!btn || !menu) return;
+      function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+      btn.addEventListener("click", function () {
+        var open = menu.hidden;
+        menu.hidden = !open;
+        btn.setAttribute("aria-expanded", String(open));
+      });
+      menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", close); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    })();
+
+    (function () {
+      var I18N = {
+        pt: {
+          "nav.summary": "Resumo",
+          "nav.protocol": "Protocolo",
+          "nav.metrics": "Métricas",
+          "nav.rubric": "Rubrica",
+          "nav.status": "Status",
+          "nav.back": "← Portfólio",
+          "nav.backFull": "← Voltar ao portfólio",
+          "crumb.portfolio": "Portfólio",
+          "crumb.research": "Pesquisa acadêmica",
+          "crumb.current": "IHC & Engenharia de Prompts",
+          "hero.b1": "TCC · Ciência da Computação · UDF (2026)",
+          "hero.b2": "Coleta aguardando aprovação ética (CEP)",
+          "hero.title": "Interação Humano-Inteligência Artificial: Análise do uso de ferramentas de IA por jovens e do impacto do letramento crítico em engenharia de prompts na qualidade da interação",
+          "meta.author.l": "Autor",
+          "meta.field.l": "Campo & Amostra",
+          "meta.field.v": "Senac Gama/DF · n ≈ 30 · 14 a 20 anos",
+          "meta.env.l": "Ambiente & Análise",
+          "abs.label": "Resumo oficial",
+          "abs.text": "O avanço da Inteligência Artificial Generativa (IAg) e dos Modelos de Linguagem de Grande Porte (LLMs) transformou o estudo de jovens, mas trouxe desafios de Interação Humano-Computador (IHC), como viés de automação, aceitação acrítica e sobrecarga cognitiva (prompt paralysis). Este projeto investiga o impacto de uma oficina de Engenharia de Prompts e letramento crítico na usabilidade percebida, na carga mental e na curadoria textual de estudantes. Adota-se delineamento quase-experimental misto, com pré e pós-teste pareado e alocação contrabalanceada AB/BA, em sessão presencial no Senac Gama/DF com cerca de 30 estudantes (14 a 20 anos). O protocolo articula diagnóstico inicial, oficina e reavaliação no Microsoft Copilot, mensurando usabilidade (SUS), carga cognitiva (NASA-R-TLX), estrutura de prompts, re-prompts, aceitação passiva e edição humana (Distância de Levenshtein), analisados em Python.",
+          "prob.eyebrow": "Problema de pesquisa",
+          "prob.h2": "Por que investigar a interação jovem-LLM",
+          "prob.qlabel": "Pergunta de pesquisa (Seção 1.1)",
+          "prob.q": "Como a capacitação técnica em Engenharia de Prompts impacta a usabilidade percebida, o volume de iterações (re-prompts) e a qualidade da Interação Humano-Computador entre estudantes de 14 a 20 anos durante a execução de tarefas controladas de produção textual com LLMs?",
+          "prob.1.t": "Aceitação passiva e viés de automação",
+          "prob.1.d": "Adesão acrítica ao primeiro output genérico da IA, reduzindo autoria intelectual e checagem crítica de imprecisões factuais.",
+          "prob.2.t": "Paralisia do prompt (prompt paralysis)",
+          "prob.2.d": "Bloqueio cognitivo de usuários novatos ao tentar formular comandos sem dominar contexto, restrições e formato de saída.",
+          "prob.3.t": "Ciclo de re-prompts ineficientes",
+          "prob.3.d": "Iterações corretivas repetidas para ajustar respostas vagas, elevando a carga mental e reduzindo a usabilidade percebida.",
+          "prot.eyebrow": "Delineamento experimental",
+          "prot.h2": "Sessão presencial de 180 minutos (AB/BA)",
+          "prot.lead": "Delineamento quase-experimental misto com pré e pós-teste pareado e alocação contrabalanceada AB/BA para isolar o efeito da oficina sem viés de ordem ou dificuldade dos produtos fictícios.",
+          "prot.1.t": "Recepção, Ética e Perfil",
+          "prot.1.d": "Conferência de TCLE/TALE, cartão pseudoanonimizado AB/BA e questionário de perfil (Q0–Q9).",
+          "prot.2.t": "Fase 1 · Pré-teste",
+          "prot.2.d": "15 min no Microsoft Copilot (sem instrução) + 10 min de registro do chat, texto final, NASA-R-TLX e SUS.",
+          "prot.3.t": "Fase 2 · Oficina Prática",
+          "prot.3.d": "Exposição dialogada sobre letramento crítico, 4 pilares e técnicas de Engenharia de Prompts em tema neutro.",
+          "prot.4.t": "Intervalo Cognitivo",
+          "prot.4.d": "Pausa obrigatória para hidratação e descanso visual, evitando fadiga na escala NASA-R-TLX.",
+          "prot.5.t": "Fase 3 · Pós-teste",
+          "prot.5.d": "Nova conversa limpa com ordem invertida dos produtos (AB/BA) e tempos simétricos (15 + 10 min).",
+          "prot.6.t": "Auditoria e Encerramento",
+          "prot.6.d": "Conferência das colagens por código, logoff obrigatório e desacoplamento ético dos dados.",
+          "met.eyebrow": "Plano de análise",
+          "met.h2": "Matriz metodológica e testes estatísticos",
+          "met.lead": "Pré-processamento determinístico em Python (regex para remoção de ruídos da interface do Copilot) seguido de estatística pareada (α = 0,05, normalidade via Shapiro-Wilk).",
+          "tbl.col1": "Variável / Indicador",
+          "tbl.col2": "Instrumento",
+          "tbl.col3": "Escala / Cálculo",
+          "tbl.col4": "Teste Estatístico",
+          "tbl.v1": "Usabilidade Percebida (VD1)",
+          "tbl.v2": "Carga Mental Global (VD2)",
+          "tbl.v3": "Completude dos Prompts (VD3)",
+          "tbl.v4": "Volume de Re-prompts (VD4)",
+          "tbl.v5": "Edição Manual (VD5)",
+          "tbl.v6": "Aceitação Passiva Pura (VD6)",
+          "tbl.i3": "Histórico do chat (Q10; Q28)",
+          "tbl.i4": "Histórico do chat (Q10; Q28)",
+          "tbl.i5": "Saída IA vs. texto final (Q11; Q29)",
+          "tbl.i6": "Histórico + texto final",
+          "tbl.s1": "Contínua (0 a 100 pts)",
+          "tbl.s2": "6 subescalas (0 a 100 pts)",
+          "tbl.s3": "Discreta (0 a 4 pts)",
+          "tbl.s4": "Contagem discreta (≥ 0)",
+          "tbl.s5": "Distância absoluta e Ted (%)",
+          "tbl.s6": "0 re-prompts e Ted = 0%",
+          "met.stack": "Stack de análise",
+          "rub.eyebrow": "Quadro 4 · Federiakin et al. (2024)",
+          "rub.h2": "Rubrica de codificação em 4 pilares (0 a 4 pts)",
+          "rub.lead": "Calibração independente em 20% dos prompts com meta de concordância interavaliadores κ de Cohen ≥ 0,80.",
+          "rub.1.t": "Instrução",
+          "rub.1.d": "Explicita a tarefa desejada com verbo diretivo claro (ex.: redigir, estruturar, criar anúncio).",
+          "rub.2.t": "Contexto",
+          "rub.2.d": "Delimita cenário de uso, público-alvo, canal de divulgação ou papel/persona atribuído à IA.",
+          "rub.3.t": "Dados de Entrada",
+          "rub.3.d": "Fornece atributos concretos do produto fictício ou restrições factuais do enunciado.",
+          "rub.4.t": "Indicação de Saída",
+          "rub.4.d": "Especifica formato, tom de voz, extensão ou estrutura esperada para a resposta.",
+          "st.eyebrow": "Andamento & Governança",
+          "st.h2": "Estágio atual da pesquisa",
+          "st.1.t": "TCC 1 · Projeto estruturado (86 f.)",
+          "st.1.b": "Concluído",
+          "st.1.l1": "Referencial teórico e trabalhos correlatos consolidados.",
+          "st.1.l2": "Protocolo de 180 min, instrumento unificado (Q0–Q45), plano de aula e slides prontos.",
+          "st.1.l3": "Anuência institucional do Senac Gama/DF formalizada.",
+          "st.2.t": "TCC 2 · Coleta & Análise",
+          "st.2.b": "Próxima etapa",
+          "st.2.l1": "Aprovação ética pelo Comitê de Ética em Pesquisa (CEP via Plataforma Brasil).",
+          "st.2.l2": "Sessão presencial com TCLE/TALE e pseudoanonimização (LGPD).",
+          "st.2.l3": "Processamento estatístico em Python e publicação do artigo/PDF final aqui.",
+          "foot.copy": "© 2026 Kauã Sousa · UDF · Brasília, DF",
+          "foot.portfolio": "Portfólio"
+        },
+        en: {
+          "nav.summary": "Abstract",
+          "nav.protocol": "Protocol",
+          "nav.metrics": "Metrics",
+          "nav.rubric": "Rubric",
+          "nav.status": "Status",
+          "nav.back": "← Portfolio",
+          "nav.backFull": "← Back to portfolio",
+          "crumb.portfolio": "Portfolio",
+          "crumb.research": "Academic research",
+          "crumb.current": "HCI & Prompt Engineering",
+          "hero.b1": "B.Sc. Thesis · Computer Science · UDF (2026)",
+          "hero.b2": "Data collection awaiting ethics (IRB/CEP) approval",
+          "hero.title": "Human-AI Interaction: Analyzing AI tool usage by young students and the impact of critical prompt engineering literacy on interaction quality",
+          "meta.author.l": "Author",
+          "meta.field.l": "Field & Sample",
+          "meta.field.v": "Senac Gama/DF · n ≈ 30 · ages 14–20",
+          "meta.env.l": "Environment & Analysis",
+          "abs.label": "Official abstract",
+          "abs.text": "The advancement of Generative Artificial Intelligence (GenAI) and Large Language Models (LLMs) has transformed young students’ study practices, while introducing Human-Computer Interaction (HCI) challenges such as automation bias, uncritical acceptance, and cognitive overload (prompt paralysis). This project investigates the impact of a Prompt Engineering and critical literacy workshop on students’ perceived usability, mental workload, and textual curation. It adopts a mixed single-group quasi-experimental design with paired pre- and post-testing and counterbalanced AB/BA allocation, conducted in person at Senac Gama/DF with approximately 30 students aged 14 to 20. The protocol combines an initial diagnostic task, a training workshop, and a post-test using Microsoft Copilot, measuring usability (SUS), cognitive load (NASA-R-TLX), prompt structure, re-prompts, passive acceptance, and human editing (Levenshtein Distance), analyzed in Python.",
+          "prob.eyebrow": "Research problem",
+          "prob.h2": "Why study youth-LLM interaction",
+          "prob.qlabel": "Research question (Section 1.1)",
+          "prob.q": "How does technical training in Prompt Engineering impact perceived usability, iteration volume (re-prompts), and Human-Computer Interaction quality among students aged 14 to 20 during controlled text-production tasks with LLMs?",
+          "prob.1.t": "Passive acceptance & automation bias",
+          "prob.1.d": "Uncritical reliance on the AI's first generic output, reducing authorship and factual verification.",
+          "prob.2.t": "Prompt paralysis",
+          "prob.2.d": "Cognitive block experienced by novice users when crafting prompts without mastering context, constraints, and output formats.",
+          "prob.3.t": "Inefficient re-prompt loops",
+          "prob.3.d": "Repeated corrective turns to fix vague outputs, increasing mental workload and hurting perceived usability.",
+          "prot.eyebrow": "Experimental design",
+          "prot.h2": "180-minute in-person session (AB/BA)",
+          "prot.lead": "Mixed quasi-experimental paired pre/post design with counterbalanced AB/BA allocation to isolate the workshop effect without task-order or difficulty bias.",
+          "prot.1.t": "Intake, Ethics & Profile",
+          "prot.1.d": "Consent/assent forms (TCLE/TALE), pseudonymized AB/BA card, and baseline survey (Q0–Q9).",
+          "prot.2.t": "Phase 1 · Pre-test",
+          "prot.2.d": "15 min on Microsoft Copilot (unassisted) + 10 min recording chat log, final text, NASA-R-TLX, and SUS.",
+          "prot.3.t": "Phase 2 · Practical Workshop",
+          "prot.3.d": "Interactive session on critical literacy, 4 prompt pillars, and Prompt Engineering on a neutral topic.",
+          "prot.4.t": "Cognitive Break",
+          "prot.4.d": "Mandatory hydration and visual rest to prevent fatigue bias in NASA-R-TLX scores.",
+          "prot.5.t": "Phase 3 · Post-test",
+          "prot.5.d": "Clean new chat with inverted AB/BA product order and symmetric timing (15 + 10 min).",
+          "prot.6.t": "Audit & Closing",
+          "prot.6.d": "Verification of pasted logs by code, mandatory logoff, and ethical data decoupling.",
+          "met.eyebrow": "Analysis plan",
+          "met.h2": "Methodological matrix & statistical tests",
+          "met.lead": "Deterministic Python preprocessing (regex stripping Copilot UI artifacts) followed by paired inference (α = 0.05, normality via Shapiro-Wilk).",
+          "tbl.col1": "Variable / Indicator",
+          "tbl.col2": "Instrument",
+          "tbl.col3": "Scale / Calculation",
+          "tbl.col4": "Statistical Test",
+          "tbl.v1": "Perceived Usability (DV1)",
+          "tbl.v2": "Global Mental Workload (DV2)",
+          "tbl.v3": "Prompt Completeness (DV3)",
+          "tbl.v4": "Re-prompt Volume (DV4)",
+          "tbl.v5": "Manual Editing (DV5)",
+          "tbl.v6": "Pure Passive Acceptance (DV6)",
+          "tbl.i3": "Chat transcript (Q10; Q28)",
+          "tbl.i4": "Chat transcript (Q10; Q28)",
+          "tbl.i5": "AI output vs. final text (Q11; Q29)",
+          "tbl.i6": "Transcript + final text",
+          "tbl.s1": "Continuous (0 to 100 pts)",
+          "tbl.s2": "6 subscales (0 to 100 pts)",
+          "tbl.s3": "Discrete (0 to 4 pts)",
+          "tbl.s4": "Discrete count (≥ 0)",
+          "tbl.s5": "Absolute distance & Ted (%)",
+          "tbl.s6": "0 re-prompts and Ted = 0%",
+          "met.stack": "Analysis stack",
+          "rub.eyebrow": "Table 4 · Federiakin et al. (2024)",
+          "rub.h2": "4-pillar prompt coding rubric (0 to 4 pts)",
+          "rub.lead": "Independent calibration on 20% of prompts targeting Cohen’s κ ≥ 0.80 inter-rater agreement.",
+          "rub.1.t": "Instruction",
+          "rub.1.d": "States the desired task with a clear directive verb (e.g., draft, structure, write an ad).",
+          "rub.2.t": "Context",
+          "rub.2.d": "Defines scenario, target audience, channel, or role/persona assigned to the AI.",
+          "rub.3.t": "Input Data",
+          "rub.3.d": "Provides concrete product attributes or factual constraints from the brief.",
+          "rub.4.t": "Output Specification",
+          "rub.4.d": "Specifies expected format, tone of voice, length, or response structure.",
+          "st.eyebrow": "Progress & Governance",
+          "st.h2": "Current research status",
+          "st.1.t": "Thesis Proposal (86 pp.)",
+          "st.1.b": "Completed",
+          "st.1.l1": "Theoretical framework and related work consolidated.",
+          "st.1.l2": "180-min protocol, unified survey (Q0–Q45), lesson plan, and workshop slides ready.",
+          "st.1.l3": "Institutional agreement with Senac Gama/DF formalized.",
+          "st.2.t": "Data Collection & Analysis",
+          "st.2.b": "Next stage",
+          "st.2.l1": "Ethics committee approval (CEP via Plataforma Brasil).",
+          "st.2.l2": "In-person session with consent/assent forms and pseudonymization (LGPD).",
+          "st.2.l3": "Statistical analysis in Python and publication of the final paper/PDF here.",
+          "foot.copy": "© 2026 Kauã Sousa · UDF · Brasília, Brazil",
+          "foot.portfolio": "Portfolio"
+        }
+      };
+
+      function setLang(lang, persist) {
+        if (!I18N[lang]) lang = "pt";
+        var dict = I18N[lang];
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var v = dict[el.getAttribute("data-i18n")];
+          if (v != null) el.textContent = v;
+        });
+        document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+        document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
+          var active = b.getAttribute("data-lang-btn") === lang;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        if (persist) {
+          try { localStorage.setItem("kaua-lang", lang); } catch (e) {}
+        }
+      }
+
+      document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-lang-btn"), true);
+        });
+      });
+
+      var initLang = "pt";
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromUrl = params.get("lang");
+        var stored = localStorage.getItem("kaua-lang");
+        if (fromUrl === "en" || fromUrl === "pt") initLang = fromUrl;
+        else if (stored === "en" || stored === "pt") initLang = stored;
+      } catch (e) {}
+      setLang(initLang, false);
+    })();
+  </script>
+</body>
+</html>

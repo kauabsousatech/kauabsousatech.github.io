@@ -689,7 +689,7 @@
        ============================================================ */
     .service-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
       align-items: stretch;
     }
@@ -1188,7 +1188,7 @@
         <div class="head-row">
           <div class="head-copy">
             <span class="eyebrow" data-i18n="proj.eyebrow">Repositórios no GitHub</span>
-            <h2 class="h2" data-i18n="proj.title">Projetos que estou trabalhando</h2>
+            <h2 class="h2" data-i18n="proj.title">Projetos que estou estudando</h2>
           </div>
           <p class="lead" style="margin:0;max-width:420px" data-i18n-html="proj.intro">
             Engenharia de IA aplicada: agentes, RAG, evals, extração estruturada e automação de AI UGC.
@@ -1472,7 +1472,7 @@
         </div>
 
         <div class="service-grid">
-          <article class="service" data-reveal>
+          <a class="service service--link" href="pesquisa/ihc-prompts/index.html" data-reveal>
             <div>
               <div class="service-top">
                 <span class="badge" data-i18n="svc.a.badge">Pesquisa acadêmica</span>
@@ -1480,14 +1480,17 @@
               </div>
               <h3 data-i18n="svc.a.title">IHC &amp; Engenharia de prompts</h3>
               <p data-i18n="svc.a.desc">
-                Investigação do padrão de Interação-Humano-Computador entre jovens de 14 a 20 anos e modelos de IA generativas. Em desenvolvimento.
+                TCC em Ciência da Computação (UDF): estudo quase-experimental (AB/BA) sobre o impacto da Engenharia de Prompts na usabilidade (SUS), carga mental (NASA-R-TLX) e edição crítica (Levenshtein) entre jovens de 14 a 20 anos.
               </p>
             </div>
             <footer>
-              <span data-i18n="svc.a.footer">Arquivo — em breve</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span class="service-cta">
+                <span data-i18n="svc.a.cta">Ver nota de pesquisa</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+              <span data-i18n="svc.a.footer">TCC 1 concluído · CEP</span>
             </footer>
-          </article>
+          </a>
 
           <a class="service service--link" href="servicos/landing-pages/index.html" data-reveal>
             <div>
@@ -1526,6 +1529,26 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </span>
               <span data-i18n="svc.c.footer">MVP em desenvolvimento</span>
+            </footer>
+          </a>
+
+          <a class="service service--link" href="servicos/ugc-ads/index.html" data-reveal>
+            <div>
+              <div class="service-top">
+                <span class="badge badge--plain" data-i18n="svc.d.badge">Criativos &amp; Performance</span>
+                <svg class="svc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2.5v9L17 14"/></svg>
+              </div>
+              <h3 data-i18n="svc.d.title">AI UGC Ads · Vídeos para Tráfego</h3>
+              <p data-i18n="svc.d.desc">
+                Criativos verticais 9:16 com estética nativa de celular e matriz de hooks (0–3s) para Meta Ads e TikTok Ads. Entrega em 48–72h sem envio físico de produto.
+              </p>
+            </div>
+            <footer>
+              <span class="service-cta">
+                <span data-i18n="svc.d.cta">Ver sala de exibição</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+              <span data-i18n="svc.d.footer">Aberto para marcas</span>
             </footer>
           </a>
         </div>
@@ -1652,7 +1675,7 @@
         "hero.d4": "E me qualificar cada vez mais!",
 
         "proj.eyebrow": "Repositórios no GitHub",
-        "proj.title": "Projetos que estou trabalhando",
+        "proj.title": "Projetos que estou estudando",
         "proj.intro": "Engenharia de IA aplicada: agentes, RAG, evals, extração estruturada e automação de AI UGC.",
 
         "p1.meta": "TypeScript · AI UGC · API para agentes",
@@ -1715,8 +1738,9 @@
         "svc.title": "Pesquisa & Serviços de cliente",
         "svc.a.badge": "Pesquisa acadêmica",
         "svc.a.title": "IHC & Engenharia de prompts",
-        "svc.a.desc": "Investigação do padrão de Interação-Humano-Computador entre jovens de 14 a 20 anos e modelos de IA generativas. Em desenvolvimento.",
-        "svc.a.footer": "Arquivo — em breve",
+        "svc.a.desc": "TCC em Ciência da Computação (UDF): estudo quase-experimental (AB/BA) sobre o impacto da Engenharia de Prompts na usabilidade (SUS), carga mental (NASA-R-TLX) e edição crítica (Levenshtein) entre jovens de 14 a 20 anos.",
+        "svc.a.cta": "Ver nota de pesquisa",
+        "svc.a.footer": "TCC 1 concluído · CEP",
         "svc.b.badge": "Consultoria & build",
         "svc.b.title": "Landing pages & fluxos de IA",
         "svc.b.desc": "Landing pages sob medida para negócios locais, prestadores de serviço e operações digitais — com foco em WhatsApp, captura de leads e automações com IA.",
@@ -1727,6 +1751,11 @@
         "svc.c.desc": "Plataforma SaaS lote-first para viabilidade urbanística e enquadramento normativo no DF (PPCUB, LUOS, COE-DF, CBMDF, IPHAN e ANVISA). MVP estruturado com simulador ao vivo.",
         "svc.c.cta": "Ver projeto e simulador",
         "svc.c.footer": "MVP em desenvolvimento",
+        "svc.d.badge": "Criativos & Performance",
+        "svc.d.title": "AI UGC Ads · Vídeos para Tráfego",
+        "svc.d.desc": "Criativos verticais 9:16 com estética nativa de celular e matriz de hooks (0–3s) para Meta Ads e TikTok Ads. Entrega em 48–72h sem envio físico de produto.",
+        "svc.d.cta": "Ver sala de exibição",
+        "svc.d.footer": "Aberto para marcas",
 
         "contact.eyebrow": "Contato",
         "contact.title": "Vamos construir sistemas confiáveis.",
@@ -1779,7 +1808,7 @@
         "hero.d4": "And keep leveling up!",
 
         "proj.eyebrow": "GitHub Repositories",
-        "proj.title": "Projects I'm working on",
+        "proj.title": "Projects I'm studying",
         "proj.intro": "Applied AI engineering: agents, RAG, evals, structured extraction, and AI UGC automation.",
 
         "p1.meta": "TypeScript · AI UGC · Agent API",
@@ -1842,8 +1871,9 @@
         "svc.title": "Research & Client Services",
         "svc.a.badge": "Academic Research",
         "svc.a.title": "HCI & Prompt Engineering",
-        "svc.a.desc": "An investigation of Human-Computer Interaction patterns among 14- to 20-year-olds and generative AI models. In progress.",
-        "svc.a.footer": "Archive — Coming soon",
+        "svc.a.desc": "B.Sc. Computer Science thesis (UDF): quasi-experimental (AB/BA) study on how Prompt Engineering impacts usability (SUS), cognitive load (NASA-R-TLX), and human editing (Levenshtein) among students aged 14–20.",
+        "svc.a.cta": "View research brief",
+        "svc.a.footer": "Proposal done · IRB pending",
         "svc.b.badge": "Consulting & Build",
         "svc.b.title": "Landing Pages & AI Workflows",
         "svc.b.desc": "Custom landing pages for local businesses, service providers, and digital operations — focused on WhatsApp conversion, lead capture, and AI automations.",
@@ -1854,6 +1884,11 @@
         "svc.c.desc": "Lot-first SaaS platform for urban feasibility and regulatory compliance in Brasília (PPCUB, LUOS, COE-DF, CBMDF, IPHAN, and ANVISA). Structured MVP with live simulator.",
         "svc.c.cta": "View project & simulator",
         "svc.c.footer": "MVP in development",
+        "svc.d.badge": "Creatives & Performance",
+        "svc.d.title": "AI UGC Ads · Paid Social Videos",
+        "svc.d.desc": "Vertical 9:16 creatives with native smartphone aesthetics and 0–3s hook testing matrices for Meta & TikTok Ads. Delivered in 48–72h with zero physical shipping.",
+        "svc.d.cta": "View screening room",
+        "svc.d.footer": "Open for brands",
 
         "contact.eyebrow": "Connect",
         "contact.title": "Let's build reliable systems.",
