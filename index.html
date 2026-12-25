@@ -689,7 +689,7 @@
        ============================================================ */
     .service-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
       align-items: stretch;
     }
@@ -1019,6 +1019,7 @@
       .dossier-card { max-width: 560px; }
       .track-grid { grid-template-columns: repeat(2, 1fr); }
       .stack-grid { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 900px) {
@@ -1507,6 +1508,26 @@
               <span data-i18n="svc.b.footer">Aberto para projetos</span>
             </footer>
           </a>
+
+          <a class="service service--link" href="servicos/arqnormas/index.html" data-reveal>
+            <div>
+              <div class="service-top">
+                <span class="badge" data-i18n="svc.c.badge">Produto em desenvolvimento</span>
+                <svg class="svc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              </div>
+              <h3 data-i18n="svc.c.title">ArqNormas · Inteligência Normativa</h3>
+              <p data-i18n="svc.c.desc">
+                Plataforma SaaS lote-first para viabilidade urbanística e enquadramento normativo no DF (PPCUB, LUOS, COE-DF, CBMDF, IPHAN e ANVISA). MVP estruturado com simulador ao vivo.
+              </p>
+            </div>
+            <footer>
+              <span class="service-cta">
+                <span data-i18n="svc.c.cta">Ver projeto e simulador</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+              <span data-i18n="svc.c.footer">MVP em desenvolvimento</span>
+            </footer>
+          </a>
         </div>
       </div>
     </section>
@@ -1701,6 +1722,11 @@
         "svc.b.desc": "Landing pages sob medida para negócios locais, prestadores de serviço e operações digitais — com foco em WhatsApp, captura de leads e automações com IA.",
         "svc.b.cta": "Ver página de landing pages",
         "svc.b.footer": "Aberto para projetos",
+        "svc.c.badge": "Produto em desenvolvimento",
+        "svc.c.title": "ArqNormas · Inteligência Normativa",
+        "svc.c.desc": "Plataforma SaaS lote-first para viabilidade urbanística e enquadramento normativo no DF (PPCUB, LUOS, COE-DF, CBMDF, IPHAN e ANVISA). MVP estruturado com simulador ao vivo.",
+        "svc.c.cta": "Ver projeto e simulador",
+        "svc.c.footer": "MVP em desenvolvimento",
 
         "contact.eyebrow": "Contato",
         "contact.title": "Vamos construir sistemas confiáveis.",
@@ -1823,6 +1849,11 @@
         "svc.b.desc": "Custom landing pages for local businesses, service providers, and digital operations — focused on WhatsApp conversion, lead capture, and AI automations.",
         "svc.b.cta": "View landing pages",
         "svc.b.footer": "Open for projects",
+        "svc.c.badge": "Product in development",
+        "svc.c.title": "ArqNormas · Normative Intelligence",
+        "svc.c.desc": "Lot-first SaaS platform for urban feasibility and regulatory compliance in Brasília (PPCUB, LUOS, COE-DF, CBMDF, IPHAN, and ANVISA). Structured MVP with live simulator.",
+        "svc.c.cta": "View project & simulator",
+        "svc.c.footer": "MVP in development",
 
         "contact.eyebrow": "Connect",
         "contact.title": "Let's build reliable systems.",
