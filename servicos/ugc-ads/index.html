@@ -12,9 +12,13 @@
   <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://kauabsousatech.github.io/servicos/ugc-ads/">
+  <link rel="alternate" hreflang="pt-BR" href="https://kauabsousatech.github.io/servicos/ugc-ads/">
+  <link rel="alternate" hreflang="en" href="https://kauabsousatech.github.io/servicos/ugc-ads/en/">
+  <link rel="alternate" hreflang="x-default" href="https://kauabsousatech.github.io/servicos/ugc-ads/">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Kauã Sousa · AI UGC Ads">
   <meta property="og:title" content="AI UGC Ads — Criativos para Tráfego Pago">
   <meta property="og:description" content="Criativos verticais 9:16 com estética nativa de celular, prontos para escalar em 48h a 72h.">
@@ -127,7 +131,7 @@
       overflow: hidden;
       background: var(--surface);
     }
-    .lang button {
+    .lang a {
       padding: 7px 10px;
       border: 0;
       background: transparent;
@@ -136,12 +140,13 @@
       font-weight: 600;
       letter-spacing: 0.4px;
       color: var(--ink-2);
+      text-decoration: none;
       cursor: pointer;
       transition: background-color 0.12s ease, color 0.12s ease;
     }
-    .lang button + button { border-left: 1px solid var(--line-strong); }
-    .lang button:hover { background: var(--surface-2); color: var(--ink); }
-    .lang button.active { background: var(--accent); color: var(--accent-ink); }
+    .lang a + a { border-left: 1px solid var(--line-strong); }
+    .lang a:hover { background: var(--surface-2); color: var(--ink); }
+    .lang a.active { background: var(--accent); color: var(--accent-ink); }
 
     /* Nav */
     .nav {
@@ -473,21 +478,21 @@
 
       <nav aria-label="Principal">
         <ul class="nav-links">
-          <li><a href="#exemplos" data-i18n="nav.examples">Exemplos</a></li>
-          <li><a href="#formatos" data-i18n="nav.formats">Formatos</a></li>
-          <li><a href="#processo" data-i18n="nav.process">Processo</a></li>
-          <li><a href="#pacotes" data-i18n="nav.packages">Pacotes</a></li>
+          <li><a href="#exemplos">Exemplos</a></li>
+          <li><a href="#formatos">Formatos</a></li>
+          <li><a href="#processo">Processo</a></li>
+          <li><a href="#pacotes">Pacotes</a></li>
           <li><a href="#faq">FAQ</a></li>
-          <li><a href="../../index.html" data-i18n="nav.back">← Portfólio</a></li>
+          <li><a href="../../index.html?lang=pt">← Portfólio</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
         <div class="lang" role="group" aria-label="Idioma / Language">
-          <button type="button" data-lang-btn="pt" class="active" aria-pressed="true">PT</button>
-          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+          <a href="./" class="active" aria-current="page" hreflang="pt-BR" lang="pt-BR" data-lang-link="pt">PT</a>
+          <a href="en/" hreflang="en" lang="en" data-lang-link="en">EN</a>
         </div>
-        <a class="btn btn-accent btn-sm" data-wa="general" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Quero%20conversar%20sobre%20criativos%20AI%20UGC%20Ads." target="_blank" rel="noopener" data-i18n="nav.cta">Solicitar orçamento</a>
+        <a class="btn btn-accent btn-sm" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Quero%20conversar%20sobre%20criativos%20AI%20UGC%20Ads." target="_blank" rel="noopener">Solicitar orçamento</a>
         <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -496,15 +501,15 @@
 
     <div class="mobile-menu" id="mobileMenu" hidden>
       <ul>
-        <li><a href="#exemplos" data-i18n="nav.examples">Exemplos</a></li>
-        <li><a href="#formatos" data-i18n="nav.formats">Formatos</a></li>
-        <li><a href="#processo" data-i18n="nav.process">Processo</a></li>
-        <li><a href="#pacotes" data-i18n="nav.packages">Pacotes</a></li>
+        <li><a href="#exemplos">Exemplos</a></li>
+        <li><a href="#formatos">Formatos</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="#pacotes">Pacotes</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="../../index.html" data-i18n="nav.backFull">← Voltar ao portfólio</a></li>
+        <li><a href="../../index.html?lang=pt">← Voltar ao portfólio</a></li>
       </ul>
       <div class="mobile-cta">
-        <a class="btn btn-accent" data-wa="general" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Quero%20conversar%20sobre%20criativos%20AI%20UGC%20Ads." target="_blank" rel="noopener" data-i18n="nav.cta">Solicitar orçamento</a>
+        <a class="btn btn-accent" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Quero%20conversar%20sobre%20criativos%20AI%20UGC%20Ads." target="_blank" rel="noopener">Solicitar orçamento</a>
       </div>
     </div>
   </header>
@@ -514,45 +519,45 @@
     <section class="hero">
       <div class="wrap">
         <nav class="crumbs" aria-label="Trilha de navegação">
-          <a href="../../index.html" data-i18n="crumb.portfolio">Portfólio</a>
+          <a href="../../index.html?lang=pt">Portfólio</a>
           <span class="sep" aria-hidden="true">/</span>
-          <span data-i18n="crumb.services">Serviços</span>
+          <span>Serviços</span>
           <span class="sep" aria-hidden="true">/</span>
           <span aria-current="page">AI UGC Ads</span>
         </nav>
 
         <div class="hero-grid">
           <div>
-            <span class="badge"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.badge">AI UGC ADS · META &amp; TIKTOK ADS · PT-BR &amp; EN</span></span>
+            <span class="badge"><span class="dot" aria-hidden="true"></span><span>AI UGC ADS · META &amp; TIKTOK ADS · PT-BR &amp; EN</span></span>
 
-            <h1 data-i18n-html="hero.h1">Criativos UGC com estética nativa de celular — prontos para escalar em <em>48h a 72h.</em></h1>
+            <h1>Criativos UGC com estética nativa de celular — prontos para escalar em <em>48h a 72h.</em></h1>
 
-            <p class="lead" data-i18n="hero.lead">
+            <p class="lead">
               Produção de vídeos verticais 9:16 com matriz de hooks (0–3s), close real de textura e ritmo de retenção para marcas de beleza, skincare e suplementos — sem envio físico de produto.
             </p>
 
             <div class="hero-actions">
-              <a class="btn btn-accent" data-wa="general" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Quero%20conversar%20sobre%20criativos%20AI%20UGC%20Ads." target="_blank" rel="noopener">
-                <span data-i18n="hero.cta1">Solicitar orçamento no WhatsApp</span>
+              <a class="btn btn-accent" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Quero%20conversar%20sobre%20criativos%20AI%20UGC%20Ads." target="_blank" rel="noopener">
+                <span>Solicitar orçamento no WhatsApp</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
-              <a class="btn btn-ghost" href="#exemplos" data-i18n="hero.cta2">Assistir exemplos 9:16</a>
+              <a class="btn btn-ghost" href="#exemplos">Assistir exemplos 9:16</a>
             </div>
 
             <ul class="hero-points">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span data-i18n="hero.p1">Sem envio físico de produto</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span data-i18n="hero.p2">Entrega em 48–72h úteis</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span data-i18n="hero.p3">Direitos perpétuos de tráfego pago</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Sem envio físico de produto</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Entrega em 48–72h úteis</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Direitos perpétuos de tráfego pago</span></li>
             </ul>
           </div>
 
           <aside class="hook-card" aria-label="Hook Matrix 0-3s">
             <div class="hook-head">
-              <span class="hook-kicker" data-i18n="hook.kicker">Matriz de Hooks · 0–3s</span>
+              <span class="hook-kicker">Matriz de Hooks · 0–3s</span>
               <div class="hook-tabs" role="tablist" aria-label="Ângulos de abertura">
-                <button type="button" class="hook-tab active" data-hook="dor" role="tab" aria-selected="true" data-i18n="hook.tab1">Dor</button>
-                <button type="button" class="hook-tab" data-hook="curiosidade" role="tab" aria-selected="false" data-i18n="hook.tab2">Curiosidade</button>
-                <button type="button" class="hook-tab" data-hook="mito" role="tab" aria-selected="false" data-i18n="hook.tab3">Mito</button>
+                <button type="button" class="hook-tab active" data-hook="dor" role="tab" aria-selected="true">Dor</button>
+                <button type="button" class="hook-tab" data-hook="curiosidade" role="tab" aria-selected="false">Curiosidade</button>
+                <button type="button" class="hook-tab" data-hook="mito" role="tab" aria-selected="false">Mito</button>
               </div>
             </div>
 
@@ -567,41 +572,41 @@
     <section class="sec sec--alt" id="exemplos">
       <div class="wrap">
         <div class="sec-head">
-          <span class="eyebrow" data-i18n="vid.eyebrow">Sala de exibição</span>
-          <h2 class="h2" data-i18n="vid.h2">Padrão de entrega em vídeo 9:16.</h2>
-          <p class="lead" data-i18n="vid.lead">Ritmo natural de celular, close de textura e legendas limpas — pensados para segurar retenção no feed sem cara de comercial engessado.</p>
+          <span class="eyebrow">Sala de exibição</span>
+          <h2 class="h2">Padrão de entrega em vídeo 9:16.</h2>
+          <p class="lead">Ritmo natural de celular, close de textura e legendas limpas — pensados para segurar retenção no feed sem cara de comercial engessado.</p>
         </div>
 
         <div class="videos">
           <article class="vcard">
             <div class="vframe"><video controls playsinline preload="metadata" src="videos/suplemento-pov.mp4"></video></div>
             <div class="vmeta">
-              <div class="vmeta-top"><span class="num" data-i18n="vid.r1">01 · Referência</span><span>Hands-Only POV</span></div>
-              <h3 data-i18n="vid.t1">Suplemento em gomas · rotina diária</h3>
+              <div class="vmeta-top"><span class="num">01 · Referência</span><span>Hands-Only POV</span></div>
+              <h3>Suplemento em gomas · rotina diária</h3>
             </div>
           </article>
 
           <article class="vcard">
             <div class="vframe"><video controls playsinline preload="metadata" src="videos/hibrido-prova.mp4"></video></div>
             <div class="vmeta">
-              <div class="vmeta-top"><span class="num" data-i18n="vid.r2">02 · Referência</span><span data-i18n="vid.f2">Híbrido</span></div>
-              <h3 data-i18n="vid.t2">Gancho direto + prova de uso</h3>
+              <div class="vmeta-top"><span class="num">02 · Referência</span><span>Híbrido</span></div>
+              <h3>Gancho direto + prova de uso</h3>
             </div>
           </article>
 
           <article class="vcard">
             <div class="vframe"><video controls playsinline preload="metadata" src="videos/serum-pov.mp4"></video></div>
             <div class="vmeta">
-              <div class="vmeta-top"><span class="num" data-i18n="vid.r3">03 · Referência</span><span>Hands-Only POV</span></div>
-              <h3 data-i18n="vid.t3">Sérum facial · textura e absorção</h3>
+              <div class="vmeta-top"><span class="num">03 · Referência</span><span>Hands-Only POV</span></div>
+              <h3>Sérum facial · textura e absorção</h3>
             </div>
           </article>
         </div>
 
         <div class="spec-strip">
-          <span data-i18n="vid.s1">Formato: MP4 vertical 1080×1920 · 30 fps</span>
-          <span data-i18n="vid.s2">Entrega: versão legendada e versão limpa</span>
-          <span data-i18n="vid.s3">Compatível com Meta Ads, TikTok Ads, Reels e Shorts</span>
+          <span>Formato: MP4 vertical 1080×1920 · 30 fps</span>
+          <span>Entrega: versão legendada e versão limpa</span>
+          <span>Compatível com Meta Ads, TikTok Ads, Reels e Shorts</span>
         </div>
       </div>
     </section>
@@ -610,15 +615,15 @@
     <section class="sec">
       <div class="wrap">
         <div class="sec-head">
-          <span class="eyebrow" data-i18n="pain.eyebrow">O problema</span>
-          <h2 class="h2" data-i18n="pain.h2">No tráfego pago, o criativo cansa antes da oferta.</h2>
+          <span class="eyebrow">O problema</span>
+          <h2 class="h2">No tráfego pago, o criativo cansa antes da oferta.</h2>
         </div>
 
         <div class="grid-4">
-          <article class="card"><span class="num-label">01</span><h3 data-i18n="pain.1.t">Fadiga criativa rápida</h3><p data-i18n="pain.1.d">Um único vídeo perde retenção em poucos dias e encarece o CPA da campanha.</p></article>
-          <article class="card"><span class="num-label">02</span><h3 data-i18n="pain.2.t">Logística lenta com creators</h3><p data-i18n="pain.2.d">Enviar produto, aguardar gravação e refazer tomadas consome semanas do seu calendário.</p></article>
-          <article class="card"><span class="num-label">03</span><h3 data-i18n="pain.3.t">IA com cara artificial</h3><p data-i18n="pain.3.d">Avatares robóticos e luz de estúdio falsa entregam no primeiro segundo que é anúncio.</p></article>
-          <article class="card"><span class="num-label">04</span><h3 data-i18n="pain.4.t">Testes no escuro</h3><p data-i18n="pain.4.d">Trocar tudo ao mesmo tempo impede saber se venceu o gancho, a persona ou a oferta.</p></article>
+          <article class="card"><span class="num-label">01</span><h3>Fadiga criativa rápida</h3><p>Um único vídeo perde retenção em poucos dias e encarece o CPA da campanha.</p></article>
+          <article class="card"><span class="num-label">02</span><h3>Logística lenta com creators</h3><p>Enviar produto, aguardar gravação e refazer tomadas consome semanas do seu calendário.</p></article>
+          <article class="card"><span class="num-label">03</span><h3>IA com cara artificial</h3><p>Avatares robóticos e luz de estúdio falsa entregam no primeiro segundo que é anúncio.</p></article>
+          <article class="card"><span class="num-label">04</span><h3>Testes no escuro</h3><p>Trocar tudo ao mesmo tempo impede saber se venceu o gancho, a persona ou a oferta.</p></article>
         </div>
       </div>
     </section>
@@ -627,15 +632,15 @@
     <section class="sec sec--alt" id="formatos">
       <div class="wrap">
         <div class="sec-head">
-          <span class="eyebrow" data-i18n="fmt.eyebrow">Formatos</span>
-          <h2 class="h2" data-i18n="fmt.h2">Estruturas pensadas para não parecer anúncio.</h2>
+          <span class="eyebrow">Formatos</span>
+          <h2 class="h2">Estruturas pensadas para não parecer anúncio.</h2>
         </div>
 
         <div class="grid-2">
-          <article class="card"><span class="num-label" data-i18n="fmt.1.k">Formato 01</span><h3>Hands-Only POV</h3><p data-i18n="fmt.1.d">Close real de mãos, textura e aplicação em bancada cotidiana com luz doméstica natural e voiceover contínuo. Zero uncanny valley.</p></article>
-          <article class="card"><span class="num-label" data-i18n="fmt.2.k">Formato 02</span><h3 data-i18n="fmt.2.t">Híbrido (A-roll + B-roll)</h3><p data-i18n="fmt.2.d">Combina apresentação natural com cortes silenciosos de produto para manter mudança visual a cada 1–2 segundos.</p></article>
-          <article class="card"><span class="num-label" data-i18n="fmt.3.k">Formato 03</span><h3 data-i18n="fmt.3.t">Documental / “Value First”</h3><p data-i18n="fmt.3.d">Abertura com contexto real e demonstração prática antes de apresentar o produto, segurando retenção nos 3 segundos iniciais.</p></article>
-          <article class="card"><span class="num-label" data-i18n="fmt.4.k">Formato 04</span><h3 data-i18n="fmt.4.t">Matriz de Escala (3×2)</h3><p data-i18n="fmt.4.d">3 ganchos (Dor, Curiosidade, Mito) × 2 personas ou ângulos, mudando 1 variável por vez para isolar o criativo vencedor.</p></article>
+          <article class="card"><span class="num-label">Formato 01</span><h3>Hands-Only POV</h3><p>Close real de mãos, textura e aplicação em bancada cotidiana com luz doméstica natural e voiceover contínuo. Zero uncanny valley.</p></article>
+          <article class="card"><span class="num-label">Formato 02</span><h3>Híbrido (A-roll + B-roll)</h3><p>Combina apresentação natural com cortes silenciosos de produto para manter mudança visual a cada 1–2 segundos.</p></article>
+          <article class="card"><span class="num-label">Formato 03</span><h3>Documental / “Value First”</h3><p>Abertura com contexto real e demonstração prática antes de apresentar o produto, segurando retenção nos 3 segundos iniciais.</p></article>
+          <article class="card"><span class="num-label">Formato 04</span><h3>Matriz de Escala (3×2)</h3><p>3 ganchos (Dor, Curiosidade, Mito) × 2 personas ou ângulos, mudando 1 variável por vez para isolar o criativo vencedor.</p></article>
         </div>
       </div>
     </section>
@@ -644,15 +649,15 @@
     <section class="sec" id="processo">
       <div class="wrap">
         <div class="sec-head">
-          <span class="eyebrow" data-i18n="prc.eyebrow">Como funciona</span>
-          <h2 class="h2" data-i18n="prc.h2">Do link do produto ao MP4 pronto em até 72h.</h2>
+          <span class="eyebrow">Como funciona</span>
+          <h2 class="h2">Do link do produto ao MP4 pronto em até 72h.</h2>
         </div>
 
         <div class="grid-4">
-          <article class="card"><span class="num-label" data-i18n="prc.1.k">01 · Briefing</span><h3 data-i18n="prc.1.t">Link e objetivo no WhatsApp</h3><p data-i18n="prc.1.d">Você envia a página oficial do produto, público e dor principal — sem frete nem envio físico.</p></article>
-          <article class="card"><span class="num-label" data-i18n="prc.2.k">02 · Roteiro</span><h3 data-i18n="prc.2.t">Hooks (0–3s) e ângulos</h3><p data-i18n="prc.2.d">Aprovamos as 3 variações de abertura e a fala natural em ritmo de áudio de WhatsApp.</p></article>
-          <article class="card"><span class="num-label" data-i18n="prc.3.k">03 · Contrato</span><h3 data-i18n="prc.3.t">Link único + Pagamento</h3><p data-i18n="prc.3.d">Contrato eletrônico com direitos perpétuos de tráfego pago e pagamento na mesma tela.</p></article>
-          <article class="card"><span class="num-label" data-i18n="prc.4.k">04 · Entrega</span><h3 data-i18n="prc.4.t">48–72h úteis + revisão</h3><p data-i18n="prc.4.d">MP4 1080×1920 legendado e limpo, com 1 rodada de revisão inclusa em até 7 dias após a entrega.</p></article>
+          <article class="card"><span class="num-label">01 · Briefing</span><h3>Link e objetivo no WhatsApp</h3><p>Você envia a página oficial do produto, público e dor principal — sem frete nem envio físico.</p></article>
+          <article class="card"><span class="num-label">02 · Roteiro</span><h3>Hooks (0–3s) e ângulos</h3><p>Aprovamos as 3 variações de abertura e a fala natural em ritmo de áudio de WhatsApp.</p></article>
+          <article class="card"><span class="num-label">03 · Contrato</span><h3>Link único + Pagamento</h3><p>Contrato eletrônico com direitos perpétuos de tráfego pago e pagamento na mesma tela.</p></article>
+          <article class="card"><span class="num-label">04 · Entrega</span><h3>48–72h úteis + revisão</h3><p>MP4 1080×1920 legendado e limpo, com 1 rodada de revisão inclusa em até 7 dias após a entrega.</p></article>
         </div>
       </div>
     </section>
@@ -661,61 +666,61 @@
     <section class="sec sec--alt" id="pacotes">
       <div class="wrap">
         <div class="sec-head">
-          <span class="eyebrow" data-i18n="pkg.eyebrow">Pacotes</span>
-          <h2 class="h2" data-i18n="pkg.h2">Escolha o volume de teste. O escopo eu ajusto com você.</h2>
-          <p class="lead" data-i18n="pkg.lead">Todos os pacotes incluem direitos perpétuos de veiculação em Meta Ads, TikTok Ads e YouTube Shorts.</p>
+          <span class="eyebrow">Pacotes</span>
+          <h2 class="h2">Escolha o volume de teste. O escopo eu ajusto com você.</h2>
+          <p class="lead">Todos os pacotes incluem direitos perpétuos de veiculação em Meta Ads, TikTok Ads e YouTube Shorts.</p>
         </div>
 
         <div class="grid-3">
           <article class="card">
-            <span class="num-label" data-i18n="pkg.1.k">01 · Piloto</span>
-            <h3 data-i18n="pkg.1.t">Pacote Teste</h3>
-            <p data-i18n="pkg.1.d">Para validar retenção de 3s e CTR em um produto antes de escalar o volume.</p>
+            <span class="num-label">01 · Piloto</span>
+            <h3>Pacote Teste</h3>
+            <p>Para validar retenção de 3s e CTR em um produto antes de escalar o volume.</p>
             <div class="plan-price">
-              <b data-i18n="pkg.price">Sob consulta</b>
-              <span data-i18n="pkg.1.sub">Pagamento único · entrega em 48–72h úteis</span>
+              <b>Sob consulta</b>
+              <span>Pagamento único · entrega em 48–72h úteis</span>
             </div>
             <ul class="plan-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span data-i18n="pkg.1.l1">1 corpo principal + 3 hooks (0–3s)</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span data-i18n="pkg.1.l2">Roteiro falado natural (PT-BR ou EN)</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span data-i18n="pkg.1.l3">Versão legendada e versão limpa</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span data-i18n="pkg.1.l4">1 rodada de revisão inclusa</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span>1 corpo principal + 3 hooks (0–3s)</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span>Roteiro falado natural (PT-BR ou EN)</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span>Versão legendada e versão limpa</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span>1 rodada de revisão inclusa</span></li>
             </ul>
-            <a class="btn btn-ghost" data-wa="pilot" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Tenho%20interesse%20no%20Pacote%20Teste%20de%20AI%20UGC%20Ads." target="_blank" rel="noopener" data-i18n="pkg.cta">Solicitar orçamento</a>
+            <a class="btn btn-ghost" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Tenho%20interesse%20no%20Pacote%20Teste%20de%20AI%20UGC%20Ads." target="_blank" rel="noopener">Solicitar orçamento</a>
           </article>
 
           <article class="card card--featured">
-            <span class="num-label" data-i18n="pkg.2.k">02 · Mais procurado</span>
-            <h3 data-i18n="pkg.2.t">Matriz de Escala</h3>
-            <p data-i18n="pkg.2.d">Para testar variáveis de abertura e ângulo em paralelo no Gerenciador de Anúncios.</p>
+            <span class="num-label">02 · Mais procurado</span>
+            <h3>Matriz de Escala</h3>
+            <p>Para testar variáveis de abertura e ângulo em paralelo no Gerenciador de Anúncios.</p>
             <div class="plan-price">
-              <b data-i18n="pkg.price">Sob consulta</b>
-              <span data-i18n="pkg.2.sub">6 criativos · foco em teste de retenção</span>
+              <b>Sob consulta</b>
+              <span>6 criativos · foco em teste de retenção</span>
             </div>
             <ul class="plan-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span data-i18n="pkg.2.l1">6 criativos (3 ganchos × 2 personas/ângulos)</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span data-i18n="pkg.2.l2">Hands-Only POV, híbrido ou documental</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span data-i18n="pkg.2.l3">Direitos perpétuos de mídia paga</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span data-i18n="pkg.2.l4">1 rodada de revisão por criativo</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span>6 criativos (3 ganchos × 2 personas/ângulos)</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span>Hands-Only POV, híbrido ou documental</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span>Direitos perpétuos de mídia paga</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span>1 rodada de revisão por criativo</span></li>
             </ul>
-            <a class="btn btn-accent" data-wa="scale" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Tenho%20interesse%20na%20Matriz%20de%20Escala%20de%20AI%20UGC%20Ads." target="_blank" rel="noopener" data-i18n="pkg.cta">Solicitar orçamento</a>
+            <a class="btn btn-accent" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Tenho%20interesse%20na%20Matriz%20de%20Escala%20de%20AI%20UGC%20Ads." target="_blank" rel="noopener">Solicitar orçamento</a>
           </article>
 
           <article class="card">
-            <span class="num-label" data-i18n="pkg.3.k">03 · Recorrência opcional</span>
-            <h3 data-i18n="pkg.3.t">Retainer Mensal</h3>
-            <p data-i18n="pkg.3.d">Fluxo mensal de novos criativos e variações vencedoras para evitar fadiga criativa.</p>
+            <span class="num-label">03 · Recorrência opcional</span>
+            <h3>Retainer Mensal</h3>
+            <p>Fluxo mensal de novos criativos e variações vencedoras para evitar fadiga criativa.</p>
             <div class="plan-price">
-              <b data-i18n="pkg.price">Sob consulta</b>
-              <span data-i18n="pkg.3.sub">Sem fidelidade · volume sob medida</span>
+              <b>Sob consulta</b>
+              <span>Sem fidelidade · volume sob medida</span>
             </div>
             <ul class="plan-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span data-i18n="pkg.3.l1">Lotes recorrentes baseados nos vencedores</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span data-i18n="pkg.3.l2">Novos hooks semanais ou quinzenais</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span data-i18n="pkg.3.l3">Operação em PT-BR e/ou Inglês</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span data-i18n="pkg.3.l4">Sem multa nem fidelidade</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span>Lotes recorrentes baseados nos vencedores</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span>Novos hooks semanais ou quinzenais</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span>Operação em PT-BR e/ou Inglês</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 6.5"/></svg><span>Sem multa nem fidelidade</span></li>
             </ul>
-            <a class="btn btn-ghost" data-wa="retainer" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Tenho%20interesse%20no%20Retainer%20Mensal%20de%20AI%20UGC%20Ads." target="_blank" rel="noopener" data-i18n="pkg.cta">Solicitar orçamento</a>
+            <a class="btn btn-ghost" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Tenho%20interesse%20no%20Retainer%20Mensal%20de%20AI%20UGC%20Ads." target="_blank" rel="noopener">Solicitar orçamento</a>
           </article>
         </div>
       </div>
@@ -725,30 +730,30 @@
     <section class="sec" id="faq">
       <div class="wrap">
         <div class="sec-head">
-          <span class="eyebrow" data-i18n="faq.eyebrow">Dúvidas</span>
-          <h2 class="h2" data-i18n="faq.h2">Perguntas frequentes.</h2>
+          <span class="eyebrow">Dúvidas</span>
+          <h2 class="h2">Perguntas frequentes.</h2>
         </div>
 
         <div class="faq">
           <details open>
-            <summary><span data-i18n="faq.1.q">Preciso enviar o produto físico pelo correio?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p data-i18n="faq.1.a">Não. Trabalhamos a partir das fotos, vídeos e informações da página oficial do produto, eliminando frete e semanas de espera.</p>
+            <summary><span>Preciso enviar o produto físico pelo correio?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>Não. Trabalhamos a partir das fotos, vídeos e informações da página oficial do produto, eliminando frete e semanas de espera.</p>
           </details>
           <details>
-            <summary><span data-i18n="faq.2.q">Qual é o prazo de entrega?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p data-i18n="faq.2.a">Entre 48h e 72h úteis após a confirmação do pagamento e do briefing do produto.</p>
+            <summary><span>Qual é o prazo de entrega?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>Entre 48h e 72h úteis após a confirmação do pagamento e do briefing do produto.</p>
           </details>
           <details>
-            <summary><span data-i18n="faq.3.q">Posso rodar os vídeos em tráfego pago sem restrição?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p data-i18n="faq.3.a">Sim. Após o pagamento integral, você recebe licença perpétua e irrestrita de veiculação em Meta Ads, TikTok Ads, YouTube Shorts e canais orgânicos da marca.</p>
+            <summary><span>Posso rodar os vídeos em tráfego pago sem restrição?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>Sim. Após o pagamento integral, você recebe licença perpétua e irrestrita de veiculação em Meta Ads, TikTok Ads, YouTube Shorts e canais orgânicos da marca.</p>
           </details>
           <details>
-            <summary><span data-i18n="faq.4.q">Como funciona o compliance com IA?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p data-i18n="faq.4.a">Trabalhamos com transparência: a personagem apresenta o produto e a rotina (sem depoimento médico ou promessa falsa) e orientamos o uso do rótulo de IA da plataforma.</p>
+            <summary><span>Como funciona o compliance com IA?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>Trabalhamos com transparência: a personagem apresenta o produto e a rotina (sem depoimento médico ou promessa falsa) e orientamos o uso do rótulo de IA da plataforma.</p>
           </details>
           <details>
-            <summary><span data-i18n="faq.5.q">O que está incluso na revisão?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p data-i18n="faq.5.a">Está inclusa 1 rodada de ajustes por criativo (legendas, ritmo de corte ou texto na tela) solicitada em até 7 dias após a entrega.</p>
+            <summary><span>O que está incluso na revisão?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>Está inclusa 1 rodada de ajustes por criativo (legendas, ritmo de corte ou texto na tela) solicitada em até 7 dias após a entrega.</p>
           </details>
         </div>
       </div>
@@ -757,11 +762,15 @@
     <!-- ================= CTA FINAL ================= -->
     <section class="cta-final">
       <div class="wrap">
-        <span class="eyebrow" data-i18n="cta.eyebrow">Vamos testar</span>
-        <h2 data-i18n="cta.h2">Me manda o link do seu produto.</h2>
-        <p data-i18n="cta.p">Volto no WhatsApp com a sugestão de ângulos e os próximos passos para produzir o seu primeiro lote.</p>
+        <span class="eyebrow">Vamos testar</span>
+        <h2>Me manda o link do seu produto.</h2>
+        <p>Volto no WhatsApp com a sugestão de ângulos e os próximos passos para produzir o seu primeiro lote.</p>
         <div class="cta-actions">
-          <a class="btn btn-accent" data-wa="general" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Quero%20conversar%20sobre%20criativos%20AI%20UGC%20Ads." target="_blank" rel="noopener" data-i18n="cta.btn1">Chamar no WhatsApp</a>
+          <a class="btn btn-accent" href="https://wa.me/5561995063917?text=Ol%C3%A1%2C%20Kau%C3%A3!%20Quero%20conversar%20sobre%20criativos%20AI%20UGC%20Ads." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <a class="btn btn-ghost" href="https://instagram.com/kauabsousatech" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>Seguir no Instagram</span>
+          </a>
           <a class="btn btn-ghost" href="mailto:kauabsousatech@gmail.com?subject=AI%20UGC%20Ads">kauabsousatech@gmail.com</a>
         </div>
       </div>
@@ -772,8 +781,8 @@
     <div class="wrap">
       <span>© 2026 Kauã Sousa · AI UGC Ads</span>
       <ul class="foot-links">
-        <li><a href="../../index.html" data-i18n="foot.portfolio">Portfólio</a></li>
-        <li><a href="../landing-pages/index.html" data-i18n="foot.lps">Landing pages</a></li>
+        <li><a href="../../index.html?lang=pt">Portfólio</a></li>
+        <li><a href="../landing-pages/index.html">Landing pages</a></li>
         <li><a href="../arqnormas/index.html">ArqNormas</a></li>
         <li><a href="https://instagram.com/kauabsousatech" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://x.com/Kauasousatech" target="_blank" rel="noopener">X</a></li>
@@ -798,380 +807,55 @@
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
     })();
 
-    /* i18n PT / EN + Matriz de Hooks */
+    /* Preferência de idioma entre as páginas PT/EN */
     (function () {
-      var I18N = {
-        pt: {
-          "nav.examples": "Exemplos",
-          "nav.formats": "Formatos",
-          "nav.process": "Processo",
-          "nav.packages": "Pacotes",
-          "nav.back": "← Portfólio",
-          "nav.backFull": "← Voltar ao portfólio",
-          "nav.cta": "Solicitar orçamento",
-          "crumb.portfolio": "Portfólio",
-          "crumb.services": "Serviços",
-          "hero.badge": "AI UGC ADS · META & TIKTOK ADS · PT-BR & EN",
-          "hero.h1": "Criativos UGC com estética nativa de celular — prontos para escalar em <em>48h a 72h.</em>",
-          "hero.lead": "Produção de vídeos verticais 9:16 com matriz de hooks (0–3s), close real de textura e ritmo de retenção para marcas de beleza, skincare e suplementos — sem envio físico de produto.",
-          "hero.cta1": "Solicitar orçamento no WhatsApp",
-          "hero.cta2": "Assistir exemplos 9:16",
-          "hero.p1": "Sem envio físico de produto",
-          "hero.p2": "Entrega em 48–72h úteis",
-          "hero.p3": "Direitos perpétuos de tráfego pago",
-          "hook.kicker": "Matriz de Hooks · 0–3s",
-          "hook.tab1": "Dor",
-          "hook.tab2": "Curiosidade",
-          "hook.tab3": "Mito",
-          "vid.eyebrow": "Sala de exibição",
-          "vid.h2": "Padrão de entrega em vídeo 9:16.",
-          "vid.lead": "Ritmo natural de celular, close de textura e legendas limpas — pensados para segurar retenção no feed sem cara de comercial engessado.",
-          "vid.r1": "01 · Referência",
-          "vid.r2": "02 · Referência",
-          "vid.r3": "03 · Referência",
-          "vid.f2": "Híbrido",
-          "vid.t1": "Suplemento em gomas · rotina diária",
-          "vid.t2": "Gancho direto + prova de uso",
-          "vid.t3": "Sérum facial · textura e absorção",
-          "vid.s1": "Formato: MP4 vertical 1080×1920 · 30 fps",
-          "vid.s2": "Entrega: versão legendada e versão limpa",
-          "vid.s3": "Compatível com Meta Ads, TikTok Ads, Reels e Shorts",
-          "pain.eyebrow": "O problema",
-          "pain.h2": "No tráfego pago, o criativo cansa antes da oferta.",
-          "pain.1.t": "Fadiga criativa rápida",
-          "pain.1.d": "Um único vídeo perde retenção em poucos dias e encarece o CPA da campanha.",
-          "pain.2.t": "Logística lenta com creators",
-          "pain.2.d": "Enviar produto, aguardar gravação e refazer tomadas consome semanas do seu calendário.",
-          "pain.3.t": "IA com cara artificial",
-          "pain.3.d": "Avatares robóticos e luz de estúdio falsa entregam no primeiro segundo que é anúncio.",
-          "pain.4.t": "Testes no escuro",
-          "pain.4.d": "Trocar tudo ao mesmo tempo impede saber se venceu o gancho, a persona ou a oferta.",
-          "fmt.eyebrow": "Formatos",
-          "fmt.h2": "Estruturas pensadas para não parecer anúncio.",
-          "fmt.1.k": "Formato 01",
-          "fmt.1.d": "Close real de mãos, textura e aplicação em bancada cotidiana com luz doméstica natural e voiceover contínuo. Zero uncanny valley.",
-          "fmt.2.k": "Formato 02",
-          "fmt.2.t": "Híbrido (A-roll + B-roll)",
-          "fmt.2.d": "Combina apresentação natural com cortes silenciosos de produto para manter mudança visual a cada 1–2 segundos.",
-          "fmt.3.k": "Formato 03",
-          "fmt.3.t": "Documental / “Value First”",
-          "fmt.3.d": "Abertura com contexto real e demonstração prática antes de apresentar o produto, segurando retenção nos 3 segundos iniciais.",
-          "fmt.4.k": "Formato 04",
-          "fmt.4.t": "Matriz de Escala (3×2)",
-          "fmt.4.d": "3 ganchos (Dor, Curiosidade, Mito) × 2 personas ou ângulos, mudando 1 variável por vez para isolar o criativo vencedor.",
-          "prc.eyebrow": "Como funciona",
-          "prc.h2": "Do link do produto ao MP4 pronto em até 72h.",
-          "prc.1.k": "01 · Briefing",
-          "prc.1.t": "Link e objetivo no WhatsApp",
-          "prc.1.d": "Você envia a página oficial do produto, público e dor principal — sem frete nem envio físico.",
-          "prc.2.k": "02 · Roteiro",
-          "prc.2.t": "Hooks (0–3s) e ângulos",
-          "prc.2.d": "Aprovamos as 3 variações de abertura e a fala natural em ritmo de áudio de WhatsApp.",
-          "prc.3.k": "03 · Contrato",
-          "prc.3.t": "Link único + Pagamento",
-          "prc.3.d": "Contrato eletrônico com direitos perpétuos de tráfego pago e pagamento na mesma tela.",
-          "prc.4.k": "04 · Entrega",
-          "prc.4.t": "48–72h úteis + revisão",
-          "prc.4.d": "MP4 1080×1920 legendado e limpo, com 1 rodada de revisão inclusa em até 7 dias após a entrega.",
-          "pkg.eyebrow": "Pacotes",
-          "pkg.h2": "Escolha o volume de teste. O escopo eu ajusto com você.",
-          "pkg.lead": "Todos os pacotes incluem direitos perpétuos de veiculação em Meta Ads, TikTok Ads e YouTube Shorts.",
-          "pkg.price": "Sob consulta",
-          "pkg.cta": "Solicitar orçamento",
-          "pkg.1.k": "01 · Piloto",
-          "pkg.1.t": "Pacote Teste",
-          "pkg.1.d": "Para validar retenção de 3s e CTR em um produto antes de escalar o volume.",
-          "pkg.1.sub": "Pagamento único · entrega em 48–72h úteis",
-          "pkg.1.l1": "1 corpo principal + 3 hooks (0–3s)",
-          "pkg.1.l2": "Roteiro falado natural (PT-BR ou EN)",
-          "pkg.1.l3": "Versão legendada e versão limpa",
-          "pkg.1.l4": "1 rodada de revisão inclusa",
-          "pkg.2.k": "02 · Mais procurado",
-          "pkg.2.t": "Matriz de Escala",
-          "pkg.2.d": "Para testar variáveis de abertura e ângulo em paralelo no Gerenciador de Anúncios.",
-          "pkg.2.sub": "6 criativos · foco em teste de retenção",
-          "pkg.2.l1": "6 criativos (3 ganchos × 2 personas/ângulos)",
-          "pkg.2.l2": "Hands-Only POV, híbrido ou documental",
-          "pkg.2.l3": "Direitos perpétuos de mídia paga",
-          "pkg.2.l4": "1 rodada de revisão por criativo",
-          "pkg.3.k": "03 · Recorrência opcional",
-          "pkg.3.t": "Retainer Mensal",
-          "pkg.3.d": "Fluxo mensal de novos criativos e variações vencedoras para evitar fadiga criativa.",
-          "pkg.3.sub": "Sem fidelidade · volume sob medida",
-          "pkg.3.l1": "Lotes recorrentes baseados nos vencedores",
-          "pkg.3.l2": "Novos hooks semanais ou quinzenais",
-          "pkg.3.l3": "Operação em PT-BR e/ou Inglês",
-          "pkg.3.l4": "Sem multa nem fidelidade",
-          "faq.eyebrow": "Dúvidas",
-          "faq.h2": "Perguntas frequentes.",
-          "faq.1.q": "Preciso enviar o produto físico pelo correio?",
-          "faq.1.a": "Não. Trabalhamos a partir das fotos, vídeos e informações da página oficial do produto, eliminando frete e semanas de espera.",
-          "faq.2.q": "Qual é o prazo de entrega?",
-          "faq.2.a": "Entre 48h e 72h úteis após a confirmação do pagamento e do briefing do produto.",
-          "faq.3.q": "Posso rodar os vídeos em tráfego pago sem restrição?",
-          "faq.3.a": "Sim. Após o pagamento integral, você recebe licença perpétua e irrestrita de veiculação em Meta Ads, TikTok Ads, YouTube Shorts e canais orgânicos da marca.",
-          "faq.4.q": "Como funciona o compliance com IA?",
-          "faq.4.a": "Trabalhamos com transparência: a personagem apresenta o produto e a rotina (sem depoimento médico ou promessa falsa) e orientamos o uso do rótulo de IA da plataforma.",
-          "faq.5.q": "O que está incluso na revisão?",
-          "faq.5.a": "Está inclusa 1 rodada de ajustes por criativo (legendas, ritmo de corte ou texto na tela) solicitada em até 7 dias após a entrega.",
-          "cta.eyebrow": "Vamos testar",
-          "cta.h2": "Me manda o link do seu produto.",
-          "cta.p": "Volto no WhatsApp com a sugestão de ângulos e os próximos passos para produzir o seu primeiro lote.",
-          "cta.btn1": "Chamar no WhatsApp",
-          "foot.portfolio": "Portfólio",
-          "foot.lps": "Landing pages"
-        },
-        en: {
-          "nav.examples": "Examples",
-          "nav.formats": "Formats",
-          "nav.process": "Process",
-          "nav.packages": "Packages",
-          "nav.back": "← Portfolio",
-          "nav.backFull": "← Back to portfolio",
-          "nav.cta": "Request quote",
-          "crumb.portfolio": "Portfolio",
-          "crumb.services": "Services",
-          "hero.badge": "AI UGC ADS · META & TIKTOK ADS · EN & PT-BR",
-          "hero.h1": "UGC creatives with native smartphone aesthetics — ready to scale in <em>48 to 72h.</em>",
-          "hero.lead": "Vertical 9:16 video ads built around 0–3s hook testing matrices, real texture close-ups, and retention pacing for beauty, skincare, and supplement brands — zero physical shipping.",
-          "hero.cta1": "Request a quote on WhatsApp",
-          "hero.cta2": "Watch 9:16 examples",
-          "hero.p1": "Zero physical product shipping",
-          "hero.p2": "48–72h business-day turnaround",
-          "hero.p3": "Perpetual paid ad usage rights",
-          "hook.kicker": "Hook Matrix · 0–3s",
-          "hook.tab1": "Pain",
-          "hook.tab2": "Curiosity",
-          "hook.tab3": "Myth",
-          "vid.eyebrow": "Screening room",
-          "vid.h2": "9:16 video delivery standard.",
-          "vid.lead": "Native smartphone pacing, texture close-ups, and clean captions — built to hold feed retention without looking like a stiff commercial.",
-          "vid.r1": "01 · Reference",
-          "vid.r2": "02 · Reference",
-          "vid.r3": "03 · Reference",
-          "vid.f2": "Hybrid",
-          "vid.t1": "Gummy supplement · daily routine",
-          "vid.t2": "Direct hook + usage proof",
-          "vid.t3": "Facial serum · texture & absorption",
-          "vid.s1": "Format: Vertical MP4 1080×1920 · 30 fps",
-          "vid.s2": "Delivery: Captioned & clean master files",
-          "vid.s3": "Ready for Meta Ads, TikTok Ads, Reels & Shorts",
-          "pain.eyebrow": "The problem",
-          "pain.h2": "In paid social, your creative fatigues before your offer.",
-          "pain.1.t": "Fast creative fatigue",
-          "pain.1.d": "A single ad loses thumb-stop retention in days and drives your CPA up.",
-          "pain.2.t": "Slow creator logistics",
-          "pain.2.d": "Shipping products, waiting on shoots, and requesting reshoots eats weeks of your calendar.",
-          "pain.3.t": "Obvious, robotic AI",
-          "pain.3.d": "Uncanny avatars and fake studio lighting scream 'ad' in the very first second.",
-          "pain.4.t": "Testing in the dark",
-          "pain.4.d": "Changing everything at once makes it impossible to isolate which hook or angle actually won.",
-          "fmt.eyebrow": "Formats",
-          "fmt.h2": "Structures built not to look like ads.",
-          "fmt.1.k": "Format 01",
-          "fmt.1.d": "Real hands-only close-ups, texture, and application on an everyday counter with natural indoor lighting and continuous voiceover.",
-          "fmt.2.k": "Format 02",
-          "fmt.2.t": "Hybrid (A-roll + B-roll)",
-          "fmt.2.d": "Combines natural delivery with silent product shots to keep a visual shift every 1–2 seconds.",
-          "fmt.3.k": "Format 03",
-          "fmt.3.t": "Documentary / “Value First”",
-          "fmt.3.d": "Opens with real context and practical proof before introducing the product, protecting 0–3s retention.",
-          "fmt.4.k": "Format 04",
-          "fmt.4.t": "Scale Matrix (3×2)",
-          "fmt.4.d": "3 hooks (Pain, Curiosity, Myth) × 2 personas or angles — changing 1 variable at a time to isolate winners.",
-          "prc.eyebrow": "How it works",
-          "prc.h2": "From product URL to ready MP4 in up to 72h.",
-          "prc.1.k": "01 · Brief",
-          "prc.1.t": "Link & goal on WhatsApp",
-          "prc.1.d": "Send your official product page, target audience, and core pain point — no shipping required.",
-          "prc.2.k": "02 · Script",
-          "prc.2.t": "0–3s hooks & angles",
-          "prc.2.d": "We approve the 3 opening hooks and natural conversational script before production starts.",
-          "prc.3.k": "03 · Agreement",
-          "prc.3.t": "Single link + Payment",
-          "prc.3.d": "Electronic click-wrap agreement with perpetual paid ad usage rights and payment in one screen.",
-          "prc.4.k": "04 · Delivery",
-          "prc.4.t": "48–72h + 1 revision round",
-          "prc.4.d": "Captioned and clean 1080×1920 MP4s with 1 revision round included within 7 days of delivery.",
-          "pkg.eyebrow": "Packages",
-          "pkg.h2": "Pick your test volume. I tailor the scope to your brand.",
-          "pkg.lead": "All packages include perpetual paid usage rights for Meta Ads, TikTok Ads, and YouTube Shorts.",
-          "pkg.price": "Custom quote",
-          "pkg.cta": "Request quote",
-          "pkg.1.k": "01 · Pilot",
-          "pkg.1.t": "Test Pack",
-          "pkg.1.d": "Validate 3-second hold rate and CTR on a hero product before scaling volume.",
-          "pkg.1.sub": "One-time fee · 48–72h business-day delivery",
-          "pkg.1.l1": "1 core body + 3 hook variations (0–3s)",
-          "pkg.1.l2": "Natural conversational script (EN or PT-BR)",
-          "pkg.1.l3": "Captioned & clean master versions",
-          "pkg.1.l4": "1 revision round included",
-          "pkg.2.k": "02 · Most popular",
-          "pkg.2.t": "Scale Matrix",
-          "pkg.2.d": "Test opening hooks and angles side-by-side inside your Ads Manager.",
-          "pkg.2.sub": "6 creatives · retention-first testing",
-          "pkg.2.l1": "6 creatives (3 hooks × 2 personas/angles)",
-          "pkg.2.l2": "Hands-Only POV, hybrid, or documentary",
-          "pkg.2.l3": "Perpetual worldwide paid ad rights",
-          "pkg.2.l4": "1 revision round per creative",
-          "pkg.3.k": "03 · Optional retainer",
-          "pkg.3.t": "Monthly Retainer",
-          "pkg.3.d": "Ongoing monthly batch of fresh creatives and winning iterations to beat ad fatigue.",
-          "pkg.3.sub": "No lock-in · tailored monthly volume",
-          "pkg.3.l1": "Recurring batches built from winning angles",
-          "pkg.3.l2": "Fresh hooks weekly or bi-weekly",
-          "pkg.3.l3": "Available in English and/or PT-BR",
-          "pkg.3.l4": "Cancel anytime, no long-term contract",
-          "faq.eyebrow": "FAQ",
-          "faq.h2": "Frequently asked questions.",
-          "faq.1.q": "Do I need to ship the physical product?",
-          "faq.1.a": "No. We produce directly from your official product page photos, clips, and specs — saving shipping costs and weeks of waiting.",
-          "faq.2.q": "What is the turnaround time?",
-          "faq.2.a": "48 to 72 business hours after payment confirmation and product brief receipt.",
-          "faq.3.q": "Do I get full paid advertising usage rights?",
-          "faq.3.a": "Yes. Upon full payment, you receive perpetual, worldwide usage rights for Meta Ads, TikTok Ads, YouTube Shorts, and organic channels.",
-          "faq.4.q": "How do you handle AI disclosure & compliance?",
-          "faq.4.a": "We keep it transparent: characters present the product and routine (no fake medical claims or fabricated testimonials) and we advise using each platform's AI label.",
-          "faq.5.q": "What is included in the revision round?",
-          "faq.5.a": "1 revision round per creative (captions, pacing, or on-screen text) requested within 7 days of delivery.",
-          "cta.eyebrow": "Let's test",
-          "cta.h2": "Send me your product URL.",
-          "cta.p": "I'll reply on WhatsApp with suggested opening angles and next steps for your first creative batch.",
-          "cta.btn1": "Chat on WhatsApp",
-          "foot.portfolio": "Portfolio",
-          "foot.lps": "Landing pages"
-        }
-      };
+      document.querySelectorAll("[data-lang-link]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          try { localStorage.setItem("kaua-lang", link.getAttribute("data-lang-link")); } catch (e) {}
+        });
+      });
+    })();
 
+    /* Matriz de Hooks */
+    (function () {
       var HOOKS = {
-        pt: {
-          dor: {
-            quote: "“Sua pele ainda fica oleosa ou pinicando depois de passar vitamina C?”",
-            rows: [
-              ["0–3s · HOOK", "Close hands-only mid-action + texto nativo tocando na dor imediata."],
-              ["3–12s · PROVA", "Aplicação real em bancada comum mostrando textura leve e absorção rápida."],
-              ["12–25s · CTA", "Resumo prático de uso diário + chamada direta para a página da oferta."]
-            ]
-          },
-          curiosidade: {
-            quote: "“Olha a velocidade com que esse sérum leve some na pele sem deixar brilho.”",
-            rows: [
-              ["0–3s · HOOK", "Pattern interrupt visual no dorso da mão antes do rosto ou produto."],
-              ["3–12s · PROVA", "Corte seco comparando acabamento seco vs. textura pesada comum."],
-              ["12–25s · CTA", "Fechamento conversacional em ritmo de áudio de WhatsApp."]
-            ]
-          },
-          mito: {
-            quote: "“Vitamina C boa não precisa ser pesada nem custar caro — olha essa textura.”",
-            rows: [
-              ["0–3s · HOOK", "Quebra de mito direta nos primeiros 2 segundos sem introdução lenta."],
-              ["3–12s · PROVA", "Demonstração silenciosa B-roll com voiceover contínuo e legenda limpa."],
-              ["12–25s · CTA", "Convite simples para testar o produto sem promessa exagerada."]
-            ]
-          }
+        dor: {
+          quote: "“Sua pele ainda fica oleosa ou pinicando depois de passar vitamina C?”",
+          rows: [
+            ["0–3s · HOOK", "Close hands-only mid-action + texto nativo tocando na dor imediata."],
+            ["3–12s · PROVA", "Aplicação real em bancada comum mostrando textura leve e absorção rápida."],
+            ["12–25s · CTA", "Resumo prático de uso diário + chamada direta para a página da oferta."]
+          ]
         },
-        en: {
-          dor: {
-            quote: "“Does your vitamin C still leave your skin greasy or stinging by noon?”",
-            rows: [
-              ["0–3s · HOOK", "Mid-action hands-only close-up + native text calling out the immediate pain."],
-              ["3–12s · PROOF", "Real indoor counter application showing lightweight texture and fast absorption."],
-              ["12–25s · CTA", "Simple daily routine wrap-up + direct call to check the product page."]
-            ]
-          },
-          curiosidade: {
-            quote: "“Watch how fast this lightweight serum sinks in without leaving a shiny film.”",
-            rows: [
-              ["0–3s · HOOK", "Visual pattern interrupt on the back of the hand before showing the bottle."],
-              ["3–12s · PROOF", "Crisp cut contrasting a matte finish against heavy oil-based textures."],
-              ["12–25s · CTA", "Conversational voice-note style close driving clicks to the offer."]
-            ]
-          },
-          mito: {
-            quote: "“Good vitamin C doesn't need to feel sticky or cost $80 — look at this texture.”",
-            rows: [
-              ["0–3s · HOOK", "Direct myth-bust in the first 2 seconds with zero slow intro."],
-              ["3–12s · PROOF", "Silent B-roll texture shot paired with continuous voiceover and clean captions."],
-              ["12–25s · CTA", "Low-friction invite to test it without exaggerated claims."]
-            ]
-          }
+        curiosidade: {
+          quote: "“Olha a velocidade com que esse sérum leve some na pele sem deixar brilho.”",
+          rows: [
+            ["0–3s · HOOK", "Pattern interrupt visual no dorso da mão antes do rosto ou produto."],
+            ["3–12s · PROVA", "Corte seco comparando acabamento seco vs. textura pesada comum."],
+            ["12–25s · CTA", "Fechamento conversacional em ritmo de áudio de WhatsApp."]
+          ]
+        },
+        mito: {
+          quote: "“Vitamina C boa não precisa ser pesada nem custar caro — olha essa textura.”",
+          rows: [
+            ["0–3s · HOOK", "Quebra de mito direta nos primeiros 2 segundos sem introdução lenta."],
+            ["3–12s · PROVA", "Demonstração silenciosa B-roll com voiceover contínuo e legenda limpa."],
+            ["12–25s · CTA", "Convite simples para testar o produto sem promessa exagerada."]
+          ]
         }
       };
 
-      var WA_MSGS = {
-        pt: {
-          general: "Olá, Kauã! Quero conversar sobre criativos AI UGC Ads.",
-          pilot: "Olá, Kauã! Tenho interesse no Pacote Teste de AI UGC Ads.",
-          scale: "Olá, Kauã! Tenho interesse na Matriz de Escala de AI UGC Ads.",
-          retainer: "Olá, Kauã! Tenho interesse no Retainer Mensal de AI UGC Ads."
-        },
-        en: {
-          general: "Hi Kauã! I'd like to discuss AI UGC Ads creatives.",
-          pilot: "Hi Kauã! I'm interested in the AI UGC Ads Test Pack.",
-          scale: "Hi Kauã! I'm interested in the AI UGC Ads Scale Matrix.",
-          retainer: "Hi Kauã! I'm interested in the AI UGC Ads Monthly Retainer."
-        }
-      };
-
-      var META = {
-        pt: {
-          title: "AI UGC Ads — Criativos para Tráfego Pago | Kauã Sousa",
-          desc: "Criativos verticais 9:16 com estética nativa de celular e matriz de hooks (0–3s) para Meta Ads e TikTok Ads. Entrega em 48h a 72h sem envio físico de produto."
-        },
-        en: {
-          title: "AI UGC Ads — Paid Social Creatives | Kauã Sousa",
-          desc: "Vertical 9:16 creatives with native smartphone aesthetics and 0–3s hook testing matrices for Meta & TikTok Ads. Delivered in 48–72h with zero physical shipping."
-        }
-      };
-
-      var currentLang = "pt";
       var currentHook = "dor";
       var quoteEl = document.getElementById("hookQuote");
       var timelineEl = document.getElementById("hookTimeline");
       var hookTabs = document.querySelectorAll("[data-hook]");
 
       function renderHook() {
-        var pack = HOOKS[currentLang] || HOOKS.pt;
-        var item = pack[currentHook] || pack.dor;
+        var item = HOOKS[currentHook] || HOOKS.dor;
         quoteEl.textContent = item.quote;
         timelineEl.innerHTML = item.rows.map(function (r) {
           return '<div class="ht-row"><b>' + r[0] + '</b><span>' + r[1] + '</span></div>';
         }).join("");
-      }
-
-      function setLang(lang, persist) {
-        if (!I18N[lang]) lang = "pt";
-        currentLang = lang;
-        var dict = I18N[lang];
-
-        document.querySelectorAll("[data-i18n]").forEach(function (el) {
-          var v = dict[el.getAttribute("data-i18n")];
-          if (v != null) el.textContent = v;
-        });
-        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
-          var v = dict[el.getAttribute("data-i18n-html")];
-          if (v != null) el.innerHTML = v;
-        });
-        document.querySelectorAll("[data-wa]").forEach(function (el) {
-          var msg = (WA_MSGS[lang] && WA_MSGS[lang][el.getAttribute("data-wa")]) || WA_MSGS[lang].general;
-          el.setAttribute("href", "https://wa.me/5561995063917?text=" + encodeURIComponent(msg));
-        });
-
-        document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
-        document.title = META[lang].title;
-        var md = document.querySelector('meta[name="description"]');
-        if (md) md.setAttribute("content", META[lang].desc);
-
-        document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
-          var active = b.getAttribute("data-lang-btn") === lang;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-pressed", String(active));
-        });
-
-        renderHook();
-        if (persist) {
-          try { localStorage.setItem("kaua-lang", lang); } catch (e) {}
-        }
       }
 
       hookTabs.forEach(function (tab) {
@@ -1186,21 +870,7 @@
         });
       });
 
-      document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          setLang(btn.getAttribute("data-lang-btn"), true);
-        });
-      });
-
-      var initLang = "pt";
-      try {
-        var params = new URLSearchParams(window.location.search);
-        var fromUrl = params.get("lang");
-        var stored = localStorage.getItem("kaua-lang");
-        if (fromUrl === "en" || fromUrl === "pt") initLang = fromUrl;
-        else if (stored === "en" || stored === "pt") initLang = stored;
-      } catch (e) {}
-      setLang(initLang, false);
+      renderHook();
     })();
   </script>
 </body>

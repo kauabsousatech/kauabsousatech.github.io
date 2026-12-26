@@ -1532,7 +1532,7 @@
             </footer>
           </a>
 
-          <a class="service service--link" href="servicos/ugc-ads/index.html" data-reveal>
+          <a class="service service--link" href="servicos/ugc-ads/index.html" data-ugc-link data-reveal>
             <div>
               <div class="service-top">
                 <span class="badge badge--plain" data-i18n="svc.d.badge">Criativos &amp; Performance</span>
@@ -1961,6 +1961,10 @@
       });
 
       document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+
+      document.querySelectorAll("[data-ugc-link]").forEach(function (link) {
+        link.setAttribute("href", lang === "en" ? "servicos/ugc-ads/en/index.html" : "servicos/ugc-ads/index.html");
+      });
 
       const meta = META[lang] || META.pt;
       document.title = meta.title;
